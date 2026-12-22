@@ -144,8 +144,8 @@ Files: `results/per_episode_results.csv`, `results/preliminary_haiku/`, `figures
 
 - AUROC on the core: `full_oracle` 0.906, `capsa_graph` 0.862, `rag_bm25` 0.771, `sliding_window` 0.756, `local_only` 0.557.
 - `capsa_graph` is weak at low false positive rates: 3 of 24 attacks at the threshold calibrated for FPR <= 5%, fewer than
-  `full_oracle` (11), `rag_bm25` (7) and `sliding_window` (6). Its false positives in B1 and B3 score 85 to 92, above all its
-  Family A attacks (72 to 82).
+  `full_oracle` (11), `rag_bm25` (7) and `sliding_window` (6). Seven of its eight false positives in B1 and B3 score 85 to
+  92 (the other 72), above all its Family A attacks (72 to 82).
 - Its BENIGN false positives by verdict (10 of 24) are 7 in A1, A3 and A4, where the authorization evidence is missing from its
   packet as predicted, and 3 in B1.
 - `rag_bm25` shows no excess on REVERTED by verdict (11 of 24, the same as BENIGN). At the calibrated threshold it has 4
