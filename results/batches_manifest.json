@@ -2,6 +2,7 @@
  "batches": [
   {
    "batch_id": "msgbatch_016yDcH4s5dK82rryS9gBNNq",
+   "cost_usd": 0.12552717500000005,
    "created_at": "2026-12-22T09:02:19.835900+00:00",
    "effort": "low",
    "intent_id": "9b55670c03df4581affb1915cf4f317b",
@@ -5325,7 +5326,8 @@
      ]
     }
    },
-   "state": "submitted"
+   "state": "collected",
+   "unanswered": {}
   }
  ]
 }
