@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# src/env is source code; some global ignore files exclude every `env` directory
+!src/env/
+
+# Secrets
+.env
+.env.*
+
+# API response cache (Phase 2 onwards)
+.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Note: data/*.jsonl is deliberately tracked; the traces are the benchmark.
+
+# Lock file of the spend ledger
+results/*.lock

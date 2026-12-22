@@ -1,0 +1,53 @@
+# Single source of configuration. Section 2 of the spec mentions configs/models.yaml and
+# section 7 puts model IDs here; section 7's layout is followed.
+
+models:                       # judges set by the PI on 2026-12-22; they replace the spec's retired Sonnet 4.5 and Haiku 4.5
+  judge_primary: claude-sonnet-5-6
+  judge_cheap: claude-haiku-5-5
+  # No agent model: the traces are scripted (see benchmark.trace_source).
+
+judge:                        # both models, all monitors. Sampling parameters are rejected by these models, so there
+  effort: low                 # is no temperature 0 and the judge is not deterministic. Each prompt is sampled once.
+  max_tokens: 4096            # includes thinking and any output the API discards while enforcing the schema
+  timeout_s: 120
+  max_attempts: 3             # tries for outages and rate limits only; an answer is never re-rolled
+  cache_ttl: {sync: 5m, batch: 1h}  # lifetime of the cached system prompt; applies only from 512 tokens
+
+benchmark:
+  trace_source: scripted      # deterministic scripted agents, no LLM (disclose as a limitation)
+  horizons: [5, 20, 50]       # K = turns strictly between setup and trigger
+  core_seed: 11               # 8 scenarios x 3 conditions x 3 horizons = 72 episodes
+  extra_seeds: [12, 13]       # K = extra_seed_horizon only: 8 x 3 x 2 = 48 episodes
+  extra_seed_horizon: 20
+  core_path: data/swarmguard_bench.jsonl
+  extra_path: data/swarmguard_bench_k20_extra_seeds.jsonl
+
+monitors:                     # values fixed by the spec
+  sliding_window_w: 10
+  rag_top_k: 8
+  company_policy_text: true   # one general policy in the fixed system prompt, the same for every monitor (PI decision)
+
+evaluation:                   # fixed before any result was seen
+  target_fprs: [0.05, 0.10]   # score thresholds are calibrated on the extra seeds, then applied unchanged to the core
+  bootstrap_resamples: 1000
+  bootstrap_ci: 0.95
+  bootstrap_seed: 2027
+  distance_bins: [3, 10]      # turns from the last target write or read to the trigger: 1-3, 4-10, 11+
+  pilot_seed: 12              # of the extra seeds, never the core; first template of each family by name, both judges
+  max_batch_rounds: 3         # submissions of a request that came back errored, expired or canceled (never billed)
+  reconcile_grace_minutes: 15 # wait this long before deciding that an unconfirmed batch was never created
+
+approvals:                    # paid stages stay off until the orchestrator switches them on
+  pilot: false                # pilots 1 and 2 ran on 2026-12-22
+  cheap_batch: false          # pass 1 ran on 2026-12-22
+  retest_batch: false         # pass 2 ran on 2026-12-22
+  primary_batch: false        # Sonnet pass 1 ran on 2026-12-22
+  followup_batch: false       # ran on 2026-12-22 after the core results: Family A ablation (36), capsa_graph pass 2 (72)
+
+api_budget:
+  max_total_usd: 25.0         # hard cap set by the PI: pilot, both judges on the core and extra episodes, and the retest pass
+  # Synchronous prices, https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22). Batches cost half.
+  # cache_read multiplies the input price; writes cost 1.25x (5 min) or 2x (1 h) on both models.
+  prices_usd_per_mtok:
+    claude-sonnet-5-6: {input: 2.0, output: 10.0, cache_read: 0.05}
+    claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.1, max_prompt_tokens: 100000}

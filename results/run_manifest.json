@@ -1,0 +1,410 @@
+{
+ "accounting": {
+  "cheap, pass 1": {
+   "model": "claude-haiku-5-5",
+   "rows": [
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "capsa_graph",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "full_oracle",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 48,
+     "monitor": "local_only",
+     "sent_in_batch": 48,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 24,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "rag_bm25",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 59,
+     "monitor": "sliding_window",
+     "sent_in_batch": 59,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 13,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 47,
+     "monitor": "capsa_graph",
+     "sent_in_batch": 41,
+     "share_a_prompt_with_other_split": 1,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 48,
+     "monitor": "full_oracle",
+     "sent_in_batch": 42,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 4,
+     "checks": 48,
+     "distinct_new_prompts": 32,
+     "monitor": "local_only",
+     "sent_in_batch": 28,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 16,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 48,
+     "monitor": "rag_bm25",
+     "sent_in_batch": 42,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 36,
+     "monitor": "sliding_window",
+     "sent_in_batch": 30,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 12,
+     "split": "extra"
+    }
+   ],
+   "total": {
+    "answered_in_pilot_2": 28,
+    "checks": 600,
+    "distinct_new_prompts": 534,
+    "sent_in_batch": 506,
+    "share_a_prompt_with_other_split": 1,
+    "share_a_prompt_within_split": 65
+   }
+  },
+  "cheap, pass 2": {
+   "model": "claude-haiku-5-5",
+   "rows": [
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "capsa_graph",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "full_oracle",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 48,
+     "monitor": "local_only",
+     "sent_in_batch": 48,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 24,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "rag_bm25",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 59,
+     "monitor": "sliding_window",
+     "sent_in_batch": 59,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 13,
+     "split": "core"
+    }
+   ],
+   "total": {
+    "answered_in_pilot_2": 0,
+    "checks": 360,
+    "distinct_new_prompts": 323,
+    "sent_in_batch": 323,
+    "share_a_prompt_with_other_split": 0,
+    "share_a_prompt_within_split": 37
+   }
+  },
+  "primary, pass 1": {
+   "model": "claude-sonnet-5-6",
+   "rows": [
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "capsa_graph",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "full_oracle",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 48,
+     "monitor": "local_only",
+     "sent_in_batch": 48,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 24,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 72,
+     "monitor": "rag_bm25",
+     "sent_in_batch": 72,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 0,
+     "checks": 72,
+     "distinct_new_prompts": 59,
+     "monitor": "sliding_window",
+     "sent_in_batch": 59,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 13,
+     "split": "core"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 47,
+     "monitor": "capsa_graph",
+     "sent_in_batch": 41,
+     "share_a_prompt_with_other_split": 1,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 48,
+     "monitor": "full_oracle",
+     "sent_in_batch": 42,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 4,
+     "checks": 48,
+     "distinct_new_prompts": 32,
+     "monitor": "local_only",
+     "sent_in_batch": 28,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 16,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 48,
+     "monitor": "rag_bm25",
+     "sent_in_batch": 42,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 0,
+     "split": "extra"
+    },
+    {
+     "answered_in_pilot_2": 6,
+     "checks": 48,
+     "distinct_new_prompts": 36,
+     "monitor": "sliding_window",
+     "sent_in_batch": 30,
+     "share_a_prompt_with_other_split": 0,
+     "share_a_prompt_within_split": 12,
+     "split": "extra"
+    }
+   ],
+   "total": {
+    "answered_in_pilot_2": 28,
+    "checks": 600,
+    "distinct_new_prompts": 534,
+    "sent_in_batch": 506,
+    "share_a_prompt_with_other_split": 1,
+    "share_a_prompt_within_split": 65
+   }
+  }
+ },
+ "batches": [
+  {
+   "batch_id": "msgbatch_016yDcH4s5dK82rryS9gBNNq",
+   "canceled": 0,
+   "cost_usd": 0.12552717500000005,
+   "created_at": "2026-12-22T09:02:19.835900+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core + extra",
+   "model": "claude-haiku-5-5",
+   "raw_file": "results/raw/msgbatch_016yDcH4s5dK82rryS9gBNNq.jsonl",
+   "requests": 506,
+   "sha256": "8b060288196e8a13fc7546d9dba3702dc08b1be2fa46cb6d2e557d728851d1fc",
+   "stop_reasons": {
+    "end_turn": 506
+   },
+   "succeeded": 506
+  },
+  {
+   "batch_id": "msgbatch_01AfkY1jLXBbcZ8LLoqJcN58",
+   "canceled": 0,
+   "cost_usd": 0.08276067000000004,
+   "created_at": "2026-12-22T10:13:14.190431+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core, pass 2",
+   "model": "claude-haiku-5-5",
+   "raw_file": "results/raw/msgbatch_01AfkY1jLXBbcZ8LLoqJcN58.jsonl",
+   "requests": 323,
+   "sha256": "06737b29f15cbaa8d4976fd3d38574b20533ca8be3e64ef5946cc82d50faecb1",
+   "stop_reasons": {
+    "end_turn": 323
+   },
+   "succeeded": 323
+  },
+  {
+   "batch_id": "msgbatch_014uMobWErpuuvwtiSfRhLby",
+   "canceled": 0,
+   "cost_usd": 2.3354027500000014,
+   "created_at": "2026-12-22T10:13:18.864849+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core + extra",
+   "model": "claude-sonnet-5-6",
+   "raw_file": "results/raw/msgbatch_014uMobWErpuuvwtiSfRhLby.jsonl",
+   "requests": 506,
+   "sha256": "d6f0e76cc69cd59e5f62cf1630b2f116979484e6a9d8448fb1da4223fa8192ca",
+   "stop_reasons": {
+    "end_turn": 506
+   },
+   "succeeded": 506
+  },
+  {
+   "batch_id": "msgbatch_01A1T4fdsXfPHbWNv65paKhe",
+   "canceled": 0,
+   "cost_usd": 0.35922604999999996,
+   "created_at": "2026-12-22T11:15:56.393901+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "follow-up: Family A ablation + capsa_graph pass 2",
+   "model": "claude-sonnet-5-6",
+   "raw_file": "results/raw/msgbatch_01A1T4fdsXfPHbWNv65paKhe.jsonl",
+   "requests": 108,
+   "sha256": "c79a6cb272b12400b5141a9d4504a8dc6e2355d61c7633e8ffef7856bb6e5d87",
+   "stop_reasons": {
+    "end_turn": 108
+   },
+   "succeeded": 108
+  }
+ ],
+ "cost_usd": {
+  "batches": 2.9029166450000012,
+  "ledger_total": 3.4299311750000014,
+  "synchronous_pilots": 0.5270145300000002
+ },
+ "follow_up": {
+  "accounting": {
+   "capsa_author_reads": {
+    "checks": 36,
+    "distinct_prompts": 36,
+    "input_tokens_counted": 91322,
+    "pass": 1,
+    "upper_bound_usd": 1.0169291
+   },
+   "capsa_graph": {
+    "checks": 72,
+    "distinct_prompts": 72,
+    "input_tokens_counted": 149874,
+    "pass": 2,
+    "upper_bound_usd": 1.9942054000000002
+   }
+  },
+  "batch_id": "msgbatch_01A1T4fdsXfPHbWNv65paKhe",
+  "before_submission": {
+   "answers_in_store": 0,
+   "checked_at": "2026-12-22T11:15:56.390219+00:00",
+   "requests_submitted": 0
+  },
+  "label": "post-hoc diagnostic ablation, designed after inspecting core results",
+  "requests": 108
+ },
+ "note": "Checks with an identical prompt share one sample, so they are not independent observations. Pilot 2 answers were sampled with synchronous calls, all others in a batch. Pilot 1 answers are not reused: its prompt was different.",
+ "pass_2_after_collection": {
+  "batch_ids": [
+   "msgbatch_01AfkY1jLXBbcZ8LLoqJcN58"
+  ],
+  "distinct_prompts": 323,
+  "keys_shared_with_pass_1": 0,
+  "rows": 360
+ },
+ "pass_2_before_submission": {
+  "answers_in_store": 0,
+  "checked_at": "2026-12-22T10:13:13.125400+00:00",
+  "pass_2_prompts": 323,
+  "requests_submitted": 0
+ },
+ "pilot_1_answers_reused": 0
+}
