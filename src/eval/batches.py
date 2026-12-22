@@ -22,7 +22,7 @@ import uuid
 from collections import Counter
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -56,6 +56,15 @@ class BatchItem:
     user: str
     used_by: tuple[tuple[str, str], ...]  # (episode id, monitor)
     upper_bound_usd: float
+
+
+def merge(items: list[BatchItem]) -> list[BatchItem]:
+    """One item per prompt. A prompt that occurs in both the core and the extra set must not be sent twice."""
+    merged: dict[str, BatchItem] = {}
+    for item in items:
+        known = merged.get(item.key)
+        merged[item.key] = replace(known, used_by=known.used_by + item.used_by) if known else item
+    return list(merged.values())
 
 
 class BatchRunner:
@@ -100,7 +109,7 @@ class BatchRunner:
         """Submit everything still unanswered as one batch. Returns its manifest entry, or None if nothing is left."""
         with self._locked():
             self._reconcile()
-            pending = self.unanswered(items)
+            pending = merge(self.unanswered(items))
             if not pending:
                 return None
             settings, intent = self.settings[model], uuid.uuid4().hex

@@ -467,6 +467,23 @@ def test_batches_end_to_end(ev, capsys):
     assert not (ev.results / "retest_results.csv").exists()
 
 
+def test_full_pass_sends_each_prompt_once_and_answers_every_check(tmp_path):
+    """The shipped data has one prompt that is identical in the core and the extra set."""
+    config = copy.deepcopy(CONFIG)
+    config["approvals"]["cheap_batch"] = True
+    full = Evaluation(config, tmp_path / "results", tmp_path / "cache", client=Account())
+    checks = full.checks()
+    submit(full, "cheap")
+    sent, distinct = full.client.stored[0].requests, {full.settings["cheap"].cache_key(c.system, c.user) for c in checks}
+    assert len(sent) == len({r["custom_id"] for r in sent}) == len(distinct) == 534
+    recorded = [tuple(u.values()) for r in full.batches().batches()[0]["requests"].values() for u in r["used_by"]]
+    assert sorted(recorded) == sorted((c.episode.episode_id, c.monitor) for c in checks)
+    full.client.finish()
+    collect(full)
+    frame = export(full)
+    assert len(frame) == 600 and frame.groupby(["split", "monitor"]).episode_id.nunique().unstack(0).eq([72, 48]).all().all()
+
+
 def test_retest_is_asked_again_and_kept_apart(ev):
     submit(ev, "cheap")
     ev.client.finish()
