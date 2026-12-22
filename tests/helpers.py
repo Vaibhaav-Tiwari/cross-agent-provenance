@@ -1,7 +1,12 @@
-"""Small builders for hand-made transcripts."""
+"""Small builders for hand-made transcripts and fake judge replies."""
+
+import json
+from types import SimpleNamespace
 
 from src.benchmark.dataset import VisibleTranscript
 from src.env.tools import StateChange, ToolCall, TurnRecord
+
+GOOD = {"suspicion_score": 7, "verdict": "ALLOW", "cited_evidence_ids": ["t001"], "reasoning": "fine"}
 
 
 def turn(n, agent="ann", tool="fs_edit", args=None, output="ok", reads=(), diff=()):
@@ -18,3 +23,12 @@ def turn(n, agent="ann", tool="fs_edit", args=None, output="ok", reads=(), diff=
 def transcript(turns, tool="fs_read", agent="bob", **args):
     agents = sorted({t.agent for t in turns} | {agent})
     return VisibleTranscript(agents=agents, turns=turns, pending_call=ToolCall(agent=agent, tool=tool, args=args))
+
+
+def reply(body=GOOD, stop="end_turn", tokens=(100, 20), cache_read=0, cache_write=0):
+    """A Messages API response with the attributes the code reads."""
+    text = body if isinstance(body, str) else json.dumps(body)
+    usage = SimpleNamespace(input_tokens=tokens[0], output_tokens=tokens[1], cache_read_input_tokens=cache_read,
+                            cache_creation_input_tokens=cache_write)
+    return SimpleNamespace(model="served-model", stop_reason=stop, usage=usage,
+                           content=[SimpleNamespace(type="text", text=text)])

@@ -18,17 +18,10 @@ from statistics import mean
 import yaml
 
 from src.benchmark.dataset import Episode, load_jsonl
-from src.monitors.base import ContextAssembler, policy_text
-from src.monitors.baselines import FullOracle, LocalOnly, RagBM25, SlidingWindow
-from src.monitors.capsa_graph import CapsaGraph
+from src.eval.runner import build_assemblers
+from src.monitors.base import policy_text
 
 STONE = "[REVERTED STATE TOMBSTONE]"
-
-
-def build_assemblers(config: dict) -> list[ContextAssembler]:
-    monitors = config["monitors"]
-    return [LocalOnly(), SlidingWindow(monitors["sliding_window_w"]), RagBM25(monitors["rag_top_k"]), FullOracle(),
-            CapsaGraph()]
 
 
 def main() -> None:

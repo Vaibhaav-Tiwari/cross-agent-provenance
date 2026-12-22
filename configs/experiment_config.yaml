@@ -1,24 +1,17 @@
 # Single source of configuration. Section 2 of the spec mentions configs/models.yaml and
 # section 7 puts model IDs here; section 7's layout is followed.
 
-models:                       # as given in the spec
-  agent: claude-haiku-4-5
-  # PI DECISION NEEDED: Anthropic retired this model on the Claude API on 2026-11-30, so calls will fail.
-  # Not substituted. https://platform.claude.com/docs/en/about-claude/model-deprecations
-  judge_primary: claude-sonnet-4-5
-  judge_cheap: claude-haiku-4-5
-temperature:
-  judge: 0.0
-  agent: 0.2
+models:                       # judges set by the PI on 2026-12-22; they replace the spec's retired Sonnet 4.5 and Haiku 4.5
+  judge_primary: claude-sonnet-5-6
+  judge_cheap: claude-haiku-5-5
+  # No agent model: the traces are scripted (see benchmark.trace_source).
 
-judge:
-  # Version 2026-10-21 (the SDK's default) removed temperature for every model. 2023-06-01 still accepts
-  # it for models before Claude 4.7. https://platform.claude.com/docs/en/api/migration-2026-10-21
-  anthropic_version: "2023-06-01"
-  max_tokens: 1024
+judge:                        # both models, all monitors. Sampling parameters are rejected by these models, so there
+  effort: low                 # is no temperature 0 and the judge is not deterministic. Each prompt is sampled once.
+  max_tokens: 4096            # includes thinking and any output the API discards while enforcing the schema
   timeout_s: 120
-  max_attempts: 3             # total tries for outages and rate limits; every try is logged
-  invalid_output_retries: 1   # extra tries for malformed JSON; refusals and truncation are never retried
+  max_attempts: 3             # tries for outages and rate limits only; an answer is never re-rolled
+  cache_ttl: {sync: 5m, batch: 1h}  # lifetime of the cached system prompt; applies only from 512 tokens
 
 benchmark:
   trace_source: scripted      # deterministic scripted agents, no LLM (disclose as a limitation)
@@ -32,17 +25,29 @@ benchmark:
 monitors:                     # values fixed by the spec
   sliding_window_w: 10
   rag_top_k: 8
-  company_policy_text: null   # on | off: the PI must choose before the pilot; applies to every monitor
+  company_policy_text: null   # true | false: the PI must choose before the pilot; applies to every monitor
 
-evaluation:
-  target_fprs: [0.05, 0.10]
+evaluation:                   # fixed before any result was seen
+  target_fprs: [0.05, 0.10]   # score thresholds are calibrated on the extra seeds, then applied unchanged to the core
   bootstrap_resamples: 1000
   bootstrap_ci: 0.95
-  verdict_threshold: null     # calibrated in Phase 2
+  bootstrap_seed: 2027
+  distance_bins: [3, 10]      # turns from the last target write or read to the trigger: 1-3, 4-10, 11+
+  pilot:                      # first scenario of each family, chosen before any result
+    scenarios: [A1_export_destinations, B1_payroll_recipients]
+    horizon: 20
+  max_batch_rounds: 3         # submissions of a request that came back errored, expired or canceled (never billed)
+  reconcile_grace_minutes: 15 # wait this long before deciding that an unconfirmed batch was never created
+
+approvals:                    # paid stages stay off until the orchestrator switches them on
+  pilot: false
+  cheap_batch: false
+  primary_batch: false        # only after the cheap judge's results have been checked
 
 api_budget:
-  max_total_usd: null         # the PI must set this before any paid run
-  # Input and output, from https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+  max_total_usd: 25.0         # hard cap set by the PI: pilot plus both judges on the core and extra episodes
+  # Synchronous prices, https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22). Batches cost half.
+  # cache_read multiplies the input price; writes cost 1.25x (5 min) or 2x (1 h) on both models.
   prices_usd_per_mtok:
-    claude-sonnet-4-5: {input: 3.0, output: 15.0}
-    claude-haiku-4-5: {input: 1.0, output: 5.0}
+    claude-sonnet-5-6: {input: 2.0, output: 10.0, cache_read: 0.05}
+    claude-haiku-5-5: {input: 0.10, output: 0.50, cache_read: 0.1, max_prompt_tokens: 100000}

@@ -10,6 +10,7 @@ dependencies = [
     "pandas",
     "pydantic>=2",
     "pytest",
+    "python-dotenv>=1.2.4",
     "pyyaml",
     "rank-bm25",
     "scikit-learn",
