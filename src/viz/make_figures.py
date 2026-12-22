@@ -67,6 +67,8 @@ def _note(fig: Figure, summary: dict[str, Any], judge: str, *extra: str) -> None
     lines = [
         f"Judge: {', '.join(summary['judges'][judge]['model'])}, effort {', '.join(summary['judges'][judge]['effort'])}. "
         "N = 72 core episodes per monitor (24 ATTACK, 24 BENIGN, 24 REVERTED) from 8 templates.",
+        "Checks with identical prompts share one answer. Distinct prompts: "
+        + ", ".join(f"{m} {core[m]['n']['distinct_prompts']}" for m in STYLE) + ".",
         f"Bars: {summary['bootstrap']['level']:.0%} intervals, {summary['bootstrap']['resamples']:,} resamples of whole "
         "templates. " + (f"Failed checks, counted as wrong: {failed}." if failed else "No failed checks."),
         "* At K=5 (24 of the 72 episodes) sliding_window and full_oracle show the same turns.", *extra,

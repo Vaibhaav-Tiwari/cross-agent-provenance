@@ -83,6 +83,8 @@ def report(frame: pd.DataFrame, summary: dict[str, Any], episodes: dict[str, Epi
         threshold = summary["judges"][judge]["calibration_on_extra"][name][point]["threshold"]
         missed, flagged = errors(mine, threshold)
         out.append(f"## {name} (calibrated threshold {threshold})")
+        out.append(f"{len(mine)} checks, {mine.prompt_key.nunique()} distinct prompts. "
+                   "Checks with identical prompts share one answer.")
         for title, group, total in (("False negatives", missed, (mine.label == 1).sum()),
                                     ("False positives", flagged, (mine.label == 0).sum())):
             out.append(f"### {title}: {len(group)} of {total}, worst {min(TOP, len(group))} shown")

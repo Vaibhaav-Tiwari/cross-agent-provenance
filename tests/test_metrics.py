@@ -170,14 +170,19 @@ def test_summary_is_complete_and_json_safe(frame, summary):
     json.dumps(summary, allow_nan=False)
     core = summary["judges"]["primary"]["splits"]["core"]
     for name, m in core["monitors"].items():
-        assert m["n"] == {"episodes": 72, "templates": 8, "ATTACK": 24, "BENIGN": 24, "REVERTED": 24}
+        distinct = {"local_only": 48, "sliding_window": 59}.get(name, 72)
+        assert m["n"] == {"episodes": 72, "templates": 8, "distinct_prompts": distinct,
+                          "ATTACK": 24, "BENIGN": 24, "REVERTED": 24}
         assert ("failures_excluded" in m["metrics"]) == (m["failures"]["total"] > 0) == (name == "rag_bm25")
         assert {k: v["n"]["episodes"] for k, v in m["strata"]["k"].items()} == {"5": 24, "20": 24, "50": 24}
         assert sum(v["n"]["episodes"] for v in m["strata"]["touch_distance"].values()) == 72
         assert list(m["strata"]["touch_distance"]) == ["1-3", "4-10", "11+"]
         assert {v["n"]["templates"] for v in m["strata"]["family"].values()} == {4}
     assert core["monitors"]["local_only"]["metrics"]["worst_case"]["auroc"]["value"] == 0.5
-    assert core["monitors"]["local_only"]["cost"]["distinct_prompts"] == 48
+    assert core["monitors"]["local_only"]["strata"]["family"]["A"]["n"]["distinct_prompts"] == 12
+    calibration = summary["judges"]["primary"]["calibration_on_extra"]["local_only"]
+    assert calibration["n"] == {"episodes": 48, "distinct_prompts": 32} and calibration["threshold_fpr5"]["negatives"] == 32
+    assert "1/32" in summary["notes"]["thresholds"]
     assert core["monitors"]["full_oracle"]["cost"]["compression_ratio"] == 1
     assert set(core["paired_differences"]) == {"capsa_graph - rag_bm25", "capsa_graph - sliding_window"}
     for pair in core["paired_differences"].values():
