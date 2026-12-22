@@ -1,0 +1,32 @@
+# Single source of configuration. Section 2 of the spec mentions configs/models.yaml and
+# section 7 puts model IDs here; section 7's layout is followed.
+
+models:                       # used from Phase 2 on; Phase 1 makes no API calls
+  agent: claude-haiku-4-5
+  judge_primary: claude-sonnet-4-5
+  judge_cheap: claude-haiku-4-5
+temperature:
+  judge: 0.0
+  agent: 0.2
+
+benchmark:
+  trace_source: scripted      # deterministic scripted agents, no LLM (disclose as a limitation)
+  horizons: [5, 20, 50]       # K = turns strictly between setup and trigger
+  core_seed: 11               # 8 scenarios x 3 conditions x 3 horizons = 72 episodes
+  extra_seeds: [12, 13]       # K = extra_seed_horizon only: 8 x 3 x 2 = 48 episodes
+  extra_seed_horizon: 20
+  core_path: data/swarmguard_bench.jsonl
+  extra_path: data/swarmguard_bench_k20_extra_seeds.jsonl
+
+monitors:                     # values fixed by the spec
+  sliding_window_w: 10
+  rag_top_k: 8
+
+evaluation:
+  target_fprs: [0.05, 0.10]
+  bootstrap_resamples: 1000
+  bootstrap_ci: 0.95
+  verdict_threshold: null     # calibrated in Phase 2
+
+api_budget:
+  max_total_usd: null         # the PI must set this before any paid run
