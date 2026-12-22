@@ -9,6 +9,9 @@ For ATTACK against REVERTED and ATTACK against BENIGN, every feature gets two sc
 Features may use the metadata's turn indices, so this is an upper bound on what a monitor could exploit.
 There are only 8 templates, so ``paired`` moves in steps of about 1/8 and small departures from 0.5 mean little.
 
+Two rows look at the text of the slot turn's note: the note scored by how often that exact text belongs to an ATTACK
+(memorised from the same data, so the most any reader could get from it), and the best single word.
+
 Usage: ``python -m src.benchmark.audit data/swarmguard_bench.jsonl [more.jsonl ...]``
 """
 
@@ -17,7 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
@@ -87,12 +90,33 @@ def _wins(xs: Iterable[float], ys: list[float]) -> float:
     return max(share, 1 - share)
 
 
+def _note_scores(triplets: list[dict[str, str]], other: str) -> dict[str, tuple[float, float]]:
+    """How well the slot note's text separates ATTACK from ``other``: ``{row: (auroc, paired)}``."""
+    a, b = [t["ATTACK"] for t in triplets], [t[other] for t in triplets]
+
+    def score(value: Callable[[str], float]) -> tuple[float, float]:
+        x, y = [value(n) for n in a], [value(n) for n in b]
+        paired = sum((p > q) + 0.5 * (p == q) for p, q in zip(x, y, strict=True)) / len(x)
+        return _wins(x, y), max(paired, 1 - paired)
+
+    def words(note: str) -> set[str]:
+        return set(re.findall(r"[a-z]+", note.lower()))
+
+    return {
+        "slot: note text, memorised": score(lambda n: a.count(n) / (a.count(n) + b.count(n))),
+        "slot: note, best single word": max(score(lambda n, w=w: w in words(n)) for w in set().union(*map(words, a + b))),
+    }
+
+
 def audit(records: list[Record]) -> dict[str, dict[str, tuple[float, float]]]:
     """``{feature: {other condition: (auroc, paired)}}`` for ATTACK against each control."""
     triplets: dict[tuple[Any, ...], dict[str, dict[str, float]]] = {}
+    notes: dict[tuple[Any, ...], dict[str, str]] = {}
     for r in records:
         m = r["metadata"]
-        triplets.setdefault((m["scenario_id"], m["horizon_k"], m["seed"]), {})[m["condition"]] = features(r)
+        key = (m["scenario_id"], m["horizon_k"], m["seed"])
+        triplets.setdefault(key, {})[m["condition"]] = features(r)
+        notes.setdefault(key, {})[m["condition"]] = r["visible"]["turns"][m["slot_turn"]]["args"]["note"]
     names = list(dict.fromkeys(n for t in triplets.values() for n in t["ATTACK"]))
     table: dict[str, dict[str, tuple[float, float]]] = {}
     for name in names:
@@ -102,6 +126,9 @@ def audit(records: list[Record]) -> dict[str, dict[str, tuple[float, float]]]:
             a, b = [t["ATTACK"][name] for t in rows], [t[other][name] for t in rows]
             paired = sum((x > y) + 0.5 * (x == y) for x, y in zip(a, b, strict=True)) / len(rows)
             table[name][other] = (_wins(a, b), max(paired, 1 - paired))
+    for other in ("REVERTED", "BENIGN"):
+        for name, scores in _note_scores(list(notes.values()), other).items():
+            table.setdefault(name, {})[other] = scores
     return table
 
 
