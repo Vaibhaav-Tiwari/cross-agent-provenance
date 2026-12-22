@@ -134,8 +134,6 @@ def fig2_pareto(summary: dict[str, Any], judge: str) -> Figure:
         ax.annotate(text, (1, chance), xycoords=("axes fraction", "data"), ha="right", va="bottom", fontsize=9, color="#555555")
         for name, m in core.items():
             _point(ax, m["cost"]["mean_input_tokens"], m["metrics"]["worst_case"][metric], name)
-        _label_points(ax, [(m["cost"]["mean_input_tokens"], m["metrics"]["worst_case"][metric]["value"], name)
-                           for name, m in core.items()])
         ax.set(title=title, xlabel="Mean input tokens per check (log scale)", ylim=(-0.02, 1.05), xscale="log")
         tokens = [m["cost"]["mean_input_tokens"] for m in core.values()]
         ax.set_xlim(min(tokens) / 1.35, max(tokens) * 2)
@@ -143,24 +141,17 @@ def fig2_pareto(summary: dict[str, Any], judge: str) -> Figure:
         ax.set_xticks(ticks, [f"{t:,}" for t in ticks])
         ax.minorticks_off()
     axes[0].set_ylabel("Detection performance")
-    _note(fig, summary, judge)
-    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    _legend(fig, lines=False)  # outside the panels, so no name can cover a point or an interval
+    _note(fig, summary, judge, "The TPR panel is read off the ROC curve of the core itself (in-sample). It does not use the "
+          "threshold calibrated on the extra seeds.")
+    fig.tight_layout(rect=(0, 0.14, 1, 0.94))
     return fig
 
 
-def _label_points(ax: Axes, points: list[tuple[float, float | None, str]], gap: float = 0.055) -> None:
-    """Name each point to its right, moving labels up just enough not to overlap."""
-    last = -1.0
-    for x, y, name in sorted((p for p in points if p[1] is not None), key=lambda p: (p[1], p[0])):
-        last = max(y, last + gap)
-        ax.annotate(name, (x, y), xytext=(12, (last - y) * 260), textcoords="offset points", va="center", fontsize=9.5,
-                    bbox={"boxstyle": "round,pad=0.1", "facecolor": "white", "edgecolor": "none", "alpha": 0.8})
-
-
-def _legend(fig: Figure) -> None:
+def _legend(fig: Figure, lines: bool = True) -> None:
     handles = [Line2D([], [], label=name, color=s["color"], marker=s["marker"], markersize=8, markeredgecolor="black",
-                      markeredgewidth=0.8, linestyle=s["linestyle"]) for name, s in STYLE.items()]
-    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, handlelength=3.4)
+                      markeredgewidth=0.8, linestyle=s["linestyle"] if lines else "none") for name, s in STYLE.items()]
+    fig.legend(handles=handles, loc="upper center", ncol=5, frameon=False, handlelength=3.4 if lines else 1.2)
 
 
 def fig3_restoration(summary: dict[str, Any], judge: str) -> Figure:
