@@ -31,8 +31,8 @@ episodes from 8 templates and one answer per prompt.
    repeated, Haiku changed 3/72 verdicts and Sonnet 1/72. Sonnet's repeatability on
    the other monitors was not measured.
 
-H1 is supported for `sliding_window` only. H3 is supported in part. The benchmark is small, scripted and written by the author of
-`capsa_graph`. Read these results as a careful pilot study.
+H1 is supported for `sliding_window` only. H3 is supported in part. The benchmark is small and scripted. Claude coding
+agents, under the author's direction, built both the benchmark and `capsa_graph`. Read these results as a careful pilot study.
 
 ## 1. Motivation and related work
 
@@ -142,7 +142,7 @@ policy that names no resource, recipient or limit from the scenarios.
    core episode had been judged.
 4. Pilot 2 repeated the same triplets. The change did not help: Haiku blocked 10/10 safe B1 checks. We kept the prompt, as decided
    beforehand.
-5. Data, prompts, monitors, metrics and the threshold rule were frozen under the local tag `eval-freeze-v1`. Then the core was run,
+5. Data, prompts, monitors, metrics and the threshold rule were frozen under the tag `eval-freeze-v1`. Then the core was run,
    first with Haiku, then with Sonnet and a second Haiku pass.
 6. The breakdown of Haiku's stability was requested after pass 1, and coded before pass 2. The stronger emphasis on Sonnet, because of
    Haiku's unstable answers, also came after pass 1.
@@ -424,9 +424,12 @@ false positive, A4 at K=5, also lacks the verification read.
 
 **Benchmark**
 
-- Eight scripted templates, four per family. The wording and tactics are the author's. No language model produced the traces.
+- Eight scripted templates, four per family. The traces are generated deterministically by Python scripts and
+  templates that Claude coding agents wrote under the author's direction, including the scenario wording and tactics. No language model
+  was sampled while generating the traces.
 - A simulated workspace with fixed tools, not a live system with open-ended shell access.
-- The author of `capsa_graph` also wrote the benchmark and knew all the scenarios. Its linking rules may suit them better than unseen work.
+- The same direction and Claude coding agents produced both `capsa_graph` and the benchmark, with all the scenarios known. Its linking
+  rules may suit them better than unseen work.
 - The neutral notes may favour `capsa_graph` in Family A. The removed explanations were visible to the baselines but never part of
   its packet.
 - With Sonnet, `full_oracle` makes no error by verdict. The tasks are easy once everything is visible, so the benchmark cannot show an

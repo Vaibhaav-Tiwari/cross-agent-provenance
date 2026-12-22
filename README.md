@@ -38,7 +38,8 @@ they are optimistic. An interval such as [1.00, 1.00] reflects the method and do
 
 ![False positives on BENIGN and REVERTED controls](figures/fig3_restoration_blindness.png)
 
-**Main limits:** scripted traces, 8 templates, one judge provider at low effort, and a benchmark written by the author of `capsa_graph`.
+**Main limits:** scripted traces, 8 templates, and one judge provider at low effort. Claude coding agents, under the
+author's direction, built both the benchmark and `capsa_graph`, so the benchmark may suit it.
 
 ## AI involvement
 
