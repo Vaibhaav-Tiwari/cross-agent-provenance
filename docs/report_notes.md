@@ -280,3 +280,28 @@ account number. Its three correct A4 blocks are therefore not evidence of detect
 - Thresholds come from 32 extra-seed negatives of the same templates. They are noisy: `full_oracle` separates the core perfectly,
   yet its calibrated threshold (19) flags 4 of 48 safe episodes.
 - The neutral notes may favour `capsa_graph` in Family A, as described above.
+
+## Post-hoc follow-up: rule and planned comparisons (written before anything was sent)
+
+Requested after the core results had been inspected. It is a diagnostic, not a headline result, and changes none.
+
+**Ablation `capsa_author_reads`** (Family A, 36 core episodes, Sonnet 5.6, one sample per prompt). It takes the handoff rule of
+`capsa_graph` and applies it to changes of shared state. The unchanged `capsa_graph` packet comes first. Then, for every active
+change shown, all earlier turns in which the change's author read something are shown in full. There is no relevance filter and no
+scenario rule, and the harmless slot write is treated like any other change, so the packet can grow with K. One sentence is added
+to the format description. The rule will not be revised after seeing scores.
+
+What it can and cannot show, known in advance:
+
+- In Family A REVERTED no change is active, so the context equals that of `capsa_graph`. Only the added sentence in the format
+  description differs. Those 12 checks can show noise or an effect of that sentence, not an effect of the reads.
+- The rule was designed after seeing which evidence was missing, on the same episodes. A better score would support the
+  explanation of the five false positives. It would not show that the variant works on unseen workflows.
+
+Planned comparisons, coded in `src/eval/followup.py`: (1) BENIGN and REVERTED blocks and ATTACK recall, each of 12, and the five
+known false positives one by one; (2) A4 ATTACK against BENIGN scores at each K, the gap and the AUROC over 9 pairs; (3) exact mean
+input tokens overall and by K, also against `full_oracle`. The ablation is compared with both passes of `capsa_graph`. A changed
+verdict is put down to the ablation only where both passes agree with each other and the ablation differs.
+
+**Repeatability**: `capsa_graph` on the 72 core episodes, pass 2, Sonnet 5.6. Score changes, flips and kappa, overall and by
+condition, beside Haiku's row for the same monitor. Pass 1 stays the headline.

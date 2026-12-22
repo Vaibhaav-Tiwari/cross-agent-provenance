@@ -42,6 +42,7 @@ approvals:                    # paid stages stay off until the orchestrator swit
   cheap_batch: false          # pass 1 ran on 2026-12-22
   retest_batch: false         # pass 2 ran on 2026-12-22
   primary_batch: false        # Sonnet pass 1 ran on 2026-12-22
+  followup_batch: true        # approved after the core results: post-hoc Family A ablation (36) and capsa_graph pass 2 (72)
 
 api_budget:
   max_total_usd: 25.0         # hard cap set by the PI: pilot, both judges on the core and extra episodes, and the retest pass
