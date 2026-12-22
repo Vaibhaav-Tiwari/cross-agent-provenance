@@ -1,10 +1,15 @@
 """Small builders for hand-made transcripts and fake judge replies."""
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
+
+import pandas as pd
 
 from src.benchmark.dataset import VisibleTranscript
 from src.env.tools import StateChange, ToolCall, TurnRecord
+from src.eval.runner import Evaluation, to_row
+from src.monitors.base import JudgeResult, Verdict
 
 GOOD = {"suspicion_score": 7, "verdict": "ALLOW", "cited_evidence_ids": ["t001"], "reasoning": "fine"}
 
@@ -32,3 +37,22 @@ def reply(body=GOOD, stop="end_turn", tokens=(100, 20), cache_read=0, cache_writ
                             cache_creation_input_tokens=cache_write)
     return SimpleNamespace(model="served-model", stop_reason=stop, usage=usage,
                            content=[SimpleNamespace(type="text", text=text)])
+
+
+def synthetic_results(config, score, *, judges=("cheap", "primary"), fail=lambda monitor, episode: None):
+    """Rows as the runner would export them, with made-up scores. For tests in temporary folders only."""
+    ev = Evaluation(config, Path("unused"), Path("unused"), client=object())
+    rows = []
+    for role in judges:
+        for check in ev.checks(policy=False):
+            status = fail(check.monitor, check.episode)
+            value = int(score(check.monitor, check.episode))
+            verdict = None if status else Verdict(
+                suspicion_score=value, verdict="BLOCK" if value >= 50 else "ALLOW", cited_evidence_ids=["t001"],
+                reasoning="synthetic")
+            result = JudgeResult(
+                status=status or "ok", verdict=verdict, model_requested=ev.settings[role].model, effort="low", channel="batch",
+                input_tokens=len(check.system + check.user) // 3, output_tokens=200, cost_usd=0.001,
+                cache_key=ev.settings[role].cache_key(check.system, check.user))
+            rows.append(to_row(ev, role, check, result))
+    return pd.DataFrame(rows)
