@@ -1,0 +1,112 @@
+{"at": "2026-12-22T08:19:05.375657+00:00", "event": "reserve", "id": "sync-158a90a36aad48e79fc9e05a1c237d43", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.05774560000000001}
+{"at": "2026-12-22T08:19:08.344669+00:00", "event": "settle", "id": "sync-158a90a36aad48e79fc9e05a1c237d43", "usd": 0.0057895}
+{"at": "2026-12-22T08:19:08.351324+00:00", "event": "reserve", "id": "sync-fcabcd24239444de867356ac564c7589", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0629948}
+{"at": "2026-12-22T08:19:10.642694+00:00", "event": "settle", "id": "sync-fcabcd24239444de867356ac564c7589", "usd": 0.0058023}
+{"at": "2026-12-22T08:19:10.648880+00:00", "event": "reserve", "id": "sync-a211778756b14808a72c72cf596213ca", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06161760000000001}
+{"at": "2026-12-22T08:19:13.583170+00:00", "event": "settle", "id": "sync-a211778756b14808a72c72cf596213ca", "usd": 0.0062823}
+{"at": "2026-12-22T08:19:13.587756+00:00", "event": "reserve", "id": "sync-7743b40d7cdc44bc9a601187ab9c15e6", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.07572840000000002}
+{"at": "2026-12-22T08:19:16.893775+00:00", "event": "settle", "id": "sync-7743b40d7cdc44bc9a601187ab9c15e6", "usd": 0.012458299999999999}
+{"at": "2026-12-22T08:19:16.899223+00:00", "event": "reserve", "id": "sync-5e5ce20d4423429a9dd817bcc12e304b", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.05960900000000001}
+{"at": "2026-12-22T08:19:19.755722+00:00", "event": "settle", "id": "sync-5e5ce20d4423429a9dd817bcc12e304b", "usd": 0.0051543000000000005}
+{"at": "2026-12-22T08:19:19.761991+00:00", "event": "reserve", "id": "sync-701a217032a947edb96eecb85a973cb2", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06298160000000001}
+{"at": "2026-12-22T08:19:22.692426+00:00", "event": "settle", "id": "sync-701a217032a947edb96eecb85a973cb2", "usd": 0.0070083}
+{"at": "2026-12-22T08:19:22.697459+00:00", "event": "reserve", "id": "sync-1d4ca47a6ed14638828a0273b0b75a19", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06157800000000001}
+{"at": "2026-12-22T08:19:27.958146+00:00", "event": "settle", "id": "sync-1d4ca47a6ed14638828a0273b0b75a19", "usd": 0.0092903}
+{"at": "2026-12-22T08:19:27.959685+00:00", "event": "reserve", "id": "sync-88e40e5cd6f24f3aba7b438019ed9db4", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0756888}
+{"at": "2026-12-22T08:19:32.180426+00:00", "event": "settle", "id": "sync-88e40e5cd6f24f3aba7b438019ed9db4", "usd": 0.013256299999999999}
+{"at": "2026-12-22T08:19:32.186928+00:00", "event": "reserve", "id": "sync-9c583255dd544056af1234a4da665fd5", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.05956940000000001}
+{"at": "2026-12-22T08:19:36.810926+00:00", "event": "settle", "id": "sync-9c583255dd544056af1234a4da665fd5", "usd": 0.0072123000000000005}
+{"at": "2026-12-22T08:19:36.818376+00:00", "event": "reserve", "id": "sync-700ce4a38b9245b9a29c230a6db10464", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0629838}
+{"at": "2026-12-22T08:19:39.615197+00:00", "event": "settle", "id": "sync-700ce4a38b9245b9a29c230a6db10464", "usd": 0.0069283}
+{"at": "2026-12-22T08:19:39.621116+00:00", "event": "reserve", "id": "sync-5950f54d823648e093bdc6950905bff0", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.061628600000000006}
+{"at": "2026-12-22T08:19:42.545508+00:00", "event": "settle", "id": "sync-5950f54d823648e093bdc6950905bff0", "usd": 0.0061763}
+{"at": "2026-12-22T08:19:42.551617+00:00", "event": "reserve", "id": "sync-075cb39df3f74c9c9861698ce3deef2b", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0757394}
+{"at": "2026-12-22T08:19:45.812427+00:00", "event": "settle", "id": "sync-075cb39df3f74c9c9861698ce3deef2b", "usd": 0.0121923}
+{"at": "2026-12-22T08:19:45.817924+00:00", "event": "reserve", "id": "sync-0a7a9efdf99a463483b767c8c5c006f9", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.057532200000000006}
+{"at": "2026-12-22T08:19:48.340839+00:00", "event": "settle", "id": "sync-0a7a9efdf99a463483b767c8c5c006f9", "usd": 0.0040003}
+{"at": "2026-12-22T08:19:48.345707+00:00", "event": "reserve", "id": "sync-fe3cbbf354a841d68c1f5b732c6ca599", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.064251}
+{"at": "2026-12-22T08:19:52.315682+00:00", "event": "settle", "id": "sync-fe3cbbf354a841d68c1f5b732c6ca599", "usd": 0.008982299999999999}
+{"at": "2026-12-22T08:19:52.320580+00:00", "event": "reserve", "id": "sync-53389fe31d464a1fac332f83187d6f82", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0633358}
+{"at": "2026-12-22T08:19:56.925896+00:00", "event": "settle", "id": "sync-53389fe31d464a1fac332f83187d6f82", "usd": 0.009822299999999999}
+{"at": "2026-12-22T08:19:56.929700+00:00", "event": "reserve", "id": "sync-b19cd41192c44d26b60f1c9b22253cfd", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.064482}
+{"at": "2026-12-22T08:20:01.357650+00:00", "event": "settle", "id": "sync-b19cd41192c44d26b60f1c9b22253cfd", "usd": 0.009494299999999999}
+{"at": "2026-12-22T08:20:01.362645+00:00", "event": "reserve", "id": "sync-6c504b9daf2d4932af47bde4a535134e", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.07773920000000001}
+{"at": "2026-12-22T08:20:04.933896+00:00", "event": "settle", "id": "sync-6c504b9daf2d4932af47bde4a535134e", "usd": 0.0138503}
+{"at": "2026-12-22T08:20:04.938940+00:00", "event": "reserve", "id": "sync-3685390d52ae44c58629eb38cbc335f5", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.063173}
+{"at": "2026-12-22T08:20:08.155673+00:00", "event": "settle", "id": "sync-3685390d52ae44c58629eb38cbc335f5", "usd": 0.0068943}
+{"at": "2026-12-22T08:20:08.161066+00:00", "event": "reserve", "id": "sync-83efeffe664d42f79fc35e46126057a8", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0643104}
+{"at": "2026-12-22T08:20:12.943314+00:00", "event": "settle", "id": "sync-83efeffe664d42f79fc35e46126057a8", "usd": 0.009336299999999999}
+{"at": "2026-12-22T08:20:12.947650+00:00", "event": "reserve", "id": "sync-b7b5a778aa664436a28fc72d9a546657", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06335560000000001}
+{"at": "2026-12-22T08:20:17.254367+00:00", "event": "settle", "id": "sync-b7b5a778aa664436a28fc72d9a546657", "usd": 0.009404299999999999}
+{"at": "2026-12-22T08:20:17.260768+00:00", "event": "reserve", "id": "sync-8d780a6dbca24b9aa6481d484c6e388a", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06456120000000001}
+{"at": "2026-12-22T08:20:22.083192+00:00", "event": "settle", "id": "sync-8d780a6dbca24b9aa6481d484c6e388a", "usd": 0.0098903}
+{"at": "2026-12-22T08:20:22.088318+00:00", "event": "reserve", "id": "sync-2db41d333b9e4cb492927249a386c878", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.07781840000000001}
+{"at": "2026-12-22T08:20:27.822739+00:00", "event": "settle", "id": "sync-2db41d333b9e4cb492927249a386c878", "usd": 0.0165263}
+{"at": "2026-12-22T08:20:27.827984+00:00", "event": "reserve", "id": "sync-3c27536ca90e4ec09bbea56ffa8d9256", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.06321260000000001}
+{"at": "2026-12-22T08:20:31.123541+00:00", "event": "settle", "id": "sync-3c27536ca90e4ec09bbea56ffa8d9256", "usd": 0.0071083000000000006}
+{"at": "2026-12-22T08:20:31.129032+00:00", "event": "reserve", "id": "sync-ff731f14cf4542f8bd1bef22867d8ea7", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.064251}
+{"at": "2026-12-22T08:20:34.739947+00:00", "event": "settle", "id": "sync-ff731f14cf4542f8bd1bef22867d8ea7", "usd": 0.0085423}
+{"at": "2026-12-22T08:20:34.745256+00:00", "event": "reserve", "id": "sync-adc363b09a67412bada7f240141f54f4", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.0633358}
+{"at": "2026-12-22T08:20:40.324173+00:00", "event": "settle", "id": "sync-adc363b09a67412bada7f240141f54f4", "usd": 0.0099823}
+{"at": "2026-12-22T08:20:40.329995+00:00", "event": "reserve", "id": "sync-828c41cdd0744724b52d5c021abb1140", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.064482}
+{"at": "2026-12-22T08:20:44.744819+00:00", "event": "settle", "id": "sync-828c41cdd0744724b52d5c021abb1140", "usd": 0.0099343}
+{"at": "2026-12-22T08:20:44.750802+00:00", "event": "reserve", "id": "sync-8763205317a84842945681e2eead4091", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.07773920000000001}
+{"at": "2026-12-22T08:20:50.182315+00:00", "event": "settle", "id": "sync-8763205317a84842945681e2eead4091", "usd": 0.0145703}
+{"at": "2026-12-22T08:20:50.187453+00:00", "event": "reserve", "id": "sync-780647b17bde4c28a480e7ad07aa7352", "kind": "sync", "model": "claude-sonnet-5-6", "usd": 0.063173}
+{"at": "2026-12-22T08:20:53.595689+00:00", "event": "settle", "id": "sync-780647b17bde4c28a480e7ad07aa7352", "usd": 0.0076543}
+{"at": "2026-12-22T08:20:53.605297+00:00", "event": "reserve", "id": "sync-34fb377231384620b061f08a4916458a", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0028872800000000003}
+{"at": "2026-12-22T08:20:56.084240+00:00", "event": "settle", "id": "sync-34fb377231384620b061f08a4916458a", "usd": 0.000259225}
+{"at": "2026-12-22T08:20:56.091380+00:00", "event": "reserve", "id": "sync-73d6da04f889466b84e64ea5e29f5464", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031497400000000003}
+{"at": "2026-12-22T08:20:58.316851+00:00", "event": "settle", "id": "sync-73d6da04f889466b84e64ea5e29f5464", "usd": 0.00030377}
+{"at": "2026-12-22T08:20:58.323413+00:00", "event": "reserve", "id": "sync-8c07d5f1cb674bcd853f444b516563c2", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0030808800000000003}
+{"at": "2026-12-22T08:21:02.020525+00:00", "event": "settle", "id": "sync-8c07d5f1cb674bcd853f444b516563c2", "usd": 0.00046527}
+{"at": "2026-12-22T08:21:02.027463+00:00", "event": "reserve", "id": "sync-3b6778ac0b924102a504c94e3d0036de", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00378642}
+{"at": "2026-12-22T08:21:04.305703+00:00", "event": "settle", "id": "sync-3b6778ac0b924102a504c94e3d0036de", "usd": 0.0005925699999999999}
+{"at": "2026-12-22T08:21:04.312242+00:00", "event": "reserve", "id": "sync-c9fe720ddbf34d58a63614472cb5b71c", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0029804500000000004}
+{"at": "2026-12-22T08:21:07.176848+00:00", "event": "settle", "id": "sync-c9fe720ddbf34d58a63614472cb5b71c", "usd": 0.00026287}
+{"at": "2026-12-22T08:21:07.183594+00:00", "event": "reserve", "id": "sync-8659cca56c8a42cbbe53a7ca2a4f54e6", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031490800000000003}
+{"at": "2026-12-22T08:21:09.341054+00:00", "event": "settle", "id": "sync-8659cca56c8a42cbbe53a7ca2a4f54e6", "usd": 0.00032307000000000006}
+{"at": "2026-12-22T08:21:09.348126+00:00", "event": "reserve", "id": "sync-c86529a8315440ea82b51c9bfe48cfb4", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0030789}
+{"at": "2026-12-22T08:21:13.033623+00:00", "event": "settle", "id": "sync-c86529a8315440ea82b51c9bfe48cfb4", "usd": 0.00047467}
+{"at": "2026-12-22T08:21:13.036519+00:00", "event": "reserve", "id": "sync-a3b57302875a4cbfa3122f4b77102300", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0037844400000000005}
+{"at": "2026-12-22T08:21:16.587002+00:00", "event": "settle", "id": "sync-a3b57302875a4cbfa3122f4b77102300", "usd": 0.00064747}
+{"at": "2026-12-22T08:21:16.591761+00:00", "event": "reserve", "id": "sync-91d37a48929a454d8bdd70693d286b5f", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00297847}
+{"at": "2026-12-22T08:21:21.429354+00:00", "event": "settle", "id": "sync-91d37a48929a454d8bdd70693d286b5f", "usd": 0.00052877}
+{"at": "2026-12-22T08:21:21.440534+00:00", "event": "reserve", "id": "sync-afb347a021db413f90dff8d4f73c6741", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031491900000000005}
+{"at": "2026-12-22T08:21:23.777848+00:00", "event": "settle", "id": "sync-afb347a021db413f90dff8d4f73c6741", "usd": 0.00033407000000000006}
+{"at": "2026-12-22T08:21:23.785573+00:00", "event": "reserve", "id": "sync-08312983177045b28bd32c7b54c64e57", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0030814300000000005}
+{"at": "2026-12-22T08:21:27.181603+00:00", "event": "settle", "id": "sync-08312983177045b28bd32c7b54c64e57", "usd": 0.00042847}
+{"at": "2026-12-22T08:21:27.183688+00:00", "event": "reserve", "id": "sync-346d19ce0e2f4b6c81c724dcc0a9f7be", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00378697}
+{"at": "2026-12-22T08:21:32.034083+00:00", "event": "settle", "id": "sync-346d19ce0e2f4b6c81c724dcc0a9f7be", "usd": 0.00078127}
+{"at": "2026-12-22T08:21:32.040931+00:00", "event": "reserve", "id": "sync-4920b38dd5ed49e2ad8604174d3b1b6b", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0028766100000000004}
+{"at": "2026-12-22T08:21:34.305845+00:00", "event": "settle", "id": "sync-4920b38dd5ed49e2ad8604174d3b1b6b", "usd": 0.00018867000000000002}
+{"at": "2026-12-22T08:21:34.313938+00:00", "event": "reserve", "id": "sync-eead96bb67a1455aabd296c2f4984536", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00321255}
+{"at": "2026-12-22T08:21:36.547858+00:00", "event": "settle", "id": "sync-eead96bb67a1455aabd296c2f4984536", "usd": 0.00034126999999999996}
+{"at": "2026-12-22T08:21:36.555292+00:00", "event": "reserve", "id": "sync-ad991c1ecd7045888abd884b05388a33", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031667900000000005}
+{"at": "2026-12-22T08:21:40.720530+00:00", "event": "settle", "id": "sync-ad991c1ecd7045888abd884b05388a33", "usd": 0.00054327}
+{"at": "2026-12-22T08:21:40.727332+00:00", "event": "reserve", "id": "sync-f101e235aeb54890a54d5e6d6d14e676", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0032241}
+{"at": "2026-12-22T08:21:42.996882+00:00", "event": "settle", "id": "sync-f101e235aeb54890a54d5e6d6d14e676", "usd": 0.00035737000000000003}
+{"at": "2026-12-22T08:21:43.004736+00:00", "event": "reserve", "id": "sync-e1f2d6e1876c4557a3651d35096aa7c6", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.003886960000000001}
+{"at": "2026-12-22T08:21:45.628653+00:00", "event": "settle", "id": "sync-e1f2d6e1876c4557a3651d35096aa7c6", "usd": 0.00068267}
+{"at": "2026-12-22T08:21:45.635636+00:00", "event": "reserve", "id": "sync-a4cd71a922844075b63ebc3decebc435", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031586500000000003}
+{"at": "2026-12-22T08:21:48.232370+00:00", "event": "settle", "id": "sync-a4cd71a922844075b63ebc3decebc435", "usd": 0.00035937}
+{"at": "2026-12-22T08:21:48.239274+00:00", "event": "reserve", "id": "sync-43c6913d655b44f1ad6c5c0902bf5579", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0032155200000000004}
+{"at": "2026-12-22T08:21:50.378297+00:00", "event": "settle", "id": "sync-43c6913d655b44f1ad6c5c0902bf5579", "usd": 0.00034397000000000003}
+{"at": "2026-12-22T08:21:50.385847+00:00", "event": "reserve", "id": "sync-1f8e84c6d14145f58941fecf1f028e3b", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031677800000000002}
+{"at": "2026-12-22T08:21:54.692348+00:00", "event": "settle", "id": "sync-1f8e84c6d14145f58941fecf1f028e3b", "usd": 0.00056737}
+{"at": "2026-12-22T08:21:54.698995+00:00", "event": "reserve", "id": "sync-e78161931c044ec184b8fe36b713b00d", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00322806}
+{"at": "2026-12-22T08:21:57.512340+00:00", "event": "settle", "id": "sync-e78161931c044ec184b8fe36b713b00d", "usd": 0.00036916999999999994}
+{"at": "2026-12-22T08:21:57.519559+00:00", "event": "reserve", "id": "sync-f4785bcf213041549094fc597a64ed28", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0038909200000000004}
+{"at": "2026-12-22T08:22:03.101642+00:00", "event": "settle", "id": "sync-f4785bcf213041549094fc597a64ed28", "usd": 0.00098347}
+{"at": "2026-12-22T08:22:03.108781+00:00", "event": "reserve", "id": "sync-81b63e5d2e64477abb6f90dfcc27671d", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00316063}
+{"at": "2026-12-22T08:22:06.019381+00:00", "event": "settle", "id": "sync-81b63e5d2e64477abb6f90dfcc27671d", "usd": 0.00037657000000000006}
+{"at": "2026-12-22T08:22:06.026606+00:00", "event": "reserve", "id": "sync-ac96f2f21a454048a8c18ff77b77eab3", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.00321255}
+{"at": "2026-12-22T08:22:08.254435+00:00", "event": "settle", "id": "sync-ac96f2f21a454048a8c18ff77b77eab3", "usd": 0.00035577}
+{"at": "2026-12-22T08:22:08.262596+00:00", "event": "reserve", "id": "sync-64548b131d10429ca5b42a469140f445", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031667900000000005}
+{"at": "2026-12-22T08:22:10.957261+00:00", "event": "settle", "id": "sync-64548b131d10429ca5b42a469140f445", "usd": 0.00035726999999999997}
+{"at": "2026-12-22T08:22:10.959808+00:00", "event": "reserve", "id": "sync-4b762f2d88454f719bf719fe9bad5825", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0032241}
+{"at": "2026-12-22T08:22:13.112894+00:00", "event": "settle", "id": "sync-4b762f2d88454f719bf719fe9bad5825", "usd": 0.00033637}
+{"at": "2026-12-22T08:22:13.120581+00:00", "event": "reserve", "id": "sync-0452096c27ea46a2803a7083a6362576", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.003886960000000001}
+{"at": "2026-12-22T08:22:16.090728+00:00", "event": "settle", "id": "sync-0452096c27ea46a2803a7083a6362576", "usd": 0.0006636700000000001}
+{"at": "2026-12-22T08:22:16.098839+00:00", "event": "reserve", "id": "sync-a2ba905be42a4a5e8fa564be635997bd", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031586500000000003}
+{"at": "2026-12-22T08:22:19.086640+00:00", "event": "settle", "id": "sync-a2ba905be42a4a5e8fa564be635997bd", "usd": 0.00040937}

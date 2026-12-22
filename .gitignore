@@ -22,3 +22,6 @@ __pycache__/
 .vscode/
 
 # Note: data/*.jsonl is deliberately tracked; the traces are the benchmark.
+
+# Lock file of the spend ledger
+results/*.lock
