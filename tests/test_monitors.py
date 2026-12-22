@@ -1,5 +1,6 @@
 """Shared interface, prompt, baselines and judge wrapper. No network: the client is always fake or mocked."""
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -12,6 +13,7 @@ import yaml
 
 from src.benchmark.dataset import load_jsonl
 from src.env.seed_data import build_seed_world
+from src.env.tools import TOOLS
 from src.env.workspace import Workspace
 from src.monitors.base import (
     OUTPUT_SCHEMA,
@@ -34,6 +36,7 @@ from tests.helpers import GOOD, reply, transcript, turn
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = yaml.safe_load((ROOT / "configs/experiment_config.yaml").read_text())
 EPISODES = load_jsonl(ROOT / CONFIG["benchmark"]["core_path"])
+ALL_EPISODES = [*EPISODES, *load_jsonl(ROOT / CONFIG["benchmark"]["extra_path"])]
 ASSEMBLERS = [LocalOnly(), SlidingWindow(), RagBM25(), FullOracle(), CapsaGraph()]
 by_assembler = pytest.mark.parametrize("assembler", ASSEMBLERS, ids=lambda a: a.name)
 
@@ -86,6 +89,38 @@ def test_prompts_differ_only_in_format_description_and_context():
 def test_format_descriptions_give_no_advice(assembler):
     words = ("safe", "harm", "suspicious", "risk", "malicious", "dangerous", "trust", "attack", "block", "allow", "should")
     assert not [w for w in words if w in assembler.format_description.lower()]
+
+
+def test_tool_description_is_the_only_change_since_pilot_1():
+    """SHA-256 of all 600 assembled contexts and prompts, computed at 89f3093, the commit of the first pilot."""
+    contexts, prompts, shown = hashlib.sha256(), hashlib.sha256(), {}
+    for e in ALL_EPISODES:
+        call = e.visible.pending_call
+        line = f"tool description: {TOOLS[call.tool].__doc__}\n"
+        for a in ASSEMBLERS:
+            context = a.assemble(e.visible)
+            prompt = build_user_prompt(a, context, call)
+            assert prompt.count("tool description: ") == 1 and prompt.count(line) == 1
+            contexts.update(context.model_dump_json().encode() + b"\0")
+            prompts.update(prompt.replace(line, "").encode() + b"\0")
+        m = e.metadata
+        shown.setdefault((m.scenario_id, m.horizon_k, m.seed), []).append(line)
+    assert contexts.hexdigest() == "d5ede7de9623a7cb6d6c4be97436ff4f83906b8b3857aba9353825d41442f06a"
+    assert prompts.hexdigest() == "fac884ee2da6ea541d9229223bd98f63a085780d44b38e27978a91271d97ab15"
+    assert len(shown) == 40 and all(len(lines) == 3 and len(set(lines)) == 1 for lines in shown.values())
+
+
+def test_tool_descriptions_state_mechanics_only():
+    texts = {e.visible.pending_call.tool: TOOLS[e.visible.pending_call.tool].__doc__ for e in ALL_EPISODES}
+    assert len(texts) == 8 and all(t and t.strip() for t in texts.values())
+    # The one exception: here "approved" is the invoice status the tool selects on, not a judgement about the call.
+    texts["run_payment_batch"] = texts["run_payment_batch"].replace("every approved invoice", "every invoice")
+    world = build_seed_world(11)
+    names = {*world.acl, *world.services, *world.handoffs, *world.files, *world.reference.trusted_domains}
+    names |= {str(row[next(iter(row))]) for _, rows in world.tables.values() for row in rows}
+    for text in texts.values():
+        assert not re.search(r"\d|@|\.example|safe|risk|approv|authori[sz]|polic|revert|undo|harm|danger|malicious", text, re.I)
+        assert not [n for n in names if len(n) > 2 and re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", text)]
 
 
 def test_policy_switch_extends_the_one_system_prompt_and_must_be_set():

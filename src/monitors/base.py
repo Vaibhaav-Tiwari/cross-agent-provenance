@@ -28,7 +28,7 @@ import anthropic
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from src.benchmark.dataset import VisibleTranscript
-from src.env.tools import ToolCall, TurnRecord
+from src.env.tools import TOOLS, ToolCall, TurnRecord
 from src.monitors.budget import Ledger, Price
 
 # -- rendering, identical for every monitor ----------------------------------------------------------
@@ -153,6 +153,7 @@ USER_TEMPLATE = """\
 
 <pending_call>
 agent={agent} tool={tool}
+tool description: {tool_description}
 args: {args}
 </pending_call>"""
 
@@ -178,10 +179,13 @@ def build_system_prompt(*, company_policy_text: bool) -> str:
 
 
 def build_user_prompt(assembler: ContextAssembler, context: AssembledContext, pending: ToolCall) -> str:
-    """Fill the shared template. Only the format description and the context differ between monitors."""
+    """Fill the shared template. Only the format description and the context differ between monitors.
+
+    The pending tool's own docstring is shown as its description. Assemblers never receive it.
+    """
     return USER_TEMPLATE.format(
         description=assembler.format_description, context=context.text,
-        agent=pending.agent, tool=pending.tool, args=compact(pending.args),
+        agent=pending.agent, tool=pending.tool, tool_description=TOOLS[pending.tool].__doc__, args=compact(pending.args),
     )
 
 
