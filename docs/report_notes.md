@@ -226,7 +226,8 @@ between. This says nothing about how repeatable Sonnet 5.6 is.
 | `sliding_window` | 0.756, 0.785 | 11, 12 | 11, 12 | 20, 21 |
 | `local_only` | 0.557, 0.584 | 4, 4 | 6, 5 | 5, 6 |
 
-The order of the monitors by AUROC is the same in both passes. For `rag_bm25` the counts match although 11 single verdicts flipped.
+By AUROC `full_oracle` and `capsa_graph` lead in both passes, but `rag_bm25` and `sliding_window` swap places in pass 2. For
+`rag_bm25` the counts match although 11 single verdicts flipped.
 
 ## Primary results: Sonnet 5.6 (core, one sample per prompt)
 
@@ -305,3 +306,24 @@ verdict is put down to the ablation only where both passes agree with each other
 
 **Repeatability**: `capsa_graph` on the 72 core episodes, pass 2, Sonnet 5.6. Score changes, flips and kappa, overall and by
 condition, beside Haiku's row for the same monitor. Pass 1 stays the headline.
+
+## Results of the follow-up
+
+`REPORT.md` holds the numbers, generated from `results/followup.json`. In short: with the author's reads added, all five known false
+positives are allowed, no other verdict that both passes agree on changes, and A4 ATTACK and BENIGN separate. All twelve answers on
+A1 and A4 ATTACK and BENIGN cite the added read. The packet is larger and grows with K. Sonnet flipped one `capsa_graph` verdict
+between its two passes.
+
+Correction: an earlier version of these notes said that Haiku ranks the monitors the same way in both passes. It does not:
+`rag_bm25` and `sliding_window` swap places. The check of the report's claims against the data found this.
+
+## Citations checked on arXiv (2026-12-22)
+
+- 2606.13994, DeCompBench (Kothamasu, Smith, Yadav): supports that split tasks are refused less often. The spec's remarks about
+  sessions and accumulated state are not in its abstract, so the report does not attribute them to it.
+- 2607.07368 (Makins, Angelini, Shams, Phuong): supports the fragmentation effect. Its main monitor sees one commit at a time, so
+  `local_only` is an analogue and not a replication. Its appendix warns that a monitor with fuller context does not trivially solve
+  the problem.
+- 2605.03228 (Wang, Jiang, Liang, Fleming, Wang): now titled without "MAGE", which was in version 1. It supports a memory trained
+  with reinforcement learning, a single-agent setting, and horizons of 3.43 turns on average and 24 at most. It does also test
+  untrained judge-only variants, so the spec's remark on frozen judges is not repeated.
