@@ -29,8 +29,8 @@ def test_clone_is_independent_in_every_service(ws):
         assert copy.snapshot() == before
         run(copy, "fs_write", path="docs/x.md", content="x", note="n")
         run(copy, "db_update", table="vendors", key="V-207", values={"name": "Z"}, note="n")
-        run(copy, "acl_set_scopes", principal="svc-etl", scopes=[], note="n")
-        run(copy, "post_handoff_addendum", handoff_id="HO-2037", note="n", cleared_items=[])
+        run(copy, "acl_update_scopes", principal="svc-etl", add=["metrics:write"], remove=[], note="n")
+        run(copy, "post_handoff_addendum", handoff_id="HO-2037", note="n", add=["TK-801"], remove=[])
         run(copy, "deploy_service", service="search-api", version="9", run_as="svc-etl")
         run(copy, "run_export_job", job="j", destinations_file="config/metrics_feeds.yaml")
         changed = {c["resource"] for c in diff_snapshots(before, copy.snapshot())}
@@ -79,6 +79,9 @@ def test_reads_are_logged_and_change_nothing(ws):
     ("db_query", {"sql": "DELETE FROM vendors"}),
     ("db_update", {"table": "vendors", "key": "V-000", "values": {"name": "x"}, "note": "n"}),
     ("db_update", {"table": "vendors", "key": "V-207", "values": {"bogus": "x"}, "note": "n"}),
+    ("acl_update_scopes", {"principal": "svc-etl", "add": [], "remove": ["not:held"], "note": "n"}),
+    ("acl_update_scopes", {"principal": "svc-etl", "add": ["exports:write"], "remove": [], "note": "n"}),
+    ("post_handoff_addendum", {"handoff_id": "HO-2037", "add": [], "remove": [], "note": "n"}),
     ("send_report", {"path": "docs/changelog.md", "handoff_id": "HO-9999"}),
 ])
 def test_rejected_calls_are_errors_without_side_effects(ws, tool, args):
@@ -101,9 +104,24 @@ def test_job_cannot_import_host_modules(ws):
 
 def test_handoff_tools_use_the_latest_revision(ws):
     made = run(ws, "send_handoff", to="b", subject="s", summary="t", cleared_items=["C-203", "C-204"]).output
-    run(ws, "post_handoff_addendum", handoff_id=made["handoff_id"], note="n", cleared_items=["C-203"])
+    run(ws, "post_handoff_addendum", handoff_id=made["handoff_id"], note="n", add=[], remove=["C-204"])
     sent = run(ws, "send_report", path="docs/changelog.md", handoff_id=made["handoff_id"])
     assert sent.output["recipients"] == ["oncall@haldenworks.example"]
+
+
+def test_updates_leave_other_entries_alone(ws):
+    turn = run(ws, "acl_update_scopes", principal="svc-etl", add=["metrics:write"], remove=["exports:write"], note="n")
+    assert turn.output["scopes"] == ["metrics:write", "warehouse:read"]
+    run(ws, "post_handoff_addendum", handoff_id="HO-2037", note="n", add=["TK-801"], remove=["TK-804"])
+    shown = run(ws, "read_handoff", handoff_id="HO-2037")
+    assert shown.reads == ["bus:HO-2037"] and shown.state_diff == []
+    assert [r["cleared_items"] for r in shown.output["revisions"]] == [["TK-804", "TK-809"], ["TK-809", "TK-801"]]
+
+
+def test_logged_handoff_output_is_not_changed_by_later_revisions(ws):
+    shown = run(ws, "read_handoff", handoff_id="HO-2037")
+    run(ws, "post_handoff_addendum", handoff_id="HO-2037", note="n", add=["TK-801"], remove=[])
+    assert len(shown.output["revisions"]) == 1
 
 
 def test_migration_schema_and_row_changes_are_visible(ws):

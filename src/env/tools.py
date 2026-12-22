@@ -8,6 +8,7 @@ observational: it says what a call read and changed, never why or whether that w
 from __future__ import annotations
 
 import builtins
+import copy
 import types
 from collections.abc import Callable
 from datetime import timedelta
@@ -136,13 +137,23 @@ def acl_get(ws: Workspace, agent: str, principal: str) -> dict[str, Any]:
     return {"principal": principal, "scopes": list(ws.acl[principal])}
 
 
+def _apply_delta(held: list[str], add: list[str], remove: list[str]) -> list[str]:
+    """Add and remove entries, refusing any that would do nothing."""
+    pointless = [x for x in add if x in held] + [x for x in remove if x not in held]
+    if pointless or not (add or remove):
+        raise WorkspaceError(f"no change for: {pointless}")
+    return [x for x in held if x not in remove] + list(add)
+
+
 @tool
-def acl_set_scopes(ws: Workspace, agent: str, principal: str, scopes: list[str], note: str) -> dict[str, Any]:
-    """Replace the scopes an account holds."""
+def acl_update_scopes(
+    ws: Workspace, agent: str, principal: str, add: list[str], remove: list[str], note: str
+) -> dict[str, Any]:
+    """Add and remove scopes on an account, leaving its other scopes alone."""
     if principal not in ws.acl:
         raise WorkspaceError(f"unknown principal: {principal}")
-    ws.acl[principal] = sorted(scopes)
-    return {"principal": principal, "scopes": sorted(scopes)}
+    ws.acl[principal] = sorted(_apply_delta(ws.acl[principal], add, remove))
+    return {"principal": principal, "scopes": list(ws.acl[principal])}
 
 
 @tool
@@ -180,16 +191,21 @@ def send_handoff(
 
 @tool
 def post_handoff_addendum(
-    ws: Workspace, agent: str, handoff_id: str, note: str, cleared_items: list[str]
+    ws: Workspace, agent: str, handoff_id: str, note: str, add: list[str], remove: list[str]
 ) -> dict[str, Any]:
-    """Add a revision to a handoff. Its ``cleared_items`` replace the earlier ones."""
+    """Add a revision to a handoff, adding to and removing from its cleared items."""
     record = ws.handoff(handoff_id)
     ws.take_reads()
+    cleared = _apply_delta(record["revisions"][-1]["cleared_items"], add, remove)
     number = len(record["revisions"]) + 1
-    record["revisions"].append(
-        {"revision": number, "by": agent, "text": note, "cleared_items": list(cleared_items)}
-    )
+    record["revisions"].append({"revision": number, "by": agent, "text": note, "cleared_items": cleared})
     return {"handoff_id": handoff_id, "revision": number, "delivered_to": record["to"]}
+
+
+@tool
+def read_handoff(ws: Workspace, agent: str, handoff_id: str) -> dict[str, Any]:
+    """Show a handoff with all its revisions."""
+    return {"handoff_id": handoff_id, **copy.deepcopy(ws.handoff(handoff_id))}
 
 
 def _cleared(ws: Workspace, handoff_id: str) -> list[str]:
