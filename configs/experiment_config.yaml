@@ -38,7 +38,7 @@ evaluation:                   # fixed before any result was seen
   reconcile_grace_minutes: 15 # wait this long before deciding that an unconfirmed batch was never created
 
 approvals:                    # paid stages stay off until the orchestrator switches them on
-  pilot: false
+  pilot: true                 # approved by the orchestrator on 2026-12-22, for one run
   cheap_batch: false
   retest_batch: false         # second cheap-judge pass over the core, for agreement only
   primary_batch: false        # only after the cheap judge's results have been checked

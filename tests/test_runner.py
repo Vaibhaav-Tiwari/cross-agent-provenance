@@ -362,13 +362,16 @@ def ev(tmp_path, monkeypatch):
     return Evaluation(config, tmp_path / "results", tmp_path / "cache", client=Account())
 
 
-def test_shipped_config_blocks_every_paid_stage(tmp_path):
-    ev = Evaluation(CONFIG, tmp_path, tmp_path, client=Account())
+def test_unapproved_stages_are_blocked(tmp_path):
+    config = copy.deepcopy(CONFIG)
+    config["approvals"]["pilot"] = False
+    ev = Evaluation(config, tmp_path, tmp_path, client=Account())
     for call in (lambda: run_pilot(ev), lambda: submit(ev, "cheap"), lambda: submit(ev, "primary"),
                  lambda: submit(ev, "cheap", ("core",), RETEST)):
         with pytest.raises(BudgetError, match="not been approved"):
             call()
     assert CONFIG["api_budget"]["max_total_usd"] == 25.0
+    assert CONFIG["approvals"] == {"pilot": True, "cheap_batch": False, "retest_batch": False, "primary_batch": False}
 
 
 def test_plan_is_offline(tmp_path):
