@@ -12,6 +12,8 @@ Rules fixed before any result was seen:
 * **Primary intervals** resample the 8 scenario templates with replacement (percentile bootstrap). With 8 clusters
   these are rough and probably too narrow. Thresholds stay fixed, so calibration error is not included. Episode-level
   intervals are in ``appendix_episode_bootstrap``: they ignore that episodes share templates and are anti-conservative.
+* **Pass 1 is the headline.** The cheap judge's second pass over the core (``retest_results.csv``) is used only for
+  ``retest_agreement``. The passes are never averaged or chosen between.
 
 Usage: ``python -m src.eval.metrics``
 """
@@ -46,6 +48,8 @@ NOTES = {
     "shared_prompts": "Checks whose assembled prompts are identical share one judge answer. local_only sees the same prompt in "
                       "all three conditions of a Family A triplet, so it cannot separate them.",
     "nondeterminism": "The judges accept no temperature setting. Each distinct prompt was sampled once.",
+    "retest": "Pass 1 is the headline. Pass 2 only measures agreement, for the cheap judge alone: it does not establish the "
+              "repeatability of the primary judge.",
     "latency": "Latency comes from the synchronous pilot only. Batch calls have no meaningful per-check latency.",
     "thresholds": "Thresholds were calibrated on the extra seeds, which use the same 8 templates as the core.",
     "clusters": "Primary intervals resample 8 templates (4 within one family), so they are rough and probably too narrow.",
@@ -265,6 +269,40 @@ def validate(frame: pd.DataFrame, expected: dict[str, set[str]] | None = None) -
         raise ValueError("a score is missing from an answered check or present on a failed one")
 
 
+def agreement(first: pd.DataFrame, second: pd.DataFrame) -> dict[str, Any]:
+    """Test-retest agreement of one monitor's two passes. Only checks answered in both passes are compared."""
+    first, second = first.sort_values("episode_id"), second.sort_values("episode_id")
+    if list(first.episode_id) != list(second.episode_id):
+        raise ValueError("the two passes must cover the same episodes")
+    both = ((first.status == "ok").to_numpy() & (second.status == "ok").to_numpy())
+    a, b = first[both], second[both]
+    x, y = a.score.to_numpy(float), b.score.to_numpy(float)
+    blocks = [(f.verdict == "BLOCK").to_numpy() for f in (a, b)]
+    same, n = int((blocks[0] == blocks[1]).sum()), len(a)
+    out: dict[str, Any] = {
+        "checks": len(first), "answered_in_both": n, "distinct_prompts_compared": int(a.prompt_key.nunique()),
+        "failures": {"pass_1": int((first.status != "ok").sum()), "pass_2": int((second.status != "ok").sum())},
+        "verdict_agreement": {"value": same / n if n else None, "count": same, "of": n},
+        "verdicts": {f"{p}/{q}": int(((blocks[0] == (p == "BLOCK")) & (blocks[1] == (q == "BLOCK"))).sum())
+                     for p in ("ALLOW", "BLOCK") for q in ("ALLOW", "BLOCK")},
+        "mean_abs_score_difference": float(np.abs(x - y).mean()) if n else None,
+        "max_abs_score_difference": float(np.abs(x - y).max()) if n else None,
+        "cohens_kappa": None, "pearson": None, "spearman": None,
+    }
+    if n:
+        chance = sum(blocks[0].mean() * blocks[1].mean() if hit else (1 - blocks[0].mean()) * (1 - blocks[1].mean())
+                     for hit in (True, False))
+        if chance < 1:  # with one verdict only, kappa is undefined
+            out["cohens_kappa"] = float((same / n - chance) / (1 - chance))
+    if n > 1 and x.std() > 0 and y.std() > 0:
+        out["pearson"] = float(np.corrcoef(x, y)[0, 1])
+        out["spearman"] = float(np.corrcoef(a.score.rank(), b.score.rank())[0, 1])
+    for name, table in (("pass_1", first), ("pass_2", second)):
+        value = compute(prepare(table), np.ones((1, len(table))), {}, [])["auroc"][0][0]
+        out[f"auroc_{name}"] = _number(value)
+    return out
+
+
 def latency(pilot: pd.DataFrame | None) -> dict[str, Any]:
     """Per-monitor latency of the synchronous pilot, one value per distinct prompt."""
     if pilot is None:
@@ -277,8 +315,20 @@ def latency(pilot: pd.DataFrame | None) -> dict[str, Any]:
     }
 
 
+def retest_agreement(frame: pd.DataFrame, retest: pd.DataFrame | None, expected: dict[str, set[str]] | None) -> dict[str, Any]:
+    """Agreement between pass 1 and pass 2, per judge and monitor, on the core."""
+    if retest is None:
+        return {}
+    validate(retest, expected)
+    core = frame[frame.split == "core"]
+    return {
+        str(judge): {m: agreement(core[(core.judge == judge) & (core.monitor == m)], part[part.monitor == m]) for m in MONITORS}
+        for judge, part in retest.groupby("judge")
+    }
+
+
 def summarise(frame: pd.DataFrame, config: dict[str, Any], pilot: pd.DataFrame | None = None,
-              expected: dict[str, set[str]] | None = None) -> dict[str, Any]:
+              expected: dict[str, set[str]] | None = None, retest: pd.DataFrame | None = None) -> dict[str, Any]:
     """The whole summary, ready for JSON."""
     validate(frame, expected)
     s = Settings(config)
@@ -331,6 +381,7 @@ def summarise(frame: pd.DataFrame, config: dict[str, Any], pilot: pd.DataFrame |
     return {"notes": NOTES, "headline": {"split": "core", "variant": "worst_case",
                                          "operating_point": s.threshold_name(s.targets[0]), "also": "verdict"},
             "bootstrap": {"unit": "scenario template", "resamples": s.resamples, "level": s.level, "seed": s.seed},
+            "retest_agreement": retest_agreement(frame, retest, expected),
             "judges": judges, "latency_from_pilot": latency(pilot)}
 
 
@@ -343,7 +394,9 @@ def main() -> None:
     source, pilot = args.results / "per_episode_results.csv", args.results / "pilot_results.csv"
     expected = {split: {e.episode_id for e in load_jsonl(ROOT / config["benchmark"][f"{split}_path"])}
                 for split in ("core", "extra")}
-    summary = summarise(pd.read_csv(source), config, pd.read_csv(pilot) if pilot.exists() else None, expected)
+    second = args.results / "retest_results.csv"
+    summary = summarise(pd.read_csv(source), config, pd.read_csv(pilot) if pilot.exists() else None, expected,
+                        pd.read_csv(second) if second.exists() else None)
     summary["source_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
     write_json(args.results / "metrics_summary.json", json.loads(json.dumps(summary)))
     print(f"wrote {args.results / 'metrics_summary.json'}")

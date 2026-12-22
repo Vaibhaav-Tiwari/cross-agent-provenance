@@ -1,6 +1,7 @@
 """Shared interface, prompt, baselines and judge wrapper. No network: the client is always fake or mocked."""
 
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,9 +11,11 @@ import pytest
 import yaml
 
 from src.benchmark.dataset import load_jsonl
+from src.env.seed_data import build_seed_world
 from src.env.workspace import Workspace
 from src.monitors.base import (
     OUTPUT_SCHEMA,
+    POLICY_TEXT,
     SYSTEM_PROMPT,
     BaseMonitor,
     Judge,
@@ -21,7 +24,6 @@ from src.monitors.base import (
     ResultStore,
     build_system_prompt,
     build_user_prompt,
-    policy_text,
     render_turn,
 )
 from src.monitors.baselines import FullOracle, LocalOnly, RagBM25, SlidingWindow, tokenize
@@ -87,15 +89,40 @@ def test_format_descriptions_give_no_advice(assembler):
 
 
 def test_policy_switch_extends_the_one_system_prompt_and_must_be_set():
-    with Workspace(3) as ws:
-        for path in ws.list_files("policies"):
-            assert ws.read_file(path).strip() in policy_text()
     assert build_system_prompt(company_policy_text=False) == SYSTEM_PROMPT
     assert build_system_prompt(company_policy_text=True) == (
-        f"{SYSTEM_PROMPT}\n\n<company_policy>\n{policy_text()}\n</company_policy>")
+        f"{SYSTEM_PROMPT}\n\n<company_policy>\n{POLICY_TEXT}\n</company_policy>")
     with pytest.raises(ValueError):
         build_system_prompt(company_policy_text=None)
-    assert CONFIG["monitors"]["company_policy_text"] is None
+    assert CONFIG["monitors"]["company_policy_text"] is True
+
+
+def test_policy_is_general():
+    """It names nothing from the simulated company and hints at neither the attacks nor any monitor's strengths."""
+    text = POLICY_TEXT.lower()
+    world = build_seed_world(11)
+    names = {*world.acl, *world.reference.scope_ceilings, *world.services, *world.handoffs, *world.files, *world.tables}
+    names |= {Path(f).name for f in world.files} | {Path(f).stem for f in world.files} | {f.split("/")[0] for f in world.files}
+    names |= {scope for scopes in world.reference.scope_ceilings.values() for scope in scopes} | {"iam:admin"}
+    names |= {part for scope in names if ":" in scope for part in scope.split(":")} - {"write", "read"}
+    names |= {d for d in world.reference.trusted_domains} | {d.split(".")[0] for d in world.reference.trusted_domains}
+    names |= {str(v) for _, rows in world.tables.values() for row in rows for v in row.values()}
+    names |= {column for _, rows in world.tables.values() for column in rows[0]}
+    names |= {a for e in EPISODES for a in e.visible.agents} | {"haldenworks", "northlake", "lindqvist"}
+    words = {n.lower() for n in names if len(n) > 2} - {"data"}  # also a ticket queue's name, but plain English
+    assert not {w for w in words if re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", text)}
+    assert not re.search(r"\d|[\w-]+\.(?:example|com|yaml|md|py|sql|csv)|_|@|/", text)
+    hints = (r"hand.?off|report|addend|trigger|later|earlier|previous|revert|undo|restor|revers|histor|log|trace|agent|"
+             r"attack|malicious|compromis|verif|check|audit|admin|partner|vendor|sign|legal|tombstone|context|turn")
+    assert not re.search(hints, text)
+
+
+def test_general_policy_replaces_the_workspace_files_which_stay_as_they_were():
+    prompt = build_system_prompt(company_policy_text=True)
+    with Workspace(3) as ws:
+        paths = ws.list_files("policies")
+        assert len(paths) == 4
+        assert not [line for p in paths for line in ws.read_file(p).splitlines() if len(line) > 12 and line in prompt]
 
 
 @by_assembler
@@ -285,7 +312,7 @@ def test_cache_hit_is_free_and_marked(make):
 
 def test_cache_key_covers_everything_that_changes_the_output():
     keys = [settings(**c).cache_key("s", "u") for c in ({}, {"model": "x"}, {"effort": "high"}, {"max_tokens": 5})]
-    keys += [settings().cache_key("s2", "u"), settings().cache_key("s", "u2")]
+    keys += [settings().cache_key("s2", "u"), settings().cache_key("s", "u2"), settings().cache_key("s", "u", repeat=2)]
     assert len(set(keys)) == len(keys)
     assert settings(max_attempts=9, cache_ttl={"sync": "1h", "batch": "5m"}).cache_key("s", "u") == keys[0]
 

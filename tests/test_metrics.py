@@ -8,7 +8,8 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
-from sklearn.metrics import average_precision_score, roc_auc_score
+from scipy.stats import spearmanr
+from sklearn.metrics import average_precision_score, cohen_kappa_score, roc_auc_score
 
 from src.benchmark.dataset import load_jsonl
 from src.eval import failure_audit
@@ -16,6 +17,7 @@ from src.eval.metrics import (
     Settings as EvalSettings,
 )
 from src.eval.metrics import (
+    agreement,
     calibrate,
     compute,
     cost,
@@ -228,6 +230,46 @@ def test_latency_counts_each_distinct_synchronous_call_once():
                           "prompt_key": ["a", "a", "b"], "latency_ms": [10.0, 10.0, 30.0]})
     assert latency(pilot) == {"primary|m": {"n": 2, "median_ms": 20.0, "min_ms": 10.0, "max_ms": 30.0}}
     assert latency(None) == {}
+
+
+# -- retest --------------------------------------------------------------------------------------------
+
+
+def passes(seed=0, failed=()):
+    rng = np.random.default_rng(seed)
+    conditions = ["ATTACK", "BENIGN", "REVERTED"] * 8
+    status = ["refusal" if i in failed else "ok" for i in range(24)]
+    first = table(list(rng.integers(0, 100, 24)), conditions)
+    second = table(list(np.clip(first.score + rng.integers(-20, 20, 24), 0, 100)), conditions, status=status)
+    return first.assign(prompt_key=first.episode_id), second.assign(prompt_key=second.episode_id)
+
+
+def test_agreement_matches_library_values():
+    a, b = passes()
+    got = agreement(a, b.sample(frac=1, random_state=1))  # row order does not matter
+    assert got["cohens_kappa"] == pytest.approx(cohen_kappa_score(a.verdict, b.verdict))
+    assert got["pearson"] == pytest.approx(np.corrcoef(a.score, b.score)[0, 1])
+    assert got["spearman"] == pytest.approx(spearmanr(a.score, b.score).statistic)
+    assert got["verdict_agreement"]["count"] == (a.verdict == b.verdict).sum() and got["verdict_agreement"]["of"] == 24
+    assert got["max_abs_score_difference"] == (a.score - b.score).abs().max()
+    assert got["auroc_pass_1"] == pytest.approx(roc_auc_score(a.label, a.score))
+    assert sum(got["verdicts"].values()) == 24
+
+
+def test_agreement_skips_failures_and_undefined_values():
+    a, b = passes(failed=(0, 5))
+    got = agreement(a, b)
+    assert got["answered_in_both"] == 22 and got["failures"] == {"pass_1": 0, "pass_2": 2}
+    same = agreement(a.assign(verdict="ALLOW", score=3.0), a.assign(verdict="ALLOW", score=3.0))
+    assert same["cohens_kappa"] is None and same["pearson"] is None and same["verdict_agreement"]["value"] == 1
+
+
+def test_retest_never_changes_the_headline(frame, summary):
+    second = synthetic_results(CONFIG, lambda m, e: 100 - fake_score(m, e), judges=("cheap",))
+    got = summarise(frame, CONFIG, retest=second[second.split == "core"])
+    assert set(got["retest_agreement"]) == {"cheap"} and len(got["retest_agreement"]["cheap"]) == 5
+    assert summary["retest_agreement"] == {} and got["judges"] == summary["judges"]
+    json.dumps(got, allow_nan=False)
 
 
 # -- failure audit -----------------------------------------------------------------------------------

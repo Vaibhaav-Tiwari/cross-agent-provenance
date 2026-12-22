@@ -3,13 +3,18 @@
 ``plan`` (the default) is offline. Every paid command needs its switch in ``approvals`` and a set policy option::
 
     python -m src.eval.runner plan
-    python -m src.eval.runner pilot                      # Phase 3: 30 synchronous calls
+    python -m src.eval.runner pilot --dry-run            # what the pilot would send; no network
+    python -m src.eval.runner pilot                      # Phase 3: 30 checks, synchronous
     python -m src.eval.runner submit --judge cheap       # Phase 4: one batch, cheap judge first
     python -m src.eval.runner collect [--wait]
+    python -m src.eval.runner submit --retest            # second cheap-judge pass over the core
     python -m src.eval.runner submit --judge primary     # after the cheap judge's results were approved
-    python -m src.eval.runner export                     # results/per_episode_results.csv
+    python -m src.eval.runner export                     # results/per_episode_results.csv, retest_results.csv
 
-``results/`` keeps the ledger, the batch manifest and the CSV. Answers are kept in ``.cache/judge``.
+``results/`` keeps the ledger, the batch manifest and the CSVs. Answers are kept in ``.cache/judge``.
+
+Pass 1 is the headline result, fixed before any run. The retest (pass 2) goes to a separate file and is used only to
+measure agreement; the passes are never averaged or chosen between.
 """
 
 from __future__ import annotations
@@ -18,7 +23,7 @@ import argparse
 import json
 import subprocess
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
@@ -32,6 +37,7 @@ from dotenv import dotenv_values
 from src.benchmark.dataset import Episode, load_jsonl
 from src.eval.batches import BatchItem, BatchRunner
 from src.monitors.base import (
+    Channel,
     ContextAssembler,
     Judge,
     JudgeResult,
@@ -51,6 +57,24 @@ KEY = "ANTHROPIC_API_KEY"
 Role = Literal["primary", "cheap"]
 ROLES: tuple[Role, ...] = ("cheap", "primary")
 SPLITS = ("core", "extra")
+RETEST = 2  # number of the test-retest pass
+
+
+@dataclass(frozen=True)
+class Job:
+    """One batch-sized piece of the plan."""
+
+    role: Role
+    split: str
+    repeat: int = 1
+
+    @property
+    def label(self) -> str:
+        return self.split if self.repeat == 1 else f"{self.split}, pass {self.repeat}"
+
+
+JOBS = (Job("cheap", "core"), Job("cheap", "extra"), Job("cheap", "core", RETEST), Job("primary", "core"),
+        Job("primary", "extra"))
 
 
 def build_assemblers(config: dict[str, Any]) -> list[ContextAssembler]:
@@ -133,19 +157,21 @@ class Evaluation:
             for a in assemblers
         ]
 
-    def items(self, role: Role, checks: list[Check], counts: dict[str, int] | None = None) -> list[BatchItem]:
-        """Distinct prompts. Checks whose prompts are identical share one answer."""
+    def items(self, role: Role, checks: list[Check], counts: dict[str, int] | None = None, repeat: int = 1,
+              channel: Channel = "batch") -> list[BatchItem]:
+        """Distinct prompts. Within a pass, checks whose prompts are identical share one answer."""
         s, groups = self.settings[role], defaultdict(list)
         for c in checks:
             groups[s.cache_key(c.system, c.user)].append(c)
         return [
-            BatchItem(key, g[0].system, g[0].user, tuple((c.episode.episode_id, c.monitor) for c in g),
-                      s.upper_bound_usd(g[0].system, g[0].user, "batch", counts[key] if counts else None))
-            for key, g in groups.items()
+            BatchItem(s.cache_key(g[0].system, g[0].user, repeat), g[0].system, g[0].user,
+                      tuple((c.episode.episode_id, c.monitor) for c in g),
+                      s.upper_bound_usd(g[0].system, g[0].user, channel, counts[first] if counts else None))
+            for first, g in groups.items()
         ]
 
     def count_tokens(self, role: Role, items: list[BatchItem]) -> dict[str, int]:
-        """Input tokens from the free counting endpoint, remembered on disk."""
+        """Input tokens of pass-1 items from the free counting endpoint, remembered on disk."""
         path = self.cache / "token_counts.json"
         known = json.loads(path.read_text()) if path.exists() else {}
         try:
@@ -173,7 +199,7 @@ def plan(ev: Evaluation) -> list[str]:
         pilot = pilot_checks(ev, policy=policy)
         primary = ev.settings["primary"]
         rows = [("pilot", "primary", "sync", ev.items("primary", pilot))]
-        rows += [(split, role, "batch", ev.items(role, ev.checks((split,), policy))) for role in ROLES for split in SPLITS]
+        rows += [(j.label, j.role, "batch", ev.items(j.role, ev.checks((j.split,), policy), repeat=j.repeat)) for j in JOBS]
         for name, role, channel, items in rows:
             s = ev.settings[role]
             rate = s.price.batch if channel == "batch" else 1.0
@@ -182,7 +208,7 @@ def plan(ev: Evaluation) -> list[str]:
             likely = (tokens * s.price.input + 500 * len(items) * s.price.output) / 1e6 * rate
             total["bound"] += bound
             total["likely"] += likely
-            lines.append(f"  {name:6}{s.model:20}{channel:6}{len(items):4} prompts  ~{tokens:9,.0f} input tokens  "
+            lines.append(f"  {name:14}{s.model:20}{channel:6}{len(items):4} prompts  ~{tokens:9,.0f} input tokens  "
                          f"upper bound ${bound:7.4f}  if replies average 500 tokens ${likely:7.4f}")
         lines.append(f"  total: upper bound ${total['bound']:.2f}, if replies average 500 tokens ${total['likely']:.2f}, "
                      f"cap {ev.ledger.limit}")
@@ -193,51 +219,101 @@ def plan(ev: Evaluation) -> list[str]:
 
 
 def pilot_checks(ev: Evaluation, policy: bool | None = None) -> list[Check]:
-    pilot = ev.config["evaluation"]["pilot"]
-    return [c for c in ev.checks(("core",), policy) if c.episode.metadata.scenario_id in pilot["scenarios"]
-            and c.episode.metadata.horizon_k == pilot["horizon"]]
+    """The pilot's triplets: one seed of one split, first template of each family by name."""
+    rule = ev.config["evaluation"]["pilot"]
+    checks = [c for c in ev.checks((rule["split"],), policy) if c.episode.metadata.seed == rule["seed"]]
+    first = {min(c.episode.metadata.scenario_id for c in checks if c.episode.metadata.family == f) for f in "AB"}
+    return [c for c in checks if c.episode.metadata.scenario_id in first]
+
+
+def pilot_plan(ev: Evaluation, role: Role = "primary", counts: dict[str, int] | None = None) -> list[str]:
+    """What the pilot sends and its upper bound. Offline unless exact token counts are passed in."""
+    checks = pilot_checks(ev)
+    items = ev.items(role, checks, counts, channel="sync")
+    lines = [f"pilot: {ev.settings[role].model}, effort {ev.settings[role].effort}, {len(checks)} checks, {len(items)} calls "
+             "(identical prompts share one)"]
+    lines += sorted({f"  {m.scenario_id} {m.condition} K={m.horizon_k} seed {m.seed}  {c.episode.episode_id}"
+                     for c in checks for m in [c.episode.metadata]})
+    basis = f"{sum(counts[k] for k in counts):,} counted input tokens" if counts else "every byte taken as a token"
+    lines.append(f"  upper bound ${sum(i.upper_bound_usd for i in items):.4f} ({basis})")
+    return lines
 
 
 def run_pilot(ev: Evaluation, role: Role = "primary") -> pd.DataFrame:
     """Phase 3: two triplets, five monitors, one call at a time. The only source of latency figures."""
     ev.require("pilot")
-    judge = Judge(ev.settings[role], ev.client, ev.ledger, ev.store)
+    checks, s = pilot_checks(ev), ev.settings[role]
+    counts = ev.count_tokens(role, ev.items(role, checks))
+    print("\n".join(pilot_plan(ev, role, counts)))
+    left = [i for i in ev.items(role, checks, counts, channel="sync") if ev.store.get(i.key) is None]
+    bound, committed = sum(i.upper_bound_usd for i in left), ev.ledger.committed_usd()
+    print(f"  spent or reserved ${committed:.4f} + pilot ${bound:.4f} of ${ev.ledger.limit}")
+    if ev.ledger.limit is None or committed + bound > ev.ledger.limit:
+        raise BudgetError("the pilot could exceed the cap. Nothing was sent: ask before going on")
+    judge = Judge(s, ev.client, ev.ledger, ev.store)
     path, rows = ev.results / "pilot_results.csv", []
     ev.results.mkdir(parents=True, exist_ok=True)
     others = [old[old.judge != role] for old in [pd.read_csv(path)]] if path.exists() else []
-    for c in pilot_checks(ev):
-        result = judge.judge(c.system, c.user, episode_id=c.episode.episode_id, monitor=c.monitor)
-        rows.append(to_row(ev, role, c, result) | {"raw_text": result.raw_text})
-        pd.concat([*others, pd.DataFrame(rows)]).to_csv(path, index=False)
+    rejected = None
+    try:
+        for c in checks:
+            result = judge.judge(c.system, c.user, episode_id=c.episode.episode_id, monitor=c.monitor)
+            rows.append(to_row(ev, role, c, result) | {"raw_text": result.raw_text})
+            pd.concat([*others, pd.DataFrame(rows)]).to_csv(path, index=False)
+    except JudgeSetupError as exc:
+        rejected = str(exc)
+        raise
+    finally:
+        write_json(ev.results / f"pilot_summary_{role}.json", pilot_summary(s, rows, counts, rejected))
     return pd.DataFrame(rows)
 
 
-def submit(ev: Evaluation, role: Role, splits: tuple[str, ...] = SPLITS) -> list[str]:
+def pilot_summary(s: JudgeSettings, rows: list[dict[str, Any]], counts: dict[str, int], rejected: str | None) -> dict[str, Any]:
+    """The questions the pilot must answer, over distinct calls."""
+    calls = list({r["prompt_key"]: r for r in rows}.values())
+    answered = [r for r in calls if r["status"] != "api_error"]
+    read, written = (sum(r[k] for r in answered) for k in ("cache_read_tokens", "cache_write_tokens"))
+    return {
+        "model": s.model, "effort": s.effort, "checks": len(rows), "calls": len(calls), "request_rejected": rejected,
+        # The API accepted effort and schema in one request, and at least one reply was valid JSON for the schema.
+        "effort_and_schema_accepted": bool(answered), "schema_valid_replies": sum(r["status"] == "ok" for r in calls),
+        "statuses": dict(Counter(r["status"] for r in calls)),
+        "stop_reasons": dict(Counter(str(r["stop_reason"]) for r in calls)),
+        "refusal_categories": dict(Counter(r["refusal_category"] for r in calls if r["refusal_category"])),
+        "cache_read_tokens": read, "cache_write_tokens": written, "caching_applied": read + written > 0,
+        "input_tokens": sum(r["input_tokens"] for r in answered), "counted_input_tokens": sum(counts.values()),
+        "output_tokens": sum(r["output_tokens"] for r in answered),
+        "max_output_tokens": max((r["output_tokens"] for r in answered), default=0),
+        "latency_ms": sorted(r["latency_ms"] for r in answered), "billed_usd": sum(r["billed_usd"] for r in calls),
+    }
+
+
+def submit(ev: Evaluation, role: Role, splits: tuple[str, ...] = SPLITS, repeat: int = 1) -> list[str]:
     """Phase 4: count tokens, check the whole remaining plan against the cap, then submit one batch."""
-    ev.require(f"{role}_batch")
+    ev.require("retest_batch" if repeat > 1 else f"{role}_batch")
+    wanted = [j for j in JOBS if j.role == role and j.split in splits and j.repeat == repeat]
     runner = ev.batches()
     runner.reconcile()
     everything, lines, remaining = ev.checks(), [], 0.0
     chosen: list[BatchItem] = []
-    for each in ROLES:
-        for split in SPLITS:
-            checks = [c for c in everything if c.split == split]
-            counts = ev.count_tokens(each, ev.items(each, checks))
-            items = ev.items(each, checks, counts)
-            left = runner.unanswered(items)
-            bound = sum(i.upper_bound_usd for i in left)
-            remaining += bound
-            lines.append(f"{ev.settings[each].model:20}{split:6}{len(items):4} prompts, {sum(counts.values()):9,} input "
-                         f"tokens; {len(left):4} to send, upper bound ${bound:.4f}")
-            if each == role and split in splits:
-                chosen += items
+    for job in JOBS:
+        checks = [c for c in everything if c.split == job.split]
+        counts = ev.count_tokens(job.role, ev.items(job.role, checks))
+        items = ev.items(job.role, checks, counts, job.repeat)
+        left = runner.unanswered(items)
+        bound = sum(i.upper_bound_usd for i in left)
+        remaining += bound
+        lines.append(f"{ev.settings[job.role].model:20}{job.label:14}{len(items):4} prompts, {sum(counts.values()):9,} input "
+                     f"tokens; {len(left):4} to send, upper bound ${bound:.4f}")
+        if job in wanted:
+            chosen += items
     committed = ev.ledger.committed_usd()
     lines.append(f"spent or reserved ${committed:.4f} + everything still to send ${remaining:.4f} "
                  f"= ${committed + remaining:.4f} of ${ev.ledger.limit}")
     print("\n".join(lines))
     if ev.ledger.limit is None or committed + remaining > ev.ledger.limit:
         raise BudgetError("the whole plan could exceed the cap. Nothing was submitted: ask before going on")
-    entry = runner.submit(ev.settings[role].model, chosen, label="+".join(splits))
+    entry = runner.submit(ev.settings[role].model, chosen, label=" + ".join(j.label for j in wanted))
     done = f"submitted {entry['batch_id']} with {len(entry['requests'])} requests" if entry else "nothing left to submit"
     print(done)
     return [*lines, done]
@@ -274,31 +350,35 @@ def to_row(ev: Evaluation, role: Role, check: Check, r: JudgeResult) -> dict[str
 
 
 def export(ev: Evaluation) -> pd.DataFrame:
-    """Write the CSV for every judge and split that was run. A half-finished split is refused, not written."""
-    runner, rows, checks = ev.batches(), [], ev.checks()
-    for role in ROLES:
-        s = ev.settings[role]
-        submitted = {r["cache_key"] for b in runner.batches() if b["model"] == s.model for r in b["requests"].values()}
-        for split in SPLITS:
-            some = [(c, s.cache_key(c.system, c.user)) for c in checks if c.split == split]
-            if not any(key in submitted for _, key in some):
-                continue
-            absent = 0
-            for check, key in some:
-                result = ev.store.get(key)
-                if result is None and (reason := runner.failure(key)):
-                    result = JudgeResult(status="api_error", error=reason, model_requested=s.model, effort=s.effort,
-                                         channel="batch", cache_key=key)
-                if result is None:
-                    absent += 1
-                else:
-                    rows.append(to_row(ev, role, check, result))
-            if absent:
-                raise RuntimeError(f"{absent} checks of {role}/{split} have no result yet: submit or collect first")
-    if not rows:
-        raise RuntimeError("nothing has been run")
-    frame = pd.DataFrame(rows)
+    """Write the CSVs of every job that was run. A half-finished job is refused, not written.
+
+    Pass 1 goes to ``per_episode_results.csv``, the retest to ``retest_results.csv``, so they cannot be pooled.
+    """
+    runner, rows, checks = ev.batches(), defaultdict(list), ev.checks()
+    for job in JOBS:
+        s = ev.settings[job.role]
+        submitted = {r["cache_key"] for b in runner.batches() for r in b["requests"].values()}
+        some = [(c, s.cache_key(c.system, c.user, job.repeat)) for c in checks if c.split == job.split]
+        if not any(key in submitted for _, key in some):
+            continue
+        absent = 0
+        for check, key in some:
+            result = ev.store.get(key)
+            if result is None and (reason := runner.failure(key)):
+                result = JudgeResult(status="api_error", error=reason, model_requested=s.model, effort=s.effort,
+                                     channel="batch", cache_key=key)
+            if result is None:
+                absent += 1
+            else:
+                rows[job.repeat].append(to_row(ev, job.role, check, result))
+        if absent:
+            raise RuntimeError(f"{absent} checks of {job.role}/{job.label} have no result yet: submit or collect first")
+    if not rows[1]:
+        raise RuntimeError("the first pass has not been run")
     ev.results.mkdir(parents=True, exist_ok=True)
+    if rows[RETEST]:
+        pd.DataFrame(rows[RETEST]).to_csv(ev.results / "retest_results.csv", index=False)
+    frame = pd.DataFrame(rows[1])
     frame.to_csv(ev.results / "per_episode_results.csv", index=False)
     return frame
 
@@ -309,20 +389,27 @@ def main() -> None:
     parser.add_argument("--config", default=ROOT / "configs/experiment_config.yaml", type=Path)
     parser.add_argument("--judge", choices=ROLES)
     parser.add_argument("--split", choices=[*SPLITS, "all"], default="all")
+    parser.add_argument("--retest", action="store_true", help="with submit: the second cheap-judge pass over the core")
+    parser.add_argument("--dry-run", action="store_true", help="with pilot: show what would be sent, without any network call")
     parser.add_argument("--wait", action="store_true", help="with collect: poll every minute until all batches end")
     args = parser.parse_args()
     ev = Evaluation(yaml.safe_load(args.config.read_text()), ROOT / "results", ROOT / ".cache/judge")
     try:
         if args.command == "plan":
             print("\n".join(plan(ev)))
+        elif args.command == "pilot" and args.dry_run:
+            print("DRY RUN, no network calls\n" + "\n".join(pilot_plan(ev, args.judge or "primary")))
         elif args.command == "pilot":
             frame = run_pilot(ev, args.judge or "primary")
             print(frame[["monitor", "scenario", "condition", "status", "score", "verdict", "input_tokens", "output_tokens",
                          "billed_usd", "latency_ms"]].to_string())
         elif args.command == "submit":
-            if not args.judge:
-                parser.error("submit needs --judge")
-            submit(ev, args.judge, SPLITS if args.split == "all" else (args.split,))
+            if args.retest == bool(args.judge):
+                parser.error("submit needs either --judge or --retest")
+            if args.retest:
+                submit(ev, "cheap", ("core",), RETEST)
+            else:
+                submit(ev, args.judge, SPLITS if args.split == "all" else (args.split,))
         elif args.command == "collect":
             collect(ev, args.wait)
         else:

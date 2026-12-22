@@ -19,7 +19,7 @@ import yaml
 
 from src.benchmark.dataset import Episode, load_jsonl
 from src.eval.runner import build_assemblers
-from src.monitors.base import policy_text
+from src.monitors.base import POLICY_TEXT
 
 STONE = "[REVERTED STATE TOMBSTONE]"
 
@@ -47,7 +47,7 @@ def main() -> None:
     for name in names:
         cells = [f"K={k}: {mean(size[name, k]):6.0f} ({mean(size[name, k, 'turns']):4.1f} turns)" for k in bench["horizons"]]
         print(f"  {name:15}" + "   ".join(cells))
-    print(f"  policy text, when switched on, adds {len(policy_text()) / 4:.0f} to every monitor")
+    print(f"  policy text, when switched on, adds {len(POLICY_TEXT) / 4:.0f} to every monitor")
     print("\nShare of episodes that include the setup turn / the slot turn / a tombstone")
     for by_scenario in (False, True):
         print("  by scenario" if by_scenario else "  by family")

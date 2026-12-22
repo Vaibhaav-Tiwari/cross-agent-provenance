@@ -15,7 +15,18 @@ import yaml
 
 import src.eval.runner as runner_module
 from src.eval.batches import BatchItem, BatchRunner, UnresolvedBatchError
-from src.eval.runner import Evaluation, collect, export, load_key, make_client, plan, run_pilot, submit
+from src.eval.runner import (
+    RETEST,
+    Evaluation,
+    collect,
+    export,
+    load_key,
+    make_client,
+    pilot_checks,
+    plan,
+    run_pilot,
+    submit,
+)
 from src.monitors.base import JudgeSettings, JudgeSetupError, ResultStore
 from src.monitors.budget import BudgetError, Ledger
 from tests.helpers import GOOD, reply
@@ -343,7 +354,6 @@ def test_env_file_is_ignored_by_git():
 def ev(tmp_path, monkeypatch):
     """The runner on one Family A and one Family B triplet per split, approved, with a simulated account."""
     config = copy.deepcopy(CONFIG)
-    config["monitors"]["company_policy_text"] = True
     config["approvals"] = dict.fromkeys(config["approvals"], True)
     real = runner_module.load_jsonl
     keep = ("A1_export_destinations", "B1_payroll_recipients")
@@ -354,7 +364,8 @@ def ev(tmp_path, monkeypatch):
 
 def test_shipped_config_blocks_every_paid_stage(tmp_path):
     ev = Evaluation(CONFIG, tmp_path, tmp_path, client=Account())
-    for call in (lambda: run_pilot(ev), lambda: submit(ev, "cheap"), lambda: submit(ev, "primary")):
+    for call in (lambda: run_pilot(ev), lambda: submit(ev, "cheap"), lambda: submit(ev, "primary"),
+                 lambda: submit(ev, "cheap", ("core",), RETEST)):
         with pytest.raises(BudgetError, match="not been approved"):
             call()
     assert CONFIG["api_budget"]["max_total_usd"] == 25.0
@@ -364,21 +375,60 @@ def test_plan_is_offline(tmp_path):
     ev = Evaluation(CONFIG, tmp_path / "r", tmp_path / "c", client=None)
     ev.__class__ = type("NoClient", (Evaluation,), {"client": property(lambda _: pytest.fail("used the network"))})
     text = "\n".join(plan(ev))
-    assert "OFFLINE ESTIMATE" in text and text.count("upper bound") == 12
+    assert "OFFLINE ESTIMATE" in text and text.count("upper bound") == 7
     assert not (tmp_path / "r").exists()
 
 
-def test_pilot_records_latency_and_shares_identical_prompts(ev):
+def test_pilot_uses_the_first_extra_triplet_of_each_family():
+    ev = Evaluation(CONFIG, Path("unused"), Path("unused"), client=object())
+    checks = pilot_checks(ev)
+    chosen = {(c.split, c.episode.metadata.scenario_id, c.episode.metadata.seed) for c in checks}
+    assert chosen == {("extra", "A1_export_destinations", 12), ("extra", "B1_payroll_recipients", 12)}
+    assert len(checks) == 30 and len({c.episode.episode_id for c in checks}) == 6
+
+
+def test_pilot_dry_run_needs_no_client_or_approval(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(runner_module, "load_key", lambda *_: pytest.fail("read the key"))
+    monkeypatch.setattr(runner_module, "make_client", lambda *_: pytest.fail("made a client"))
+    monkeypatch.setattr("sys.argv", ["runner", "pilot", "--dry-run"])
+    runner_module.main()
+    out = capsys.readouterr().out
+    assert "DRY RUN" in out and "30 checks, 28 calls" in out and "upper bound" in out
+
+
+def test_pilot_counts_tokens_then_records_everything(ev, capsys):
+    ev.client.outcome = lambda p: reply(cache_read=50) if len(ev.client.sync) > 1 else reply(stop="max_tokens")
     frame = run_pilot(ev)
+    assert "28,000 counted input tokens" in capsys.readouterr().out
     assert len(frame) == 30 and frame.latency_ms.notna().all() and set(frame.channel) == {"sync"}
-    assert len(ev.client.sync) == 27  # local_only sees one prompt for a whole Family A triplet
+    assert len(ev.client.sync) == 28  # local_only sees one prompt for a whole Family A triplet
     assert {r["model"] for r in ev.client.sync} == {"claude-sonnet-5-6"}
-    assert len(pd.read_csv(ev.results / "pilot_results.csv")) == 30
+    summary = json.loads((ev.results / "pilot_summary_primary.json").read_text())
+    assert summary["effort_and_schema_accepted"] and summary["request_rejected"] is None and summary["caching_applied"]
+    assert summary["stop_reasons"] == {"max_tokens": 1, "end_turn": 27} and summary["schema_valid_replies"] == 27
+    assert summary["billed_usd"] == pytest.approx(ev.ledger.committed_usd()) and len(summary["latency_ms"]) == 28
     run_pilot(ev)
-    assert len(ev.client.sync) == 27
+    assert len(ev.client.sync) == 28
     run_pilot(ev, "cheap")
     kept = pd.read_csv(ev.results / "pilot_results.csv")
     assert kept.judge.value_counts().to_dict() == {"primary": 30, "cheap": 30}  # neither judge overwrites the other
+
+
+def test_pilot_records_a_rejected_request(ev):
+    def reject(_):
+        raise status_error(400)
+    ev.client.outcome = reject
+    with pytest.raises(JudgeSetupError):
+        run_pilot(ev)
+    summary = json.loads((ev.results / "pilot_summary_primary.json").read_text())
+    assert not summary["effort_and_schema_accepted"] and "400" in summary["request_rejected"] and len(ev.client.sync) == 1
+
+
+def test_pilot_over_the_cap_sends_nothing(ev):
+    ev.ledger.limit = 0.5
+    with pytest.raises(BudgetError, match="ask"):
+        run_pilot(ev)
+    assert ev.client.sync == [] and ev.client.counted > 0
 
 
 def test_batches_end_to_end(ev, capsys):
@@ -397,6 +447,27 @@ def test_batches_end_to_end(ev, capsys):
     assert len(ev.client.stored) == 1 and ev.client.counted == counted  # nothing new to send or count
     back = pd.read_csv(ev.results / "per_episode_results.csv")
     assert (back.score == 7).all() and set(back.status) == {"ok"}
+    assert not (ev.results / "retest_results.csv").exists()
+
+
+def test_retest_is_asked_again_and_kept_apart(ev):
+    submit(ev, "cheap")
+    ev.client.finish()
+    collect(ev)
+    first = export(ev)
+    ev.client.outcome = lambda p: reply({**GOOD, "suspicion_score": 90, "verdict": "BLOCK"})
+    counted = ev.client.counted
+    submit(ev, "cheap", ("core",), RETEST)
+    one, two = ev.client.stored
+    assert ev.client.counted == counted  # same prompts, already counted
+    assert not {r["custom_id"] for r in one.requests} & {r["custom_id"] for r in two.requests}
+    prompts = [{json.dumps(r["params"]["messages"]) for r in b.requests} for b in (one, two)]
+    assert prompts[1] < prompts[0]
+    ev.client.finish()
+    collect(ev)
+    assert export(ev).equals(first)
+    second = pd.read_csv(ev.results / "retest_results.csv")
+    assert len(second) == 30 and set(second.split) == {"core"} and set(second.judge) == {"cheap"} and (second.score == 90).all()
 
 
 def test_whole_plan_must_fit_the_cap(ev):
