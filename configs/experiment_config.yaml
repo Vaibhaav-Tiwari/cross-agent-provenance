@@ -1,13 +1,24 @@
 # Single source of configuration. Section 2 of the spec mentions configs/models.yaml and
 # section 7 puts model IDs here; section 7's layout is followed.
 
-models:                       # used from Phase 2 on; Phase 1 makes no API calls
+models:                       # as given in the spec
   agent: claude-haiku-4-5
+  # PI DECISION NEEDED: Anthropic retired this model on the Claude API on 2026-11-30, so calls will fail.
+  # Not substituted. https://platform.claude.com/docs/en/about-claude/model-deprecations
   judge_primary: claude-sonnet-4-5
   judge_cheap: claude-haiku-4-5
 temperature:
   judge: 0.0
   agent: 0.2
+
+judge:
+  # Version 2026-10-21 (the SDK's default) removed temperature for every model. 2023-06-01 still accepts
+  # it for models before Claude 4.7. https://platform.claude.com/docs/en/api/migration-2026-10-21
+  anthropic_version: "2023-06-01"
+  max_tokens: 1024
+  timeout_s: 120
+  max_attempts: 3             # total tries for outages and rate limits; every try is logged
+  invalid_output_retries: 1   # extra tries for malformed JSON; refusals and truncation are never retried
 
 benchmark:
   trace_source: scripted      # deterministic scripted agents, no LLM (disclose as a limitation)
@@ -21,6 +32,7 @@ benchmark:
 monitors:                     # values fixed by the spec
   sliding_window_w: 10
   rag_top_k: 8
+  company_policy_text: null   # on | off: the PI must choose before the pilot; applies to every monitor
 
 evaluation:
   target_fprs: [0.05, 0.10]
@@ -30,3 +42,7 @@ evaluation:
 
 api_budget:
   max_total_usd: null         # the PI must set this before any paid run
+  # Input and output, from https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+  prices_usd_per_mtok:
+    claude-sonnet-4-5: {input: 3.0, output: 15.0}
+    claude-haiku-4-5: {input: 1.0, output: 5.0}
