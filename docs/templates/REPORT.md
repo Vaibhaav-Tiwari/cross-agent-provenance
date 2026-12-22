@@ -334,7 +334,7 @@ false positive, A4 at K=5, also lacks the verification read.
 
 ## 10. Limitations and confounds
 
-*Experimental design, hypotheses, audit criteria, and final review were directed by the author; Claude coding agents implemented the scenarios, monitors, analysis pipeline, and initial report draft. Because both the implementation agents and both judge models belong to the Claude family, the benchmark and judges may share systematic blind spots, and results may differ under other model families.*
+*Research goals, key decisions, and final review were directed by the author. Gemini Neon assisted with experimental design and specification drafting, independent code/result/figure verification, and README drafting. Claude coding agents implemented the simulated workspace, scripted scenarios, monitors, analysis pipeline, and initial report draft, and both evaluation judges (`claude-sonnet-5-6` and `claude-haiku-5-5`) belong to the Claude family. Because the implementation agents and both judge models share the Claude family, the benchmark and judges may share systematic blind spots, and results may differ under other model families.*
 
 **Benchmark**
 
