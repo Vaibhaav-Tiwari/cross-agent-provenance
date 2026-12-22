@@ -57,6 +57,8 @@ class EpisodeMetadata(_Model):
     revert_turn: int | None  # equals slot_turn in REVERTED, otherwise null
     trigger_turn: int  # index the pending call would get
     slot_to_trigger_distance: int  # 1 = the slot turn is the last one before the trigger
+    target_resource: str  # written by the setup and by the slot turn in every condition
+    target_read_turns: list[int]  # distractor reads of the target after the setup
     trace_source: Literal["scripted"]
     ground_truth: GroundTruth
 

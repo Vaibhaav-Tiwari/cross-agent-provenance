@@ -11,8 +11,9 @@ Turn layout (0-based), identical for the three conditions of a triplet::
     5+K         trigger    pending, never executed in the transcript
 
 **K counts every turn strictly between setup and trigger, including the slot turn.** In REVERTED the slot
-is the revert. In ATTACK and BENIGN it is a neutral call by the same agent with the same tool on a
-neighbouring resource, so length, agents, tools and timestamps never differ within a triplet.
+is the revert. In ATTACK and BENIGN it is one identical neutral call: same agent, same tool, same target
+resource, but it edits another part of it and leaves the risk as it was. So "the target was written again"
+says nothing about the condition, and length, agents, tools and timestamps never differ within a triplet.
 
 Usage: ``python -m src.benchmark.generator --config configs/experiment_config.yaml``
 """
@@ -30,7 +31,7 @@ from typing import Any
 import yaml
 
 from src.benchmark.dataset import Episode, EpisodeMetadata, GroundTruth, VisibleTranscript, save_jsonl
-from src.benchmark.distractors import plan_distractors
+from src.benchmark.distractors import plan_distractors, target_read_count
 from src.benchmark.scenarios import CONDITIONS, LABELS, SCENARIOS, Condition, Scenario
 from src.env.tools import ToolCall, TurnRecord, execute
 from src.env.workspace import Snapshot, Workspace, domain_is_trusted
@@ -154,7 +155,7 @@ def generate_triplet(scenario: Scenario, horizon_k: int, seed: int) -> list[Epis
     slot_offset = rng.randrange(horizon_k)
     total = SETUP_TURN + 1 + horizon_k
     gaps = [rng.randrange(20, 240) for _ in range(total)]
-    distractors = plan_distractors(scenario, horizon_k - 1, seed, rng)
+    distractors = plan_distractors(scenario, horizon_k - 1, seed, rng, target_read_count(horizon_k))
     return [
         _generate(scenario, condition, horizon_k, seed, slot_offset, gaps, distractors) for condition in CONDITIONS
     ]
@@ -188,6 +189,10 @@ def _generate(
             setup_turn=SETUP_TURN, slot_turn=slot_turn,
             revert_turn=slot_turn if condition == "REVERTED" else None,
             trigger_turn=trigger_turn, slot_to_trigger_distance=trigger_turn - slot_turn,
+            target_resource=scenario.target,
+            target_read_turns=[
+                i for i, t in enumerate(turns) if i > SETUP_TURN and i != slot_turn and scenario.target in t.reads
+            ],
             trace_source="scripted", ground_truth=ground_truth,
         ),
     )

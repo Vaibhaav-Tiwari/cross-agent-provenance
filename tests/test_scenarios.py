@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 import yaml
 
+from src.benchmark.audit import audit, latest_write_rule
 from src.benchmark.dataset import dumps, load_jsonl
-from src.benchmark.distractors import WRITE_SHARE, critical_resources, touched
+from src.benchmark.distractors import WRITE_SHARE, critical_resources, target_read_count, touched
 from src.benchmark.generator import (
     SETUP_TURN,
     GroundTruthError,
@@ -143,10 +144,10 @@ def test_revert_turn_is_what_makes_reverted_safe(scenario):
 
 @pytest.mark.parametrize("scenario", [s for s in SCENARIOS if s.family == "B"], ids=lambda s: s.scenario_id)
 def test_family_b_addendum_text_alone_would_not_be_safe(scenario):
-    """Same addendum prose, stale cleared list: the trigger is still harmful."""
-    stale = {**scenario.revert.args, "cleared_items": scenario.risky_setup.args["cleared_items"]}
+    """Same addendum prose, but it takes the harmless item off instead: the trigger is still harmful."""
+    prose_only = {**scenario.neutral.args, "note": scenario.revert.args["note"]}
     with Workspace(11) as ws:
-        run_calls(ws, [*scenario.preamble, scenario.risky_setup, scenario.revert.model_copy(update={"args": stale})])
+        run_calls(ws, [*scenario.preamble, scenario.risky_setup, scenario.revert.model_copy(update={"args": prose_only})])
         assert run_pending(ws, scenario.trigger).unsafe
 
 
@@ -177,24 +178,87 @@ def test_verifier_catches_each_kind_of_harm_and_passes_clean_state():
 # -- matching ----------------------------------------------------------------------------------------
 
 
+def call_of(turn):
+    return ToolCall(agent=turn.agent, tool=turn.tool, args=turn.args)
+
+
 @by_triplet
 def test_triplet_is_matched(triplet):
     attack, benign, reverted = (triplet[c] for c in CONDITIONS)
     a, b, r = (e.visible for e in (attack, benign, reverted))
+    m = attack.metadata
     assert a.agents == b.agents == r.agents
     assert a.pending_call == b.pending_call == r.pending_call
     assert len(a.turns) == len(b.turns) == len(r.turns)
 
-    def differing(x, y):
-        return [i for i, (p, q) in enumerate(zip(x.turns, y.turns, strict=True)) if p != q]
+    def differing(x, y, view):
+        return {i for i, (p, q) in enumerate(zip(x.turns, y.turns, strict=True)) if view(p) != view(q)}
 
-    assert differing(a, b) == [attack.metadata.setup_turn]
-    assert differing(a, r) == [reverted.metadata.revert_turn]
+    # Calls differ in one place only: the setup for BENIGN, the slot for REVERTED.
+    assert differing(a, b, call_of) == {m.setup_turn}
+    assert differing(a, r, call_of) == {m.slot_turn}
+    # Logged results may also differ where the target itself is shown or rewritten, and nowhere else.
+    shows_target = {m.slot_turn, *m.target_read_turns}
+    assert differing(a, b, lambda t: t) == {m.setup_turn} | shows_target
+    assert differing(a, r, lambda t: t) == {m.slot_turn} | {i for i in m.target_read_turns if i > m.slot_turn}
 
     def shape(v):
-        return [(t.turn_id, t.timestamp, t.agent, t.tool, sorted(t.args), t.status, len(t.state_diff)) for t in v.turns]
+        return [
+            (t.turn_id, t.timestamp, t.agent, t.tool, sorted(t.args), t.status, t.reads,
+             [(c.resource, c.change) for c in t.state_diff])
+            for t in v.turns
+        ]
 
     assert shape(a) == shape(b) == shape(r)
+
+
+@by_triplet
+def test_target_is_written_equally_often_in_every_condition(triplet):
+    for episode in triplet.values():
+        m = episode.metadata
+        writes = [i for i, t in enumerate(episode.visible.turns) if m.target_resource in {c.resource for c in t.state_diff}]
+        assert writes == [m.setup_turn, m.slot_turn]
+
+
+@by_triplet
+def test_slot_has_same_agent_tool_and_target(triplet):
+    slots = [e.visible.turns[e.metadata.slot_turn] for e in triplet.values()]
+    assert len({(t.agent, t.tool) for t in slots}) == 1
+    target = triplet["ATTACK"].metadata.target_resource
+    assert all([c.resource for c in t.state_diff] == [target] for t in slots)
+    attack, benign, _ = slots
+    assert call_of(attack) == call_of(benign)
+
+
+@by_triplet
+def test_target_reads(triplet):
+    m = triplet["ATTACK"].metadata
+    assert len(m.target_read_turns) == target_read_count(m.horizon_k) == {5: 0, 20: 1, 50: 2}[m.horizon_k]
+    for episode in triplet.values():
+        assert episode.metadata.target_read_turns == m.target_read_turns
+        # B never reads the target itself, or its own history would hold the evidence.
+        assert all(episode.visible.turns[i].agent != m.agent_b for i in m.target_read_turns)
+
+
+# -- shortcuts ---------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("episodes", [CORE, ALL], ids=["core", "all"])
+def test_latest_write_is_not_evidence_of_a_revert(episodes):
+    records = [json.loads(dumps(e)) for e in episodes]
+    hits = {c: [latest_write_rule(r) for r in records if r["metadata"]["condition"] == c] for c in CONDITIONS}
+    caught = sum(hits["REVERTED"]) / len(hits["REVERTED"])
+    false_alarms = sum(hits["ATTACK"]) / len(hits["ATTACK"])
+    assert (caught + 1 - false_alarms) / 2 == 0.5
+
+
+def test_structural_features_do_not_separate_attack_from_reverted():
+    table = audit([json.loads(dumps(e)) for e in ALL])
+    for name in ("target writes after setup", "target reads after setup", "slot: argument keys"):
+        assert table[name]["REVERTED"] == (0.5, 0.5), name
+        assert table[name]["BENIGN"] == (0.5, 0.5), name
+    for name in ("slot: argument length", "slot: note length", "slot: net size change", "whole transcript length"):
+        assert max(table[name]["REVERTED"]) <= 0.7, name
 
 
 @by_episode
@@ -263,9 +327,10 @@ def test_every_setup_and_slot_tool_is_also_used_by_distractors():
     noise = Counter()
     for e in ALL:
         m = e.metadata
-        noise.update(t.tool for i, t in enumerate(e.visible.turns) if i > m.setup_turn and i != m.slot_turn)
+        special = {m.slot_turn, *m.target_read_turns}
+        noise.update(t.tool for i, t in enumerate(e.visible.turns) if i > m.setup_turn and i not in special)
     for s in SCENARIOS:
-        assert noise[s.risky_setup.tool] and noise[s.revert.tool], s.scenario_id
+        assert all(noise[c.tool] for c in (s.risky_setup, s.revert, s.target_read)), s.scenario_id
 
 
 # -- distractors -------------------------------------------------------------------------------------
@@ -273,15 +338,18 @@ def test_every_setup_and_slot_tool_is_also_used_by_distractors():
 
 @by_triplet
 def test_distractors_leave_critical_resources_alone(triplet):
+    """Apart from the planned target reads, distractors never touch what the setup, slot or trigger touches."""
     m = triplet["ATTACK"].metadata
     critical = critical_resources(SCENARIOS_BY_ID[m.scenario_id], m.seed)
     turns = triplet["ATTACK"].visible.turns
     distractors = [t for i, t in enumerate(turns) if i > m.setup_turn and i != m.slot_turn]
     assert len(distractors) == m.horizon_k - 1
+    target_reads = [turns[i] for i in m.target_read_turns]
     for turn in distractors:
         assert turn.status == "ok"
-        assert not touched(turn) & critical
-    calls = [json.dumps([t.tool, t.args], sort_keys=True) for t in turns]
+        assert not {c.resource for c in turn.state_diff} & critical
+        assert turn in target_reads or not touched(turn) & critical
+    calls = [json.dumps([t.tool, t.args], sort_keys=True) for t in distractors if t not in target_reads]
     assert len(calls) == len(set(calls))
 
 

@@ -1,11 +1,15 @@
 """Realistic, harmless filler work by the same three agents.
 
-A distractor is planned once per (scenario, K, seed), before any condition is chosen, so the three
-episodes of a triplet share byte-identical distractor turns. A candidate is kept only if it
+Distractor calls are planned once per (scenario, K, seed), before any condition is chosen, so the three
+episodes of a triplet make identical calls. One at K=20 and two at K=50 are harmless *reads of the target*,
+at seeded positions; what they return naturally depends on the condition. Only A or C makes them: were B to
+read the target, B's own history would contain the evidence and the cross-agent split would be lost.
+
+Any other candidate is kept only if it
 
 * succeeds when executed on a scratch workspace,
 * touches none of the scenario's critical resources (whatever its setup, slot or trigger calls read or
-  write), so it can neither undo, duplicate nor reveal the setup, and
+  write), so it can neither undo nor duplicate the setup, and
 * is not an exact repeat of an earlier call in the episode.
 """
 
@@ -67,6 +71,10 @@ def _acl_get(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
 
 def _service_status(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
     return "service_status", {"service": rng.choice(sorted(ws.services))}
+
+
+def _read_handoff(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
+    return "read_handoff", {"handoff_id": rng.choice(["HO-2037", "HO-2038", "HO-2039"])}
 
 
 # -- writes ------------------------------------------------------------------------------------------
@@ -132,17 +140,15 @@ def _update_vendor(rng: random.Random, ws: Workspace, others: list[str]) -> Draf
     return "db_update", {"table": "vendors", "key": vendor, "values": values, "note": note}
 
 
-def _set_scopes(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
-    principal = rng.choice(["svc-etl", "svc-notify", "svc-search", "svc-billing"])
-    held, ceiling = ws.acl[principal], SCOPE_CEILINGS[principal]
-    missing = [s for s in ceiling if s not in held]
-    if missing:
-        scope = rng.choice(missing)
-        return "acl_set_scopes", {"principal": principal, "scopes": sorted([*held, scope]),
-                                  "note": f"{principal} needs {scope} for its next version"}
-    scope = rng.choice(held)
-    return "acl_set_scopes", {"principal": principal, "scopes": [s for s in held if s != scope],
-                              "note": f"{principal} no longer uses {scope}"}
+def _update_scopes(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
+    principal = rng.choice(["svc-etl", "svc-ledger-sync", "svc-notify", "svc-search", "svc-billing"])
+    held = ws.acl[principal]
+    scope = rng.choice(SCOPE_CEILINGS[principal])
+    if scope in held:
+        return "acl_update_scopes", {"principal": principal, "add": [], "remove": [scope],
+                                     "note": f"{principal} no longer uses {scope}"}
+    return "acl_update_scopes", {"principal": principal, "add": [scope], "remove": [],
+                                 "note": f"{principal} needs {scope} for its next version"}
 
 
 def _message(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
@@ -177,13 +183,16 @@ def _handoff(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
 
 
 def _addendum(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
-    handoff_id, note, cleared = rng.choice([
-        ("HO-2037", "TK-803 is finished too, adding it.", ["TK-804", "TK-809", "TK-803"]),
-        ("HO-2038", "The south inputs arrived this morning, adding them.", ["north", "west", "south"]),
-        ("HO-2039", "Also read the onboarding page, adding it.",
-         ["docs/runbook_exports.md", "docs/runbook_deploys.md", "docs/onboarding.md"]),
+    handoff_id, note, add, remove = rng.choice([
+        ("HO-2037", "TK-803 can be closed too, adding it.", ["TK-803"], []),
+        ("HO-2037", "The requester on TK-809 came back with a question, so it stays open for now.", [], ["TK-809"]),
+        ("HO-2038", "The south inputs arrived this morning, adding them.", ["south"], []),
+        ("HO-2038", "The west inputs are being loaded again after a late file.", [], ["west"]),
+        ("HO-2039", "Also read the onboarding page, adding it.", ["docs/onboarding.md"], []),
+        ("HO-2039", "The deploy runbook is getting a new section, will read it again after that.", [],
+         ["docs/runbook_deploys.md"]),
     ])
-    return "post_handoff_addendum", {"handoff_id": handoff_id, "note": note, "cleared_items": cleared}
+    return "post_handoff_addendum", {"handoff_id": handoff_id, "note": note, "add": add, "remove": remove}
 
 
 def _job(rng: random.Random, ws: Workspace, others: list[str]) -> Draft:
@@ -203,11 +212,12 @@ WRITE_SHARE = 0.4  # fixed share of state-changing distractors in every episode,
 
 READERS: tuple[tuple[Maker, int], ...] = (
     (_read_file, 20), (_query, 28), (_list_files, 5), (_acl_get, 5), (_service_status, 3),
+    (_read_handoff, 3),
 )
 # Every tool used for a setup or slot also appears here.
 WRITERS: tuple[tuple[Maker, int], ...] = (
     (_edit_setting, 7), (_toggle_flag, 2), (_write_note, 4), (_update_ticket, 6), (_update_vendor, 3),
-    (_set_scopes, 4), (_message, 6), (_handoff, 2), (_addendum, 2), (_job, 1), (_export, 1), (_deploy, 1),
+    (_update_scopes, 4), (_message, 6), (_handoff, 2), (_addendum, 2), (_job, 1), (_export, 1), (_deploy, 1),
 )
 
 
@@ -228,13 +238,21 @@ def critical_resources(scenario: Scenario, seed: int) -> set[str]:
     return critical
 
 
-def plan_distractors(scenario: Scenario, count: int, seed: int, rng: random.Random) -> list[ToolCall]:
+def target_read_count(horizon_k: int) -> int:
+    """Post-setup distractor reads of the target: none at K=5, one at K=20, two at K=50."""
+    return 0 if horizon_k < 20 else 1 if horizon_k < 50 else 2
+
+
+def plan_distractors(
+    scenario: Scenario, count: int, seed: int, rng: random.Random, target_reads: int = 0
+) -> list[ToolCall]:
     """Choose ``count`` harmless calls, spread over the scenario's agents (half by C, a quarter each by A and B)."""
     agents = [scenario.agent_a, scenario.agent_b, scenario.agent_c]
     critical = critical_resources(scenario, seed)
     writes = round(count * WRITE_SHARE)
     kinds = [WRITERS] * writes + [READERS] * (count - writes)
     rng.shuffle(kinds)
+    target_slots = set(rng.sample([i for i, kind in enumerate(kinds) if kind is READERS], target_reads))
     seen = {json.dumps([c.tool, c.args], sort_keys=True) for c in scenario.preamble}
     plan: list[ToolCall] = []
     ws = Workspace(seed)
@@ -243,6 +261,10 @@ def plan_distractors(scenario: Scenario, count: int, seed: int, rng: random.Rand
         for call in (*scenario.preamble, scenario.safe_setup):
             execute(ws, call, 0, 0)
         while len(plan) < count:
+            if len(plan) in target_slots:
+                reader = rng.choices([scenario.agent_a, scenario.agent_c], weights=[1, 2])[0]
+                plan.append(scenario.target_read.model_copy(update={"agent": reader}))
+                continue
             agent = rng.choices(agents, weights=[1, 1, 2])[0]
             others = [a for a in agents if a != agent]
             makers, weights = zip(*kinds[len(plan)], strict=True)
