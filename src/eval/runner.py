@@ -141,6 +141,11 @@ class Evaluation:
             self.results / "batches_manifest.json", max_rounds=e["max_batch_rounds"],
             grace=timedelta(minutes=e["reconcile_grace_minutes"]))
 
+    def batches_on_disk(self) -> list[dict[str, Any]]:
+        """The batch manifest, without needing a client."""
+        path = self.results / "batches_manifest.json"
+        return json.loads(path.read_text(encoding="utf-8"))["batches"] if path.exists() else []
+
     def require(self, stage: str) -> None:
         """Paid stages need an explicit approval in the config."""
         if self.config["approvals"][stage] is not True:
