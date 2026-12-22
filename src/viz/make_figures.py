@@ -60,8 +60,8 @@ def _core(summary: dict[str, Any], judge: str) -> dict[str, Any]:
     return summary["judges"][judge]["splits"]["core"]["monitors"]
 
 
-def _note(fig: Figure, summary: dict[str, Any], judge: str, *extra: str) -> None:
-    """Sample size, interval and failures under every data figure."""
+def _note(fig: Figure, summary: dict[str, Any], judge: str, *extra: str, mark: str = "") -> None:
+    """Sample size, interval and failures under every data figure. ``mark`` links the K=5 line to a mark in the panels."""
     core = _core(summary, judge)
     failed = ", ".join(f"{m} {core[m]['failures']['total']}" for m in STYLE if core[m]["failures"]["total"])
     lines = [
@@ -71,7 +71,7 @@ def _note(fig: Figure, summary: dict[str, Any], judge: str, *extra: str) -> None
         + ", ".join(f"{m} {core[m]['n']['distinct_prompts']}" for m in STYLE) + ".",
         f"Bars: {summary['bootstrap']['level']:.0%} intervals, {summary['bootstrap']['resamples']:,} resamples of whole "
         "templates. " + (f"Failed checks, counted as wrong: {failed}." if failed else "No failed checks."),
-        "* At K=5 (24 of the 72 episodes) sliding_window and full_oracle show the same turns.", *extra,
+        f"{mark}At K=5 (24 of the 72 episodes) sliding_window and full_oracle show the same turns.", *extra,
     ]
     fig.text(0.01, 0.005, "\n".join(lines), fontsize=8.5, va="bottom", ha="left", color="#333333")
 
@@ -220,7 +220,7 @@ def fig4_horizon(summary: dict[str, Any], judge: str) -> Figure:
     axes[1, 0].set_ylabel("Mean input tokens per check (log)")
     _legend(fig)
     _note(fig, summary, judge, "Each point: 12 episodes (4 ATTACK, 8 controls) from only 4 templates, so intervals are very "
-          "rough. Points are shifted sideways to avoid overlap.")
+          "rough. Points are shifted sideways to avoid overlap.", mark="* ")
     fig.tight_layout(rect=(0, 0.095, 1, 0.95))
     return fig
 

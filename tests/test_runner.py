@@ -371,7 +371,7 @@ def test_unapproved_stages_are_blocked(tmp_path):
         with pytest.raises(BudgetError, match="not been approved"):
             call()
     assert CONFIG["api_budget"]["max_total_usd"] == 25.0
-    assert CONFIG["approvals"] == {"pilot": False, "cheap_batch": False, "retest_batch": True, "primary_batch": True}
+    assert not any(CONFIG["approvals"].values())  # every approved stage has run
 
 
 def test_plan_is_offline(tmp_path):

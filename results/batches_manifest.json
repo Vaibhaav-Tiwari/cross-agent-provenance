@@ -5331,6 +5331,7 @@
   },
   {
    "batch_id": "msgbatch_01AfkY1jLXBbcZ8LLoqJcN58",
+   "cost_usd": 0.08276067000000004,
    "created_at": "2026-12-22T10:13:14.190431+00:00",
    "effort": "low",
    "intent_id": "f0eb4417de974b81919869fc1da21c6f",
@@ -8716,10 +8717,12 @@
      ]
     }
    },
-   "state": "submitted"
+   "state": "collected",
+   "unanswered": {}
   },
   {
    "batch_id": "msgbatch_014uMobWErpuuvwtiSfRhLby",
+   "cost_usd": 2.3354027500000014,
    "created_at": "2026-12-22T10:13:18.864849+00:00",
    "effort": "low",
    "intent_id": "f265ec75bff94299afdeb43f2224e366",
@@ -14043,7 +14046,8 @@
      ]
     }
    },
-   "state": "submitted"
+   "state": "collected",
+   "unanswered": {}
   }
  ]
 }

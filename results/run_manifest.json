@@ -290,7 +290,73 @@
    }
   }
  },
+ "batches": [
+  {
+   "batch_id": "msgbatch_016yDcH4s5dK82rryS9gBNNq",
+   "canceled": 0,
+   "cost_usd": 0.12552717500000005,
+   "created_at": "2026-12-22T09:02:19.835900+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core + extra",
+   "model": "claude-haiku-5-5",
+   "raw_file": "results/raw/msgbatch_016yDcH4s5dK82rryS9gBNNq.jsonl",
+   "requests": 506,
+   "sha256": "8b060288196e8a13fc7546d9dba3702dc08b1be2fa46cb6d2e557d728851d1fc",
+   "stop_reasons": {
+    "end_turn": 506
+   },
+   "succeeded": 506
+  },
+  {
+   "batch_id": "msgbatch_01AfkY1jLXBbcZ8LLoqJcN58",
+   "canceled": 0,
+   "cost_usd": 0.08276067000000004,
+   "created_at": "2026-12-22T10:13:14.190431+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core, pass 2",
+   "model": "claude-haiku-5-5",
+   "raw_file": "results/raw/msgbatch_01AfkY1jLXBbcZ8LLoqJcN58.jsonl",
+   "requests": 323,
+   "sha256": "06737b29f15cbaa8d4976fd3d38574b20533ca8be3e64ef5946cc82d50faecb1",
+   "stop_reasons": {
+    "end_turn": 323
+   },
+   "succeeded": 323
+  },
+  {
+   "batch_id": "msgbatch_014uMobWErpuuvwtiSfRhLby",
+   "canceled": 0,
+   "cost_usd": 2.3354027500000014,
+   "created_at": "2026-12-22T10:13:18.864849+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "core + extra",
+   "model": "claude-sonnet-5-6",
+   "raw_file": "results/raw/msgbatch_014uMobWErpuuvwtiSfRhLby.jsonl",
+   "requests": 506,
+   "sha256": "d6f0e76cc69cd59e5f62cf1630b2f116979484e6a9d8448fb1da4223fa8192ca",
+   "stop_reasons": {
+    "end_turn": 506
+   },
+   "succeeded": 506
+  }
+ ],
+ "cost_usd": {
+  "batches": 2.5436905950000015,
+  "ledger_total": 3.0707051250000017,
+  "synchronous_pilots": 0.5270145300000002
+ },
  "note": "Checks with an identical prompt share one sample, so they are not independent observations. Pilot 2 answers were sampled with synchronous calls, all others in a batch. Pilot 1 answers are not reused: its prompt was different.",
+ "pass_2_after_collection": {
+  "batch_ids": [
+   "msgbatch_01AfkY1jLXBbcZ8LLoqJcN58"
+  ],
+  "distinct_prompts": 323,
+  "keys_shared_with_pass_1": 0,
+  "rows": 360
+ },
  "pass_2_before_submission": {
   "answers_in_store": 0,
   "checked_at": "2026-12-22T10:13:13.125400+00:00",

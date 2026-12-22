@@ -83,7 +83,7 @@ def batch_record(ev: Evaluation, entry: dict[str, Any]) -> dict[str, Any]:
     raw = path.read_bytes()
     lines = [json.loads(line) for line in raw.splitlines()]
     kinds = Counter(line["result"]["type"] for line in lines)
-    if Counter(line["custom_id"] for line in lines) != Counter(entry["requests"]):
+    if Counter(line["custom_id"] for line in lines) != Counter(list(entry["requests"])):
         raise ValueError(f"{path.name}: custom ids do not match the manifest one to one")
     if b"sk-ant" in raw or load_key().encode() in raw:
         raise ValueError(f"{path.name} contains a key")

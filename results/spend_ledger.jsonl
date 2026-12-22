@@ -226,3 +226,5 @@
 {"at": "2026-12-22T09:09:38.566298+00:00", "event": "settle", "id": "9b55670c03df4581affb1915cf4f317b", "usd": 0.12552717500000005}
 {"at": "2026-12-22T10:13:14.190955+00:00", "event": "reserve", "id": "f0eb4417de974b81919869fc1da21c6f", "kind": "batch", "label": "core, pass 2", "model": "claude-haiku-5-5", "requests": 323, "usd": 0.47522629000000005}
 {"at": "2026-12-22T10:13:18.865436+00:00", "event": "reserve", "id": "f265ec75bff94299afdeb43f2224e366", "kind": "batch", "label": "core + extra", "model": "claude-sonnet-5-6", "requests": 506, "usd": 14.8639436}
+{"at": "2026-12-22T10:16:35.303448+00:00", "event": "settle", "id": "f265ec75bff94299afdeb43f2224e366", "usd": 2.3354027500000014}
+{"at": "2026-12-22T10:19:38.879686+00:00", "event": "settle", "id": "f0eb4417de974b81919869fc1da21c6f", "usd": 0.08276067000000004}

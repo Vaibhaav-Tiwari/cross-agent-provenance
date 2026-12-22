@@ -1,12 +1,15 @@
 """Call accounting on the shipped prompts, and the pass 1 against pass 2 tables on made-up passes."""
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
 from sklearn.metrics import cohen_kappa_score
 
-from src.eval.manifest import accounting, before, pass_2_keys, pilot_keys
+from src.eval import manifest
+from src.eval.manifest import accounting, batch_record, before, pass_2_keys, pilot_keys
 from src.eval.reliability import analyse, kappa, pair, tables
 from src.eval.runner import RETEST, Evaluation
 from src.monitors.base import JudgeResult
@@ -80,3 +83,29 @@ def test_kappa_matches_scikit_learn(passes):
     mine = rows[rows.monitor == "full_oracle"]
     assert got == pytest.approx(cohen_kappa_score(mine.verdict, mine.verdict_2))
     assert kappa(mine.verdict[:0], mine.verdict[:0])["kappa"] is None
+
+
+def test_batch_record_reads_the_raw_file(tmp_path, monkeypatch):
+    """Ids are compared one to one with the manifest; a missing, repeated or unknown id is refused, and so is a key."""
+    monkeypatch.setattr(manifest, "load_key", lambda: "made-up-key")
+    fake = SimpleNamespace(results=tmp_path, ledger=SimpleNamespace(entries=lambda: {"i": {"usd": 0.5}}))
+    entry = {"batch_id": "b", "model": "m", "label": "l", "created_at": "t", "intent_id": "i",
+             "requests": {"x": {"cache_key": "1"}, "y": {"cache_key": "2"}}}
+    good = {"type": "succeeded", "message": {"stop_reason": "end_turn"}}
+    (tmp_path / "raw").mkdir()
+
+    def write(*ids, last=good):
+        lines = [{"custom_id": i, "result": good} for i in ids[:-1]] + [{"custom_id": ids[-1], "result": last}]
+        (tmp_path / "raw/b.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
+
+    write("y", "x", last={"type": "errored"})
+    record = batch_record(fake, entry)
+    assert (record["requests"], record["succeeded"], record["errored"], record["expired"]) == (2, 1, 1, 0)
+    assert record["cost_usd"] == 0.5 and record["stop_reasons"] == {"end_turn": 1}
+    for ids in (("x",), ("x", "y", "y"), ("x", "z")):
+        write(*ids)
+        with pytest.raises(ValueError, match="one to one"):
+            batch_record(fake, entry)
+    write("x", "y", last=good | {"note": "made-up-key"})
+    with pytest.raises(ValueError, match="contains a key"):
+        batch_record(fake, entry)
