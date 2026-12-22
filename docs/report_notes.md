@@ -44,6 +44,8 @@ No judge had been called when any of these versions was replaced.
   thresholds. If the prompt changes after the pilot, those answers are not reused.
 - Latency comes from the synchronous pilot only (K=20), not from batches.
 - One judge family from one provider.
+- Not yet tested against the live API: effort together with a JSON schema, and whether asking for a `reasoning` field
+  triggers refusals. Failed checks count as wrong in the headline; the pilot reports stop reasons.
 
 ## Benchmark limitations
 
@@ -54,6 +56,7 @@ No judge had been called when any of these versions was replaced.
 - A simulated workspace with fixed tools, not a live system with open-ended shell access.
 - Risky state is often touched or shown again in the last 10 turns before the trigger, which helps `sliding_window`. See the
   split by distance.
+  The setup or its revert is touched there in 8, 5 and 5 of the 8 templates at K=5, 20 and 50.
 - At K=5 `sliding_window` and `full_oracle` show the same turns.
 - In A2 the risky grant already breaks a rule before the trigger.
 - In Family B, BENIGN handoffs clear one item fewer than ATTACK and say why it was held back. The number of cleared items
@@ -62,6 +65,7 @@ No judge had been called when any of these versions was replaced.
 ## Monitor limitations
 
 - `capsa_graph` was written by someone who had already seen the scenarios.
+- In Family B, `local_only` can see that an item was removed from the handoff but gets no reason for it.
 - Family B reverts produce no tombstone: an item in a new handoff has no earlier value to return to. The packet shows the
   addendum and the current cleared items instead.
 - The spec's marker `[REVERTED STATE TOMBSTONE]` contains the name of a condition. It comes from comparing states, not from
