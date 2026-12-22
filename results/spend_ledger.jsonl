@@ -222,3 +222,4 @@
 {"at": "2026-12-22T08:48:41.436360+00:00", "event": "settle", "id": "sync-61eadac86cb84ffdbb15bc237f97accf", "usd": 0.00070457}
 {"at": "2026-12-22T08:48:41.445441+00:00", "event": "reserve", "id": "sync-3706961707b04ddaaa5764736f7736f8", "kind": "sync", "model": "claude-haiku-5-5", "usd": 0.0031683300000000005}
 {"at": "2026-12-22T08:48:45.009350+00:00", "event": "settle", "id": "sync-3706961707b04ddaaa5764736f7736f8", "usd": 0.00044826999999999996}
+{"at": "2026-12-22T09:02:19.836398+00:00", "event": "reserve", "id": "9b55670c03df4581affb1915cf4f317b", "kind": "batch", "label": "core + extra", "model": "claude-haiku-5-5", "requests": 506, "usd": 0.7417884650000001}

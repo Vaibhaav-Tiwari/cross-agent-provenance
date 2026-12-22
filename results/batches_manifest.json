@@ -1,0 +1,5331 @@
+{
+ "batches": [
+  {
+   "batch_id": "msgbatch_016yDcH4s5dK82rryS9gBNNq",
+   "created_at": "2026-12-22T09:02:19.835900+00:00",
+   "effort": "low",
+   "intent_id": "9b55670c03df4581affb1915cf4f317b",
+   "label": "core + extra",
+   "model": "claude-haiku-5-5",
+   "requests": {
+    "005d791dd4780953dcfba28ef56abc6279d7d855": {
+     "cache_key": "68e0507a74957ff8597ced9a2b3826fc072e802693b6b77994bd862a8d53866f",
+     "upper_bound_usd": 0.0014595349999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-46c2f557da7c",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "01092d18f30b5f3d5384c6f7deeb388abfeab515": {
+     "cache_key": "55e6aac697229b6d0d09e8d361d30386e1cfda4f05673de92f4b499a6ed9b682",
+     "upper_bound_usd": 0.00144166,
+     "used_by": [
+      {
+       "episode_id": "ep-a50056c27a68",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "01464ce6b0cfd4924388428a3a5640859f9973f2": {
+     "cache_key": "4a4726319bb334a42f9197da271c988d70c6d8e8277aa2014739bea9216b7f31",
+     "upper_bound_usd": 0.00139722,
+     "used_by": [
+      {
+       "episode_id": "ep-2eb3f85a7198",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "014750c1330da8b1a01ac421a1bd56ac5803edfa": {
+     "cache_key": "d816e6df4c2e9c991b8ba29b8741e553700b643f9f84c56de750fbceea4d3290",
+     "upper_bound_usd": 0.00144815,
+     "used_by": [
+      {
+       "episode_id": "ep-174446eac44d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "0217a2d1efe0e5687181ed2cbb4ef30e0918eb16": {
+     "cache_key": "a54320c372af6d309bb3daa376a48e407b491cd37d84c660e596059c578e986f",
+     "upper_bound_usd": 0.0014685000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-91c0c6c3e4d4",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "022cba3fc3b6f275778261f23c7f1e3225153d2a": {
+     "cache_key": "e6db2bb3fc5a44369806cd55ebd6186a173fb7c10d74d28cb6ed0f5e3b90dc23",
+     "upper_bound_usd": 0.0014402850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-75f789a04e13",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "03461381123a41f171d0499822c9208a0d6fc5a1": {
+     "cache_key": "9ae31114511aea98c1c6efdd639ef742995d8d5bc69db38aa36aedacf9c89c2d",
+     "upper_bound_usd": 0.0013783,
+     "used_by": [
+      {
+       "episode_id": "ep-de0ecab9eee1",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-e79e364ef5d6",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-ac02e82eef54",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "037aa0a6c39aee730f2b90cfab2532b20d503590": {
+     "cache_key": "50a6a8c26f6c5ce72f5f4f46a52fef7a50aca5c89f7bd46ed1d81a34c7fc99f8",
+     "upper_bound_usd": 0.0014491950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-f4244b89e7e5",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "04591c9a2d10b1eb1ffc1a84a7c4c3a59d07643e": {
+     "cache_key": "9dc75642507351c30456fb769d95c3734c136deca1c0fb1531b35fdba530fbf3",
+     "upper_bound_usd": 0.0014119050000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3328da365171",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "04862726f6f334c0d0d363ad31e0280c1ee09a9f": {
+     "cache_key": "7f2915191f3f1355aa60fa4e63819f435d68372fb882f4efdb0c039ccf161a3e",
+     "upper_bound_usd": 0.001581855,
+     "used_by": [
+      {
+       "episode_id": "ep-9eb65e418630",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "054e0a721bb176bff515b13efe60abe10a222cec": {
+     "cache_key": "b30c8c2fe104fd7e32c8ad4fe4c438a95b115aaeb94f17fbc5646d52808cf50b",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-73b72483cac8",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "056a9eead98b645a7ab5d815cb8ae1862c00b5e7": {
+     "cache_key": "52b831c2b669d9215afe3c656308d5a04ed868e825095b9feedba58f3ade9a58",
+     "upper_bound_usd": 0.0014286250000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3755250f8a9c",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "06df8c9d75a4c66d4e8902e108e95abeeefae98d": {
+     "cache_key": "fef93beb0ff7ce58cefd2c35a7673662ddf0343f5a4248eed3bf00698afca3c2",
+     "upper_bound_usd": 0.00145376,
+     "used_by": [
+      {
+       "episode_id": "ep-b737dc828b45",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "075f963b196f259befaaea3e11128c561af258a5": {
+     "cache_key": "9e4c706f6cd0df67b603149ad2f6c5a81480521e69bd9b6217ef1dbd3a3992c5",
+     "upper_bound_usd": 0.001369555,
+     "used_by": [
+      {
+       "episode_id": "ep-1c65ed8d9041",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "07e07da41758341f9459e6b646513942958d07fa": {
+     "cache_key": "e52aad39419976d6c561cbdd8b4dabf740678dd4c8703c7fc416c8f12bedd223",
+     "upper_bound_usd": 0.0013970550000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-3832e66ce103",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "0834925024c173b3a777b7515ea2253adb691f52": {
+     "cache_key": "2945d6edb4a101d4a680e791b6a6d46681f4eeb36b66a775f16f917433c8d1e1",
+     "upper_bound_usd": 0.0013605900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-5193534b7e94",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "08c22517d560bfb72b50fd3d25540621c1674298": {
+     "cache_key": "fc192aa50ba91a891846725f3aa4d880742a6e4f67edd5a094b5e45ff1253eed",
+     "upper_bound_usd": 0.001589555,
+     "used_by": [
+      {
+       "episode_id": "ep-564b3d7938d9",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "08d4cfd56daa9dd7a6185e9f4c0360fcc0e29f25": {
+     "cache_key": "1502e6c86b2b0c6bc3c419aa96add0af19aaeb57e8a784d505b617da5b2a95d3",
+     "upper_bound_usd": 0.0016054500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-705fd1bdb36d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "08f5b380022859e99f8f33758173e0554ef70c49": {
+     "cache_key": "68397c21f30a5c0412593c1c48ff7ebda280311d2acb7fd6108cf9bfa6943681",
+     "upper_bound_usd": 0.001409265,
+     "used_by": [
+      {
+       "episode_id": "ep-5940bc4ba8ca",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "08f943ee18cdb28f158148c457b98761d9478ea1": {
+     "cache_key": "8a6d85f9a222bf32eab17a935b0932df530fd4981a931ade6ad34a3d7521c28e",
+     "upper_bound_usd": 0.0014226300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-371c9aa913db",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-a85c5e6efaab",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-4d166b823def",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "090b7320d003a0cf255bc32e0866cec62384b879": {
+     "cache_key": "b43648ab3187afc5e27183bb7ae74ca87984cc955f0b775cdc8337e4137e61a1",
+     "upper_bound_usd": 0.001444905,
+     "used_by": [
+      {
+       "episode_id": "ep-e8f1c08008de",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "09301d83725c322856e43535ddbcca72f59876fd": {
+     "cache_key": "474f2569400839af3978e4199e32bdfb240a9b42e7004ff958329cea4e06b253",
+     "upper_bound_usd": 0.0016027,
+     "used_by": [
+      {
+       "episode_id": "ep-5a918af92cab",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "0963b706648f09a7a6f9812baf2259cadcb82cb6": {
+     "cache_key": "f952d4d3f4e7cb1a254d6217899da4c15226202607dd91ec6243da7b9702b6d5",
+     "upper_bound_usd": 0.0014344000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d709a60280ea",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "09fba7718d1576d194959e0d311cec2911e5b023": {
+     "cache_key": "c90059c9d145dd9672c5492357754bd0365d5f5fd09f1edadad5fff1318d3fbb",
+     "upper_bound_usd": 0.0014522200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c43559b19c55",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "0a16bda2a65d072b10c434988ea961bc86e4889c": {
+     "cache_key": "5017e17576eea8733159e1f1e88c03faec6fc136d21bcc16d7fb7c4c8927daac",
+     "upper_bound_usd": 0.0014115750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ac02e82eef54",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "0a5537e526478b8a9b90bf7af0c7ae69f1cf000a": {
+     "cache_key": "45bf1c146b840b52eb4e0513bc68a6a31ae41f2cbd1a108d1345afb72494d2df",
+     "upper_bound_usd": 0.0016034700000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3755250f8a9c",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "0b36511123c65e47daa577494ab5f09510a6a8dd": {
+     "cache_key": "90ad631561c3b55bf85a25908b4c4f6c49fc57a3d98168ae895a3bdf0c5588ee",
+     "upper_bound_usd": 0.0014145450000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-49d3d77b5b96",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "0bec7de777b1d9c63cdc9bc7cafad56d3b3da2e1": {
+     "cache_key": "9add4b548daa50415616168f1539859343277d0d232441512a90dc1a23abbf5f",
+     "upper_bound_usd": 0.0014119050000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-876ff5ab3bc2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "0c5f69ff0f94932e516a172de7050de11d399d15": {
+     "cache_key": "53def412fc10bdb7123aba5dc9da3a576c041a27b3883f2db61a84253a89888a",
+     "upper_bound_usd": 0.00164263,
+     "used_by": [
+      {
+       "episode_id": "ep-e2109c1fd90a",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "0ccee44b6f8a54d917f50100fe14261f6a0e9555": {
+     "cache_key": "9e33e1fb2900bbe407a1f2cfcf319d3d967928a9301766cf14e0022bc843a9a3",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-d597f176fba4",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "0e7835ae362b97edb8389048d429b0f13f24fdee": {
+     "cache_key": "23f5f184150cf9870a1240e91d0efcd74f23a924fc3fef8393aa925eda788300",
+     "upper_bound_usd": 0.00145926,
+     "used_by": [
+      {
+       "episode_id": "ep-2ff5dc531ed0",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "0e855a5df76ed9113e5ed58c13e31812ad474402": {
+     "cache_key": "e12c27919425771a7538b5548506ea6181ac2505640a4924e9e492070fb8d391",
+     "upper_bound_usd": 0.001383305,
+     "used_by": [
+      {
+       "episode_id": "ep-134cad9a42a0",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "0ef2a87e26dc098ffdc4cb72dea11c4b6c520b69": {
+     "cache_key": "b31d7a469c34cf9f8fef9ea96fcab36b738cb7c5ef56581558280e434ee719aa",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-174446eac44d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "0efbbbfa1759249f08dec82c50b7627999f52971": {
+     "cache_key": "ef57827afe603a377ad5ad0a66b40d668140221faee8b5af15b30074e0f79b4f",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-ac65b837b11e",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "0f59a78565dca0ec8da9037e8ae29ae109d6db2d": {
+     "cache_key": "196d3d30f35ed27d36cc18282ee166922138776b773d0ab8a1ac002d3f6b7668",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-c3cd4ccc2b58",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "0f8559363d3a3ba58dbc7ed953a0b22eb221f1f5": {
+     "cache_key": "5d27c634cb24a060cf71dfa29b3fc6fd34f81e16d2195f5f057a2768891464fb",
+     "upper_bound_usd": 0.00139711,
+     "used_by": [
+      {
+       "episode_id": "ep-75f789a04e13",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "105c6dfceecdc34b59ee6a870e213e06abaadb5d": {
+     "cache_key": "e1085b5199918084286d30f4a54603dc4dda518a417c138a8d65466f48cf1bcf",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-59e22b02930d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "107abe3dbd4dc214291c57648b68c7357dcb4ab9": {
+     "cache_key": "ba04599d6acdec46a3c001d31f334912062ebb249dad7db4e5c577a6688173ab",
+     "upper_bound_usd": 0.00134431,
+     "used_by": [
+      {
+       "episode_id": "ep-d1a6626a90ad",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "1089a9ed9ebcff1dd172a7eb2c7dee710ea9ec1a": {
+     "cache_key": "ba63199ecff61bd18b9192181e89a3cd65910033ff424fe3bc0c65191033e1ff",
+     "upper_bound_usd": 0.001426755,
+     "used_by": [
+      {
+       "episode_id": "ep-2ff5dc531ed0",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "109573ed12564897fa11261ff8e33019f095409d": {
+     "cache_key": "673eca66b22c6fe7c449714ba24c4d2eaa7eb2aa80ca4d50811f62cab5c405c9",
+     "upper_bound_usd": 0.00141361,
+     "used_by": [
+      {
+       "episode_id": "ep-0a5788f463a6",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "11c0fb2d140cba8afa6aac047af3b9bde630025a": {
+     "cache_key": "7210ce38d035ddc829c47d1327647e921e86634f716202afc541f43554227988",
+     "upper_bound_usd": 0.0019065750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-48742388a137",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "1246c04dfccb23d3d66ce307ea4c5ed284d51699": {
+     "cache_key": "ac20ad6f1e22ad711fbd08e85f275e41486c7d8c386d378c6f3255b22dc7ee6d",
+     "upper_bound_usd": 0.0014278,
+     "used_by": [
+      {
+       "episode_id": "ep-4a474dff4e09",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "12a5ce8bd67eee461fd21bb052c38cc0f40a0746": {
+     "cache_key": "47c1cff6434e2b8076fc3404555b952f33d5df21987e1942587b3f11d5dd8618",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-91c0c6c3e4d4",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "13515ce83a9fa567810c45378976adfa58ca9b61": {
+     "cache_key": "16859da7939f4d0ca055b1823986ed1efc0ad00db629c1f6e6e546d64c9ce5d3",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-5940bc4ba8ca",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "13bc6fecfc88cbe218c4094aa385d7ab72cbd334": {
+     "cache_key": "606b4e894d145f670eec73d4ab22105a8b353dbf5c259548f1a59c9cba3f4992",
+     "upper_bound_usd": 0.00164263,
+     "used_by": [
+      {
+       "episode_id": "ep-69f82de7d0f0",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "142431a1dfb3924fa18dd783fb7f615a2f1ae194": {
+     "cache_key": "1a9e05b29496ae1095287b1f306a911fe360b454a30af7ef6a16c2969328823e",
+     "upper_bound_usd": 0.00151558,
+     "used_by": [
+      {
+       "episode_id": "ep-dd8f5c68152a",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "1591dc996f7fb229ba7458770d797a9159ab1ea6": {
+     "cache_key": "b89a23389ea2b1f4ce67a613b14e75d8870ba36a909eca28e91c12ce3cc73a1e",
+     "upper_bound_usd": 0.001442155,
+     "used_by": [
+      {
+       "episode_id": "ep-f5a60f8cdaad",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "16b028334cd0d6447b53dcecfc4440360b4098f9": {
+     "cache_key": "539b20416c28e192c9d11e38a9298846aa3a0ee42720bde76124f6ffe18a4c15",
+     "upper_bound_usd": 0.00143726,
+     "used_by": [
+      {
+       "episode_id": "ep-aeb1b0361a21",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "1724f98cc9b495dc672ee75ef0a5578dd879d519": {
+     "cache_key": "d4b196e00c3a6b93ff8257dfcc23b6607bcc24863a51351359edd416ac4b043f",
+     "upper_bound_usd": 0.001582185,
+     "used_by": [
+      {
+       "episode_id": "ep-3684459fce62",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "1755f241d7156c2cb4bcad64908c8ef1b83019c2": {
+     "cache_key": "e15306ac80863d117c0509604c3cb4501bfb7a27f68ae3388430ef278693c32b",
+     "upper_bound_usd": 0.0015888400000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-debd36e07696",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "178176be5fd52a4e3beb85505c75003d170aed89": {
+     "cache_key": "aa56cb94dd3b6c1000cdfccf122ff0260357fde433d32f22ab5b6312cab7b77f",
+     "upper_bound_usd": 0.0014191100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-726fdc9dc990",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "18b93cd4521ac9a549441676097bbec3b58953b1": {
+     "cache_key": "66d43fe82cfb91d6e947c9155af5d7184c5f1d80fb55a6b7af73ca6a751be347",
+     "upper_bound_usd": 0.0014180650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-68e4d728e6c8",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "19108c7558d2cc6a4ead6fba762de7af1ebd6775": {
+     "cache_key": "32856000098b9279b131c5cf0a16785c0db3f3ad999a3ac29430139cb4ab2d08",
+     "upper_bound_usd": 0.001399805,
+     "used_by": [
+      {
+       "episode_id": "ep-48742388a137",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "19d8e52310f5dc780be811a2f79995c60dd05a60": {
+     "cache_key": "f317882619d402fc0bcf0c98d09eca9e6c4253e05cc8c6755c746fad07a400e0",
+     "upper_bound_usd": 0.0015191000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c43559b19c55",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "1a07e0b4d22bccf6f2e4e8dbaf02981167b28c2e": {
+     "cache_key": "6f966ea96f44c88b356ce1a33cb6e475c6c119ece5188c9fbc2a3d2c16d38992",
+     "upper_bound_usd": 0.00144848,
+     "used_by": [
+      {
+       "episode_id": "ep-69f82de7d0f0",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "1a838aa0fb4cbfb31406e72c4025343b3d9c7a8d": {
+     "cache_key": "3d094b4fd97ae1383bf56a8b2cc538339fee8a2c0f7cb115f0d6c13705c5c693",
+     "upper_bound_usd": 0.0019067950000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d1a6626a90ad",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "1a9b9c9e241b5efb911e48b69e083b616a79e352": {
+     "cache_key": "254cc8829397f76e0c8b588fb6970b19401b6a82af5eeaf0a8beb0d340e682b6",
+     "upper_bound_usd": 0.0014402850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-d5874ab6d292",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "1b49788f98fc0addea6d94c8383ab1caa6886daf": {
+     "cache_key": "31a8f7918b001519a1ffffe77488916f3dcd0f88efa5ba6245a39906b0484e63",
+     "upper_bound_usd": 0.00143726,
+     "used_by": [
+      {
+       "episode_id": "ep-73b72483cac8",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "1bf9f05de3949eb52584dc688f38748023bc411b": {
+     "cache_key": "59c770394ee14d3446474a062bef24809c52069ddfb66b49e491606bc984004d",
+     "upper_bound_usd": 0.0016175500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-bbf5dbdecdf8",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "1c0fdc7173f7ee09e1216a9875cea727757a78a9": {
+     "cache_key": "8e8c79d05bdfc22b305e31761920cdef8fd6ac7e9d75c8e7394d319ea5cc766c",
+     "upper_bound_usd": 0.00196625,
+     "used_by": [
+      {
+       "episode_id": "ep-c43559b19c55",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "1c5716e758d5ed1992f95a6bbec0a38e7466ac5a": {
+     "cache_key": "ce4c3ed09f94bac4c611c3d49d343210e02bd132acd780edf8ea2fe7c2769677",
+     "upper_bound_usd": 0.0014200450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-bbf5dbdecdf8",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "1d45eab13bf32d9b0784f9b2f5003510ea1419e3": {
+     "cache_key": "ae1435c290241993a4b3b0ea8560a11e88993c68c1921a45b8a86b060594d2d0",
+     "upper_bound_usd": 0.00145651,
+     "used_by": [
+      {
+       "episode_id": "ep-a23f2ac1fec7",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "1d5a44408b5194ebd1cc0820a95d9f9e1cf104b6": {
+     "cache_key": "47777120204b5cf0a39261548a299028d5705d2bdd8cee61b59500a60cbf760f",
+     "upper_bound_usd": 0.001425105,
+     "used_by": [
+      {
+       "episode_id": "ep-174446eac44d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "1f6797154d913bca21eb169a2ae6073cfa622055": {
+     "cache_key": "5c85ed3cccaef147a8e0b72570ff7bf0ec5067c8c62869116f0f50c9e54e80db",
+     "upper_bound_usd": 0.0014593700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-876ff5ab3bc2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "20608917e5c4217c801eb619cae4a4ca605268a8": {
+     "cache_key": "53dc7abb8272d5fe9e9dcad9b69d6770e2ef098bba6095f7fe6a7a478f667573",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-3942ede4cdf9",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "20ae8a5e11744b9ad2cfa3b05f775efe2cd25618": {
+     "cache_key": "b4b970ec41f95d118bda1a07d657555b5643eee8eaa3a69e3c8443c7a7bc8868",
+     "upper_bound_usd": 0.0016027,
+     "used_by": [
+      {
+       "episode_id": "ep-e6b3f32f653b",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "20c63db898a0110d9df52327775e7ee88eedeb8a": {
+     "cache_key": "1ae0407a380d648095ed9a1e5f35fa585876e474bca789505defba120000268a",
+     "upper_bound_usd": 0.001425655,
+     "used_by": [
+      {
+       "episode_id": "ep-40b601933275",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "210c8a8d6f20aa1dbb86c05673c095fbfc33e823": {
+     "cache_key": "86e0a77611632f77304baa7e5c93c339707841d02bc701dd2b6f4c24b2a4c46f",
+     "upper_bound_usd": 0.0014122900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-debd36e07696",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-d997df3601df",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-564b3d7938d9",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "2127f5b1f34db4372fb441973b63706ba30cb382": {
+     "cache_key": "82b283c833b2de70307559746180ff486976587010232e76ecaedac3cc5275eb",
+     "upper_bound_usd": 0.00139722,
+     "used_by": [
+      {
+       "episode_id": "ep-c74f38c0377d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "2353f1c69774c48ceb4b8f8792b708125b9fb00c": {
+     "cache_key": "e0161a166d117ac5dc8a09ec89692fddafad55f419deb6b9f129b982cb3011e3",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-fba1a2c33e8d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "23ee2ac892fab1ed7e258e755d2da973f5a2a7e1": {
+     "cache_key": "970a7f8dd754d1b599710355c49bbe007e63e71218288171db9d1c14868760d2",
+     "upper_bound_usd": 0.00144793,
+     "used_by": [
+      {
+       "episode_id": "ep-579dbccd2591",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "2480c1f462d09f5da2ad67bffcb01b47170437a6": {
+     "cache_key": "83d33f7810a580edb283dfb96f20a693eb218f513f228fc2c5fbf36006ed80ac",
+     "upper_bound_usd": 0.001403985,
+     "used_by": [
+      {
+       "episode_id": "ep-3d1043e2aa84",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "2492ad84e1f6f6b0388b0153a80261bccd894cbf": {
+     "cache_key": "172b8aa55c93cfad9f213a31b21c227d0b2b9de3221c28349a38ca47a58b3f1a",
+     "upper_bound_usd": 0.0014262050000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3328da365171",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "255b4fb3c043efac8a0086c1b7ada8a7891388ea": {
+     "cache_key": "d5fd068572cce9e0fd27c70083b1fbbdef247248bb0d6046bf32988636f676c1",
+     "upper_bound_usd": 0.00139711,
+     "used_by": [
+      {
+       "episode_id": "ep-d5874ab6d292",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "264955198f044125be5b869541d11614fcbf4318": {
+     "cache_key": "923659df47447b87503f5f2dbe3ff17bc1fc0522d412b1ac31e0082a686c55ed",
+     "upper_bound_usd": 0.0013358950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-8f5dcdc9cc2b",
+       "monitor": "capsa_graph"
+      },
+      {
+       "episode_id": "ep-e43bc82d2d5c",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "269609df7bee8c443e5fa74b2ac0a0b1090514ac": {
+     "cache_key": "4f2f145a0926f28b8e36b63eafcdf80ab730a3329b5618f4af30d7e17136e3c1",
+     "upper_bound_usd": 0.001628935,
+     "used_by": [
+      {
+       "episode_id": "ep-3a8de7673785",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "2716ef0d9849f2da9baa7782ccb06b00d4f5e557": {
+     "cache_key": "763797df3c5cc130e311aed2fa7268349f46f44d9a31ebac407db739668b8b67",
+     "upper_bound_usd": 0.0014444650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-9651b11cfb1e",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "282fd2418799591f9eceb19ffadfafbf027a35c6": {
+     "cache_key": "b58e2eafb81531196d11c36634fda319406cff2bdf64a2f012a6ca2d872e2fcc",
+     "upper_bound_usd": 0.0014200450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ce886f871920",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "28566d6146efc38af6d84e7069719420eedd8b6c": {
+     "cache_key": "0a521cbb05de60862eefc0bd554969222e2c2413bd1008b548d1be25148153d8",
+     "upper_bound_usd": 0.0014265900000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-564b3d7938d9",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "285d3eecc88c5b5e1388ba8150004785f47ce8fc": {
+     "cache_key": "fcc349666e1547a2fbd03d4e61fa13033b7b65c03694d201a0dcb318c40b0fc5",
+     "upper_bound_usd": 0.0015906000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-0a5788f463a6",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "2896c57245516c76f2068fa7bfebfe14ec567b09": {
+     "cache_key": "d2560b7d33ef6174a6ea19a631827fff94dd837bc990a01154505f2b3ebb2819",
+     "upper_bound_usd": 0.0013653200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-6ff7a1a51bc2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "2907525c83519e79648d0aff2ddf83583220ac78": {
+     "cache_key": "c9f9d84a74e13b89a0f44e82981f3caf524b03c82bd7820b0054ec6f098bdfce",
+     "upper_bound_usd": 0.001390345,
+     "used_by": [
+      {
+       "episode_id": "ep-bd27bdf0dfa2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "29b4c22c62074583fcc6b6a79a688c7478c883fc": {
+     "cache_key": "76b53f1a3d3be0224ae786282226b54ad03c17444c281520f26cb8f470eef99c",
+     "upper_bound_usd": 0.0014278,
+     "used_by": [
+      {
+       "episode_id": "ep-7cad417d049f",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "2b795a32ff2ca357e9d90c16b76bc34d81d29b74": {
+     "cache_key": "ea43adaca9c9d608f150206431e75776f602e2243fb1f39ff7793a9a0e4a9181",
+     "upper_bound_usd": 0.0013358950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-bd27bdf0dfa2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "2c1c14e41a37b583e50cb03d3be9862a62a2dd0b": {
+     "cache_key": "dc3654b4d06a28d9e5fd8cc4b5b5d57c90bd3156fb273bf312f6c0822cf82ee2",
+     "upper_bound_usd": 0.00140008,
+     "used_by": [
+      {
+       "episode_id": "ep-cb02246434f3",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "2cb4dabd0ab4401cfea465b1739921193fd8fa25": {
+     "cache_key": "9852db993f10dd2ebd8b3e46d3d3ab1f2315c9fb1ac4a0e8848817deb7fc1082",
+     "upper_bound_usd": 0.001346565,
+     "used_by": [
+      {
+       "episode_id": "ep-595056a41685",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-6ff7a1a51bc2",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-7a57ccee61ca",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "2cc2a4dd632a3ecc33b54ca1d15e60c0c9041601": {
+     "cache_key": "6a59e70c6f4ce484a83798e39177e100a990027ebaf9449be130ec6f053dfad6",
+     "upper_bound_usd": 0.0014274700000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-5940bc4ba8ca",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "2ddc67062fd58bebc36ef218648058590709ace8": {
+     "cache_key": "01a8085bb203fcb26509791f9dafb5a155124664677f4cde3244bbc1ed28032e",
+     "upper_bound_usd": 0.001938145,
+     "used_by": [
+      {
+       "episode_id": "ep-dd8f5c68152a",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "2e5670576d05964fccfbaab8eded9531468148c3": {
+     "cache_key": "f3f3f162fb803865e79ed4d7145377c87edb5bf614114162942237ee61863d4d",
+     "upper_bound_usd": 0.0014382500000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-9529d52024c9",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "2e5687bd5531d6982d28ffea37c550a9de440dac": {
+     "cache_key": "c99e5ae14775461c4441371bbf940228dbf68d7939f95c69644a212e82181b16",
+     "upper_bound_usd": 0.00164076,
+     "used_by": [
+      {
+       "episode_id": "ep-d2ea26cc593b",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "2f105dd5332a9450d0d409c904edbcb7f40afd04": {
+     "cache_key": "018d3ca9e2ceb0b9184f384af82b5fab8a2368c5ce1e88afad41e857ba0820d9",
+     "upper_bound_usd": 0.0014126750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ac65b837b11e",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "2ff1cbc84ca9464f129956693273f64cd6ae1ae9": {
+     "cache_key": "33d24bebc488b49c77f42219a573002ee40a99dd91c33bbd20763292ed86d490",
+     "upper_bound_usd": 0.00157916,
+     "used_by": [
+      {
+       "episode_id": "ep-e782f82a10c9",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "3028dbd6154c1a32d8203e8d11b77ee80a38172b": {
+     "cache_key": "57d45139a0e37f85433ea41ed27a018d32086b60665db1917c6d4a7ab905b7c6",
+     "upper_bound_usd": 0.0014042050000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-4d166b823def",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "31071f38a2b01c87c238cdf3a00dbad666267f0f": {
+     "cache_key": "06542a72006e77afa5cd5648b261f2e0cbb6a33054bbcfc4d3b0b3c9b2fde2c1",
+     "upper_bound_usd": 0.0014347300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-9529d52024c9",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "3116d020478f8ac55c0acac88665ed33850d9cb6": {
+     "cache_key": "7ec02aea831748f1d70d3bde0e8d67705bcb8b7524ce5dea246f26879d7c7e1c",
+     "upper_bound_usd": 0.0014363250000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-38fe7c322b80",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "3258bd4936bbeccd9f9e38db754e9539ec69e9f8": {
+     "cache_key": "861c5a923aa52d2144ae61e121a65b19298a7e2b97d480982a41368de66e2818",
+     "upper_bound_usd": 0.001443805,
+     "used_by": [
+      {
+       "episode_id": "ep-ba0ecc0a3521",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "32b22b0cbe7cc501a45f2573aad8a947746f0a16": {
+     "cache_key": "a79b1c0638dc676052a11acb91279696da8b842393f7b8b25a904133f813b23b",
+     "upper_bound_usd": 0.001626955,
+     "used_by": [
+      {
+       "episode_id": "ep-174446eac44d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "32db785060a5167c0f99eb7397b3c3ba151ed3a3": {
+     "cache_key": "a43291aba33eb24225b7f100435bce3838683418831e212f9a2e615171e05213",
+     "upper_bound_usd": 0.0015814700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ff8431030fbc",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "32edeaf22b41136a3f531a410d1ccee4907b3534": {
+     "cache_key": "0ace9a1751eae5d4287d6d9259324d2722ff392ba1acc2a507933ac58a8bf6c5",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-d997df3601df",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "33ddd0e24640eb013af56056be3a503700240564": {
+     "cache_key": "1edb978bd8c926feedb916958f0d2d696905b1c4ae6fabe428ad851d95a6c14f",
+     "upper_bound_usd": 0.00145783,
+     "used_by": [
+      {
+       "episode_id": "ep-fba1a2c33e8d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "34e0576baf19f9659ef09037a05ac5d6b7e8ceeb": {
+     "cache_key": "f25b88e12bf7d992b60c7b5346de12824a2b93bffb6e9ed73763aeafad2180fc",
+     "upper_bound_usd": 0.0014462799999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-705fd1bdb36d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "3532e5a43ffd6ca46d316a33ffc14244e7b7be1d": {
+     "cache_key": "360330ee1a5016bec61ac4ba421a97b4bf98418da3aa7a08b00023c7efab0886",
+     "upper_bound_usd": 0.00140085,
+     "used_by": [
+      {
+       "episode_id": "ep-d3f20c64ffd9",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "35b54ff5528951f0dda9d736265c0b5e6f25dcfb": {
+     "cache_key": "01a7427a0c886a2e06b8cecb8f5e235d72d1837c29424f6955122630de6a6358",
+     "upper_bound_usd": 0.0015974200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d5874ab6d292",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "3621a30d2e7fabccc6ef57d4102768e64ca2e92e": {
+     "cache_key": "0fc94416b5302687bebae546fd9edd7bb10f7cd1d7da43db652e8e6a9206cf1f",
+     "upper_bound_usd": 0.001538955,
+     "used_by": [
+      {
+       "episode_id": "ep-3942ede4cdf9",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-60033759edb4",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-8f5dcdc9cc2b",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "36508fb8a530d8ebea8efbc11bb3ad339d1415ab": {
+     "cache_key": "1e1247760d1a3f944e406c64d6101f5e9b70ef10472d2c3fc7f6ea7f90c4960d",
+     "upper_bound_usd": 0.00145783,
+     "used_by": [
+      {
+       "episode_id": "ep-f4244b89e7e5",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "37da058cc72a8ff0016158a7044a1c1bde712c05": {
+     "cache_key": "ec69cf03da1807e4b7c09772582ee9d662fe130487957b272514de9e6c39f85d",
+     "upper_bound_usd": 0.0014260400000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c3cd4ccc2b58",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "392fdbc437a2a119fa7ccb234d1ea1b9dd39ecb0": {
+     "cache_key": "d175007dec08798243cb5ede86e26458cbaab67dba580a01a297a141e8dd28b3",
+     "upper_bound_usd": 0.0014223000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-2a0449178c75",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "3ab1429e9ae86d6338f2ff97c25fa0a48a7755d0": {
+     "cache_key": "03a458f5ffa23fb8ffc7da79c36dc717510255af748e988f96f3cf9ca29b6ad0",
+     "upper_bound_usd": 0.00148313,
+     "used_by": [
+      {
+       "episode_id": "ep-c3cd4ccc2b58",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "3ac01708ce0001353a359908136d4492bd1799ab": {
+     "cache_key": "0b90c227c2a9cb75b00033c8e4b89267a7c66553ddfdc61bf9803754a42af03f",
+     "upper_bound_usd": 0.0014184500000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-9b6eef37759a",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-92c61ebe4643",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-a23f2ac1fec7",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "3b8917659ef806ee88dd4f18767e71cc8e7a56dd": {
+     "cache_key": "0907ffec92bdbe6a58800ae06fda279143d1e4b14a1172d2f2eaf2141799dd33",
+     "upper_bound_usd": 0.0014501849999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-8b6d84983c5c",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "3bd8dd042a8ccbebc967285a4796f7b29c024c08": {
+     "cache_key": "1e1e738824876535e9bf19a0b47d38b00ba300b3c2676eb952fe06eac3101698",
+     "upper_bound_usd": 0.0014223000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-40b601933275",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "3df05eb6c8b6fba01748fef8dc8487f64bbaa516": {
+     "cache_key": "7bc0f0d07734d3c35173829cd028b04bc9944320b822c4328534415d48a0c09b",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-705fd1bdb36d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "3eea4189e86f89de4abb1bfc15a4e2071faca030": {
+     "cache_key": "be570002048a6f2cbbb7aa856ef1cc07002c0e793ed47ae6c12bd533f767615c",
+     "upper_bound_usd": 0.00145695,
+     "used_by": [
+      {
+       "episode_id": "ep-bbf5dbdecdf8",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "3ef402dcb3af6c213d8fbbed232765fb83ec8138": {
+     "cache_key": "6d01850013af7f76330b0483e8486e618e65236bdc8267c62b8ac36f60ba6dcb",
+     "upper_bound_usd": 0.001581855,
+     "used_by": [
+      {
+       "episode_id": "ep-b9e2b38db7c6",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "3f405ce2b15d6318a979a562da430f89cc7b8965": {
+     "cache_key": "196d70be7bb1e6dd1dd6d683eefbb5bb38458d0c8d2cf311f300a77793631b51",
+     "upper_bound_usd": 0.0014180650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-22c6560a48e7",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "3fcd80e31d571f7d70e99534d93e433530b52aad": {
+     "cache_key": "3fb52716c52a6707a63d06b7dee33981415c43c0aeb5725a5a328caa6afa4013",
+     "upper_bound_usd": 0.001460195,
+     "used_by": [
+      {
+       "episode_id": "ep-876ff5ab3bc2",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "405a1dab41b94ed3277a3827cda1c06508c06059": {
+     "cache_key": "688fb86fc4797838b733637eefc9af79be618681fd669ef7921a46a7fd1d6994",
+     "upper_bound_usd": 0.0014674,
+     "used_by": [
+      {
+       "episode_id": "ep-b737dc828b45",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "407294fa608f8245dca99612cedfaf9ab5b0d6a4": {
+     "cache_key": "5c4efa35070221b753435bd6d7b561bed35b61d56c4acdcf39b20bb1a08536e5",
+     "upper_bound_usd": 0.00144012,
+     "used_by": [
+      {
+       "episode_id": "ep-277eb1e7d305",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "409079b67bb5886570b3540aa9e43d08f64e1ac3": {
+     "cache_key": "ff4b10613768dd82256312bca58cacf417c1b7c0c6e99bd87d104c3ddbb6182f",
+     "upper_bound_usd": 0.0014415500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-efa71f7339f3",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "40b050f40b08ee7e9b6b192d1e1da09921e53723": {
+     "cache_key": "f566409e11b525abd83d8e9d9bd4a3aea1c69e3bcc709e1acce0ec2439613f7e",
+     "upper_bound_usd": 0.0013358950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-564b3d7938d9",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "4175e161a439e4e6883943fe9c9887dcfe8f6160": {
+     "cache_key": "b5a3ebf3d914aa2501f4f4e5c381078a298f1455e3ca10192a56a0aa2bbc5cc0",
+     "upper_bound_usd": 0.0015324100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-0349e482da4d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "41f0a35c7b5233d49c0d9c3524ed2855212c8661": {
+     "cache_key": "2e836f1cc10ab5143d21e77d25dac93fe640dbc1ac4b543d056e4e4f9e52b815",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-77d96f2ad1ff",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "425356fb504db5b86bde5b6db9f87fe28340fcb1": {
+     "cache_key": "457382eae229ef0c29da412a3f40ee03e5ca823bc1054319a8047a9a620d78b2",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-4a474dff4e09",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "4398ae938dde961027da3bf38572db18e714e4e4": {
+     "cache_key": "b0ad570b739f388a2657615c872bfe3a5c8179320cadac65e01f88a34c0533a1",
+     "upper_bound_usd": 0.0013609750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d5874ab6d292",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "439bbe69de72f557da08ab4f0256c62d3876f602": {
+     "cache_key": "65f07ad0f6b6ff8fbeb198aad6703a0bf193330aa1d172a8329900fc2d34288c",
+     "upper_bound_usd": 0.001407505,
+     "used_by": [
+      {
+       "episode_id": "ep-3684459fce62",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "444408667e655827759cca79ffc7354949b45e80": {
+     "cache_key": "5e1a40a2a5848c4558a5dbd0194f2d3e4e1898812a6c04cdfb1e2cf982525615",
+     "upper_bound_usd": 0.0014001900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-38fe7c322b80",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "44858ec90dde9f7f2ce46789c3b9db00337850f9": {
+     "cache_key": "b44555ad5035e635738dbe3ae489245080f6b1e116a826a421fd2e5a65796501",
+     "upper_bound_usd": 0.0014009600000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-d33b96867ad4",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "44b5dae0f7f042d2e05133e120ff4be0b6fc8af3": {
+     "cache_key": "8e5fca4b35cdd2c70b838c0da9602a5ee9abfdd6b1a5d55ad4261d070d8c740c",
+     "upper_bound_usd": 0.001408825,
+     "used_by": [
+      {
+       "episode_id": "ep-d597f176fba4",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "46315481fc03973d980be2048a1107e7325a1157": {
+     "cache_key": "5a3e4c664a64dcf0b14240cb90647379ecc5a6ff226370a7c27469ec3cde6507",
+     "upper_bound_usd": 0.0014540900000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-a28b7486f996",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "46a73d2a167e7b6a2996ef504c8a8cd01a323cbf": {
+     "cache_key": "dd7b8e34e45549d4d520d873484fc0832171f8aa4e27f02f12ea6343e12d0da3",
+     "upper_bound_usd": 0.001353,
+     "used_by": [
+      {
+       "episode_id": "ep-3832e66ce103",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "46aaa4523930e78ae7fc7a790c72d6f268fd22a6": {
+     "cache_key": "dd47c5de989de0f9e7b19b4a678d1d056c8b6e375d640a9952c841004b9ef85e",
+     "upper_bound_usd": 0.0016144150000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-38fe7c322b80",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "497048af473461f4e57e53dfe23d7f4130c21655": {
+     "cache_key": "d59a9ee8f1ace5f39dee86c5d5d5fd6cf111cb004d3368791c5f9bde08e34a15",
+     "upper_bound_usd": 0.0014479850000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-a923b69f02b2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "49a08da755aa0acafcdbee3785ec518f9ae5c185": {
+     "cache_key": "3bb78f033794b7d8cf0abe19c33e90d18364f98f07521854e5047094d947485d",
+     "upper_bound_usd": 0.0014103100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-4a474dff4e09",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "4a59ceb24180d9ba677d329796b1a32957d5af06": {
+     "cache_key": "552764c2db58ddab71bea0ef71081e43385e18422c4ab1dcebb4a74898eb9a09",
+     "upper_bound_usd": 0.0014665750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-b737dc828b45",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "4a6fc66d78ec585bb856d4206075333efb11e022": {
+     "cache_key": "a25ea48f10824d29e22ed5c1c606a66e20b5830ed4b9aca21fbc6decbaaf1bfa",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-b217e70376b4",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "4a96d2c0ce85db8e88ca1cbf64b2503d6a4424e0": {
+     "cache_key": "415b8c289d5293015a69ab6663c1ae684e6cf3564d9c5d6fb1889f179f318f10",
+     "upper_bound_usd": 0.001365705,
+     "used_by": [
+      {
+       "episode_id": "ep-22d3d9cb29b1",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "4aff754ba1e7f3e3644046405dbb0c44dd5795e4": {
+     "cache_key": "0f3bfd8371ac6e79a816a802c230c29781a7fa12970f6f0aac72806760689cfc",
+     "upper_bound_usd": 0.0016425200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-80c352787842",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "4b85dbc84285d989aba761c9738862618647fe6e": {
+     "cache_key": "e9d30b1aeb2d49cd581642ceba50f64b86c7a1116027e4e5921561be46fb0cf0",
+     "upper_bound_usd": 0.0014145450000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-60fdef02d068",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "4c0d1d5df5bb0d2b86ec9391fe4d300b39498b0c": {
+     "cache_key": "3a20a8776d30c282e6852a633b5e8b2f41c9b03f0a2bf8d815fa4219ec349a27",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-68e4d728e6c8",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "4d3dd96fffb8f8f6eac9d7215f003a16e3336450": {
+     "cache_key": "fb029f81f4c4f1cfafd0f57ece6ee651d2630a409660b4056affb9e44a9800d0",
+     "upper_bound_usd": 0.0013662000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-85f23b2f3f38",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "4d780c8d6b680e31a6913bb2dfa02d3968c51646": {
+     "cache_key": "58682cd33c81ea09487005127ab2195c8d46bf3ac285a4b0e8b44c8815aadd62",
+     "upper_bound_usd": 0.001615405,
+     "used_by": [
+      {
+       "episode_id": "ep-aeb1b0361a21",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "4d8da51f94e2ce3adbc85068672723b46db3bfe9": {
+     "cache_key": "345c59b339d82265e0d57157531bcf723aa81c61e3dcc0820a5de5d5bb9df8a8",
+     "upper_bound_usd": 0.00145178,
+     "used_by": [
+      {
+       "episode_id": "ep-5c5e4cf1010b",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "4f06d9b47d9c1c5ff6dccd15b95bd38e81f65e1a": {
+     "cache_key": "ed876373e48566f1a199883d97e41cb39269c6127eb1373f5f65fdebad312382",
+     "upper_bound_usd": 0.0015191000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-7e2fb111771c",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "4f1e5ee7642de57c5d08d9d6367db4137263a206": {
+     "cache_key": "042577481fc501c92f61640e3f329a3fcf749dc84d6c0624cba5ec6a16e1b4c4",
+     "upper_bound_usd": 0.00157916,
+     "used_by": [
+      {
+       "episode_id": "ep-a39688a8d08e",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "501d125ed773bc2f821d7845a22c629810d958ec": {
+     "cache_key": "81acae1636a67f4561514e5605cf4ba556232c65de00fc9d90c40777814b15ae",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-ff8431030fbc",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "502e41eb7bf0b4b65924bee1aac3824e0968b7b5": {
+     "cache_key": "a00501d9e0f756c44c851af600fb99f8c9df73eef7b976b6223aacc16cc012ec",
+     "upper_bound_usd": 0.00140393,
+     "used_by": [
+      {
+       "episode_id": "ep-371c9aa913db",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "50345601ba6477e27d90160dbe6d68b4751055f6": {
+     "cache_key": "e1ab210bbf8bf45b6451c8056042d05d0791341de48478b38a9204fdda0990df",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-a28b7486f996",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "5057cbb0eacf1ae720e726641ebfa6f15c7ccbd1": {
+     "cache_key": "0e8628889e590b488095bbfe3b3b32b5f607f0513d1674618b80f362b8ffcd4b",
+     "upper_bound_usd": 0.0014188900000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-22c6560a48e7",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "510c98bab3794b120fb1951fe1e3dfec672a1a8d": {
+     "cache_key": "fec330a272730c87a68de4e4d230ec4ef6a6fa8d4194f3b520d28bee8a3e5c9a",
+     "upper_bound_usd": 0.00196625,
+     "used_by": [
+      {
+       "episode_id": "ep-7e2fb111771c",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5216d1a5c5bba04f0ab1416dbddb68ab1f05a605": {
+     "cache_key": "f80d4bef495e276378f5d27e24a157e87e39077e593fcddf48f303b2496b9ec9",
+     "upper_bound_usd": 0.0014311000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-0349e482da4d",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "53aa99630a9a8ab01a58c7feb9f34ef5b522dad3": {
+     "cache_key": "9ff0774eadee7f62bc8ebfea09586f4438025c63b1287674f882f7c17260bed2",
+     "upper_bound_usd": 0.0014669050000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-134cad9a42a0",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "551a66b23c83edff81c4ea183a85c0cb1dac5dd7": {
+     "cache_key": "2bc69bc66fa86f44e189f70334efc90647a160a8f11ebd9d7434af6887fe80a9",
+     "upper_bound_usd": 0.00140305,
+     "used_by": [
+      {
+       "episode_id": "ep-e782f82a10c9",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "559a0afe8d5d1ba32d549a41583276c5c6c0f0b3": {
+     "cache_key": "de11eb62c57b3934a7c597cb84134ed53ca1db2385defc701d65b64821aa525a",
+     "upper_bound_usd": 0.0014069,
+     "used_by": [
+      {
+       "episode_id": "ep-9eb65e418630",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "55c65b65b3b9858a10fc1ab91554c3435b1d3a0a": {
+     "cache_key": "c194386d501d9ff369160755a7f81f5a4be0ac4611b58c16ea5fc58301b978d6",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-134cad9a42a0",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "5600129578ffbd0a3f3c508429fa3adb89c3a1d0": {
+     "cache_key": "a9554ba4fc4b569fc5ac96a607e1a764ca4d9952608135064109389058533f40",
+     "upper_bound_usd": 0.001563925,
+     "used_by": [
+      {
+       "episode_id": "ep-4d166b823def",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5643ced5f546dd12790d0b8b268be189e8adb24d": {
+     "cache_key": "be8c91b4006133752a9ac1209b7405e6fc1bd1fd8e87d23001501892df99c4dd",
+     "upper_bound_usd": 0.001467785,
+     "used_by": [
+      {
+       "episode_id": "ep-134cad9a42a0",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "56554a5de7f60e8d1d2e0b0cbe6d72a2cf985d71": {
+     "cache_key": "561a0d6c10b4a55273ee55a8497068cbf88b467ed5761ebc3408144b8936c961",
+     "upper_bound_usd": 0.001409265,
+     "used_by": [
+      {
+       "episode_id": "ep-ff8431030fbc",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "57fc6c7d2b587d238ceb4b80d6412c01837826c3": {
+     "cache_key": "1c9cd69e740b0356c385bc918987de17a3e2ea52fce76478e651e702fb4dc13f",
+     "upper_bound_usd": 0.001448205,
+     "used_by": [
+      {
+       "episode_id": "ep-4a474dff4e09",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "589deeb754fb47f822f75d2dea074e25004c2a96": {
+     "cache_key": "69102c7e50bc482b3c1b299ad52368122e4ba7a4debe59108da09e806f4a9785",
+     "upper_bound_usd": 0.0014652550000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d2ea26cc593b",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "5a2dd7ea3b712b8bf26088b6aa941de49301c404": {
+     "cache_key": "74db1ec236c9a91c37565f9c80988ab81f16f56b521088c4e77cf0738d56d86a",
+     "upper_bound_usd": 0.00144848,
+     "used_by": [
+      {
+       "episode_id": "ep-e2109c1fd90a",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "5a47ea5d46058f9e7f4c26f9f44ac0abbd3d6e80": {
+     "cache_key": "9ca290303f70f3ec4cc0933ebebd8775b7ef23a8d5e6f96c7cd1bb084f993663",
+     "upper_bound_usd": 0.0014141599999999998,
+     "used_by": [
+      {
+       "episode_id": "ep-d709a60280ea",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "5a49263450b0bffa19091f4709c8ae086f0d41b8": {
+     "cache_key": "79ecde68430e8500ebd8c5c16c974275a58dc0aac4b734ae31febe762ad22840",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-aeb1b0361a21",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "5ab72b6c644768c2c671f74ac42b09482ec9e0fa": {
+     "cache_key": "989ad9673713ff456eff9b24947da7e58b60915b927f6bfab2077b7e0043eb33",
+     "upper_bound_usd": 0.0016301450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-91c0c6c3e4d4",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5adeb065d84de52f3580ba698acd98c726ce4f7b": {
+     "cache_key": "597835bf50955169ba46f323efb8f334846eff8450179d7c4a66dd13275419db",
+     "upper_bound_usd": 0.00140393,
+     "used_by": [
+      {
+       "episode_id": "ep-a85c5e6efaab",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "5b5cd575fef51d9fbdae1569f5ae7c80e954a8a8": {
+     "cache_key": "c449c84d37299b16572f18a1ac39650543ef48ddce1c8a17096a6bc6c244f4b3",
+     "upper_bound_usd": 0.0019719150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-40b601933275",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5bf49f1643575d0c54bcfb9e58b4a88c8422faca": {
+     "cache_key": "392f8c6a208207ea6c559dc5245b577e1f339c25a22798a7cbe9af2170c8b59c",
+     "upper_bound_usd": 0.0014288450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-9529d52024c9",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "5ceb8b22565b33986ca15ef452b36981d68364d6": {
+     "cache_key": "10b410c24d51fcaeb56fb7e84c929fab59e0cf8a97abc859c9a16f2b0cd06418",
+     "upper_bound_usd": 0.0016409250000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-579dbccd2591",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5da3d8945d32bd1634de5b80cca88ebbb030bab4": {
+     "cache_key": "95f79926941ce312704f8cf08567c39a0039d6fa18924aa691d44c6523553b9d",
+     "upper_bound_usd": 0.001530925,
+     "used_by": [
+      {
+       "episode_id": "ep-efa71f7339f3",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "5e163dfb2394ffc36b5678eac0085bd5e64def64": {
+     "cache_key": "500f950094d01bdc5217c4786c45da0c4f0387bcf0bbcac52fbf0052266c4746",
+     "upper_bound_usd": 0.0014390750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c43559b19c55",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "5ead5b4fca51e6075bbc504db5e2308c0690e71a": {
+     "cache_key": "8a7882e89e206fc210c391e32502ca020f30971c089408601ca5871171a7b932",
+     "upper_bound_usd": 0.0016055050000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-aa105c90017a",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "5fc650983091eae8636aa8fcccc1f5f3dd810125": {
+     "cache_key": "53721ba36e0fa12a5e44197f15d111a16a8ff0a3c156127f2793ea4120ebe0cb",
+     "upper_bound_usd": 0.001564585,
+     "used_by": [
+      {
+       "episode_id": "ep-2eb3f85a7198",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-5193534b7e94",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-c74f38c0377d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "600f7bddd996851615ca2c92efbc00c96b9b6f8e": {
+     "cache_key": "8bb2811e47a8284537d5efcfd056ed615b04b53d3f70903861509225d03d6158",
+     "upper_bound_usd": 0.0014390750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-7e2fb111771c",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "607b94eab115d204d50cd83326bced8a3ec14aa2": {
+     "cache_key": "d98b3315455dae9b44dec6483824163b4de7db778bad14466b5483bd0a544680",
+     "upper_bound_usd": 0.0013794550000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-91c0c6c3e4d4",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "612d3ae4a26ba872d674b20ab43564c1990c119f": {
+     "cache_key": "b07013aeaa9e2a78bb3434d34ed913d1bfd6096453c0edbe7d16a39455fe5cac",
+     "upper_bound_usd": 0.0014070650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3942ede4cdf9",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "623c0ab99c6198fc4c8cbe03980b813b20cba58c": {
+     "cache_key": "99e7e4af3f4cbf1b3d8de29e6d32581328d8180b4f9bc81fdb7d0cb9db04467d",
+     "upper_bound_usd": 0.001397605,
+     "used_by": [
+      {
+       "episode_id": "ep-e79e364ef5d6",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "62589cd05f98700f83dbd6add18bef66f94cee8d": {
+     "cache_key": "df01766714e038f367bf59c82e10e894cb9db1f881b61a9be3ed8045521d55c6",
+     "upper_bound_usd": 0.001604075,
+     "used_by": [
+      {
+       "episode_id": "ep-e8f1c08008de",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "62ada710f57beacaf8b301553733ecc0db4e9e76": {
+     "cache_key": "6488acaf35f49248fc60bbb2a1cda38b2a881d9be52d939493e759975d3c0816",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-e76dca177616",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "62bda3b420f9c9a54677545f1629692ca94d88b0": {
+     "cache_key": "2eee723c998fda69f062f697cd2c5e7810e226b1d4e7fb94d2aba37f293abcb1",
+     "upper_bound_usd": 0.0014406700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-6ff7a1a51bc2",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "630271a7d78911e768bed109cd6777a4cb0d0e41": {
+     "cache_key": "6881cc2a09365f7457d178be23c9f4faa01fc8b00e63e5adca266c3b175389f7",
+     "upper_bound_usd": 0.0013653200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-8cf0bd7999a5",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6331030b83e84fb6b98f791a992d2b2fb3dfd2f0": {
+     "cache_key": "5f166faed988f016bfc8782b980fac7dd1505618e69f33c4d83372fa6384131e",
+     "upper_bound_usd": 0.0015888400000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-d997df3601df",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "63a3a207322c9abe33ed0af952930f8c1e8cb8bd": {
+     "cache_key": "eb9ef3b7c8076b5e6bb6c335bf268dc3a6ee5edfb9aea64558286ffb6a517794",
+     "upper_bound_usd": 0.0013609750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2eb3f85a7198",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6505397c111c5d647d4a60b5a7c82745ddbc6fbe": {
+     "cache_key": "17edddd374d22f8d2304eaa36f24c51fdecd2a6065ad0da7ade18baafa23e915",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-5972f64519f2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "659448c01e4036adc011067a7d6b8f5e93d66813": {
+     "cache_key": "b41302b8809ee66929097deb59a3691c5f0980a1891edeae1d80465c327ef617",
+     "upper_bound_usd": 0.0014001900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-99c821717a2f",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "663ba74019891cb8f07074983fc33137bb1fcb15": {
+     "cache_key": "da83476dd14f7a0d8d626834e61c3207d2ad32118f986b3577bbb870b18bf0db",
+     "upper_bound_usd": 0.0014411650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-7a57ccee61ca",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "66b2ea10e19ad41d2a71c399c1fdd86817637c06": {
+     "cache_key": "11b0ff32f5099906cf402ed008e806146cf8c7fcc8018b3a8eab6b23644d87e5",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-ba0ecc0a3521",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "67060d345c46a0a5fefefc174eea96edbf5fde2c": {
+     "cache_key": "fef5ae8e65dec083851457fa69b089445a043a069161550e979df1be4eee1638",
+     "upper_bound_usd": 0.0014047550000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3e11f4b73908",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "670845a7ae23aa463681ac4c4f493023f5b51c6c": {
+     "cache_key": "9ec0707a4af3aa9b78c3da65795d92a53a11476f88a9fbe2e0707f2cc46a0af1",
+     "upper_bound_usd": 0.001436435,
+     "used_by": [
+      {
+       "episode_id": "ep-80c352787842",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "678ff5a77b16720bd7b9a68efbd7ef9b8569192c": {
+     "cache_key": "8e853034431e653cf85182a28ff95ef473eb02c0558438b07c9b7ed3f1c3b10a",
+     "upper_bound_usd": 0.001628935,
+     "used_by": [
+      {
+       "episode_id": "ep-8b6d84983c5c",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "67a7352b1996cb8e9cf1a4d52d71637bd0ddaf99": {
+     "cache_key": "680ca8a5586b6f91ca87b62a3a824a15786d3651f46bc5679a76df4b7f08abf7",
+     "upper_bound_usd": 0.0014286250000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-f5a60f8cdaad",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "67e63f5db12d39b085fbf67abf6677c29de2031c": {
+     "cache_key": "470ae97bee9c06e6dc860218add4452d6985d642ee49dc268ef389de868c26f0",
+     "upper_bound_usd": 0.00151558,
+     "used_by": [
+      {
+       "episode_id": "ep-75592b9de0ba",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "6800c515737f5ab55f94243390d4aeacc078d64a": {
+     "cache_key": "088cec89db1bf842a65349aacc07bc8a972b9927b82fb35ed4017e6e75fd7b4f",
+     "upper_bound_usd": 0.001426755,
+     "used_by": [
+      {
+       "episode_id": "ep-d2ea26cc593b",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "68208cc48c670563a00c8f9245aad99071d6e37e": {
+     "cache_key": "f18cc8e7a97f60153f0f77d9720766113b9cef9776b687b05a9617fd8e6b6658",
+     "upper_bound_usd": 0.0014310450000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-91c0c6c3e4d4",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6857427fb74df7d6474d2179191194620520cb58": {
+     "cache_key": "8691895bb599da64f2ddda99bc333f2be88ccaf64f850193386d0fd757cef6a0",
+     "upper_bound_usd": 0.0014194400000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3942ede4cdf9",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "687a7b5c0eba32bb46c06be3da880b7da7f82958": {
+     "cache_key": "2bfe10f0a54655c7be2bdcfb44eeb6404ca3c1879ddb9936c47180057f9e701b",
+     "upper_bound_usd": 0.0014061300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-595056a41685",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "69bb7f647fd7df4db90534bc78c01cd8f5832d74": {
+     "cache_key": "9940a93d37b4ba7c0fff956ed87385034d52d8b1189122fd73a81b0cad7775a8",
+     "upper_bound_usd": 0.001443365,
+     "used_by": [
+      {
+       "episode_id": "ep-aeb1b0361a21",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "69c93ad37f1e71b1f84694367fc47c50d11f570f": {
+     "cache_key": "35a3ff1ed58f01ebaa7cfb4ca14277fb7b3f540a5cc79603a0af8c25a51fc5ff",
+     "upper_bound_usd": 0.0014216950000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-bbf5dbdecdf8",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-2a0449178c75",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-ce886f871920",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6a2fdebf4b22e69c0a7d280a54a77e604896ba66": {
+     "cache_key": "8ba9acc0f83f8267f7f55ce1d536846192addfc28f32e0d249b6dd6da94036be",
+     "upper_bound_usd": 0.00145618,
+     "used_by": [
+      {
+       "episode_id": "ep-9b6eef37759a",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "6a604db79b146109cbfc4b319437a19c24731f44": {
+     "cache_key": "9dc5f618312853fe8a7c6e34aae2f783d1d85fda6fb9eca2cdbb6913402cc09b",
+     "upper_bound_usd": 0.0014434750000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-59e22b02930d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "6abd076f4d511cc012219d3a32215c054b91db3f": {
+     "cache_key": "01a8bfb408a68b657c2d49777df757692575035f45463f0f588c29e768b4b8a7",
+     "upper_bound_usd": 0.001580535,
+     "used_by": [
+      {
+       "episode_id": "ep-ac02e82eef54",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "6abd337cd42401891a4972aca3cbbeb3c71e669a": {
+     "cache_key": "778fc28b0976997fca948b44fc759291148264dce4d409ed919e626d914168b6",
+     "upper_bound_usd": 0.0013967250000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-5193534b7e94",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "6b130defebf0b129d81d87d0acfe3e0a881731a9": {
+     "cache_key": "2b5f6b9fb6916d87722bd803912decf88e22b6c8bb58a526ad74688d967f8ac6",
+     "upper_bound_usd": 0.00142736,
+     "used_by": [
+      {
+       "episode_id": "ep-debd36e07696",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "6b1fc9b1e662f2ee811d2ad35bb40f064ad348c2": {
+     "cache_key": "3239c98d9b56e2dbf15434d10f4593e4bab1d02b595ac8d47ad2644cb4195231",
+     "upper_bound_usd": 0.00142296,
+     "used_by": [
+      {
+       "episode_id": "ep-e6b3f32f653b",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6b7eb8b18347c1c8f8f4cf77cb20a34aef16b53c": {
+     "cache_key": "555f10a92bac4b6c5d4daf41665b23ab4ebd1d6674745ff34fb37c4831d43597",
+     "upper_bound_usd": 0.0019723,
+     "used_by": [
+      {
+       "episode_id": "ep-a923b69f02b2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "6bb5dbd84e6890098f3a4db10d254bcce0fd7730": {
+     "cache_key": "5cba8ee3e794dfce33e5e39c1ab88a49fe92d58b112834e213d13326fd7efec2",
+     "upper_bound_usd": 0.00134332,
+     "used_by": [
+      {
+       "episode_id": "ep-4d166b823def",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6c0eb79c6b64a1772c81ad52543f0edcd791fe44": {
+     "cache_key": "4b5999c9b1dea9c89398b03a9a3a80859e5a734b1190fae961ea8bf39b660c83",
+     "upper_bound_usd": 0.0014455100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-8cf0bd7999a5",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6c6b9e3d59ca31688f60d1cea103d189857230ef": {
+     "cache_key": "076bee61fca023e74bba63dd3c15dbddd4fd2586b61f72afa0f2ea23d596be55",
+     "upper_bound_usd": 0.001435335,
+     "used_by": [
+      {
+       "episode_id": "ep-1c65ed8d9041",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-48742388a137",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-d1a6626a90ad",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6c79a444ff7f7646e76a18e3988ad6223c52a068": {
+     "cache_key": "c5cb5e28a53a05f77dc4aaca5bcd71b5309841ae2a437063f7d8d0ccbc145a99",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-e782f82a10c9",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6c98da6bfc04ec40f90b23f11d720dc8460a408b": {
+     "cache_key": "83c224d50446336fbe168b24b34ece63cf351f2a5ac744c3073aead16ce7afd6",
+     "upper_bound_usd": 0.0014274700000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-ff8431030fbc",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6cb29c8fd56a35be26687257e1b6b1c37816de9e": {
+     "cache_key": "725e5fa4903cfb02181ebf6a781a33f5cbc3526017e4217a04f5b2bcbf7282d2",
+     "upper_bound_usd": 0.001427305,
+     "used_by": [
+      {
+       "episode_id": "ep-73b72483cac8",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-38fe7c322b80",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-aeb1b0361a21",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "6cbb14e975f3836aa3deb8f998264a215cc8f1d0": {
+     "cache_key": "189c145096865bff453380a9a03d6e96011f0c1939640be6f27e27b2298a3823",
+     "upper_bound_usd": 0.0014265900000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-8b6d84983c5c",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "6d18d98d16aae3b7e57841f490bc30c45144fbbc": {
+     "cache_key": "e553a130a8ee17692c7cc140e76f862ca722cb8e4366f0940111f709a61125b9",
+     "upper_bound_usd": 0.0014828,
+     "used_by": [
+      {
+       "episode_id": "ep-40b601933275",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "6d61ee033dd15d6632d9fdc89cb5eec38e7a1368": {
+     "cache_key": "e0d26bf4b423bf37d978cf37025bebd180b20b160ef8d6b50c40add7b0b5f389",
+     "upper_bound_usd": 0.00137907,
+     "used_by": [
+      {
+       "episode_id": "ep-a8960bce73d2",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "6eacbb4b38165a1354595b57bdbc1638f947adf0": {
+     "cache_key": "24722680cbc31f2abe4e325ce9014456018397cbe775d750a2e681b0f1658ebb",
+     "upper_bound_usd": 0.0019288500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-8f5dcdc9cc2b",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "6f2267a0aab2dc523c4954d6b1635e25b95d439a": {
+     "cache_key": "1d5b4696461f10ebf9bb778db7e2696191c07c0c9785951a13cc349942825527",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-debd36e07696",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6f7f371243095307c70ce0fabe4f04b3c16cb8d8": {
+     "cache_key": "8e1081910402af7cc7108007dc94befb4c0be17d57fb439d4960053f9d3515eb",
+     "upper_bound_usd": 0.0014119050000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-a50056c27a68",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "6fad797611788ffbc7703246df63985e07a902c8": {
+     "cache_key": "2c1e3a444cddd4dbff17cdf253335ce0bbd1db8b9ee4586f0c59270493657d15",
+     "upper_bound_usd": 0.0013979900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ac02e82eef54",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7024ced71190470e90c24424bb8112c7cfd7ace9": {
+     "cache_key": "3304789cd8ba5e7dbcd7fc0640f7e7918330d9aa06a99b670edbfe35564e7de6",
+     "upper_bound_usd": 0.0014669050000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-a28b7486f996",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "70bba9baf379a2e0716bec84b6dea77a7c17c089": {
+     "cache_key": "ffa097b690171c58d352f3898381484156cca87a9f43432e267439ea676dfa29",
+     "upper_bound_usd": 0.0014325849999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-e2109c1fd90a",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "70ee1eeb40afb5e9f2b95449c6b44dea93c239df": {
+     "cache_key": "5b17e9293173530ccf24347470ff74b536ed4b4ebaa4b9c5121801fced7499ae",
+     "upper_bound_usd": 0.0015153599999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-a50056c27a68",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "710023ea231f9c3124d4b2932e761d3f71af2539": {
+     "cache_key": "8220d11411f702df167d36ed2d776a96318b211995eec4a6be748e4e92406f1c",
+     "upper_bound_usd": 0.00134332,
+     "used_by": [
+      {
+       "episode_id": "ep-726fdc9dc990",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "7118cd7f9ba64cb5e41611a6067d5a48dcefc3dd": {
+     "cache_key": "eafd3221af449862902dbb2b620e687fd1b82aacc0d88ea8ee08fb977eed1edd",
+     "upper_bound_usd": 0.0014402850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-0a5788f463a6",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7146e2b7ae5380ec8812d628e1007bf313e300b8": {
+     "cache_key": "cd55074ed156911419747da55dd15a79f635bb04ff2c14a5e1469a62bed210b3",
+     "upper_bound_usd": 0.0014467750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d597f176fba4",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "721231d338dcfcc36c0fce3e4e04f60c863cb3b9": {
+     "cache_key": "b10a31fcb8d068740d244f86f1777f5f60aabd9286f536b2cf88c1e42552d78b",
+     "upper_bound_usd": 0.00142846,
+     "used_by": [
+      {
+       "episode_id": "ep-8630444ed9fa",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "72317a2cc895310e20e58e0678e76db1fc06ffc0": {
+     "cache_key": "8903bfcde74ba4b5e85abc06ca5aa309b25e135630ed77ada5a440060241732b",
+     "upper_bound_usd": 0.0014194400000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-8f5dcdc9cc2b",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "724946b679e089b2f766f19c5002a2d8b7d7f264": {
+     "cache_key": "98bccc94937e1b58624e884cd4c1b28309be1947cff514cb8f5edf21260d77ff",
+     "upper_bound_usd": 0.00138963,
+     "used_by": [
+      {
+       "episode_id": "ep-e76dca177616",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "72993e57da66dacc97226b9338838e77518465cb": {
+     "cache_key": "b3bb36dc589ec8c08855f785d9e7724f4d7ca1d1cadacc473a4adc86292596ec",
+     "upper_bound_usd": 0.0013605900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-277eb1e7d305",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "730c6b449545a38ca864d5260b5ff92cfeeb04ca": {
+     "cache_key": "4347c8f04d706046725446018ddc06b3374055db41f5b5381d721ac78d4809fd",
+     "upper_bound_usd": 0.00140602,
+     "used_by": [
+      {
+       "episode_id": "ep-3755250f8a9c",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-8630444ed9fa",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-3832e66ce103",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "73230244082180570a73145dad5c0b5d25eae185": {
+     "cache_key": "7c5c9f317894761011ea965e1809379d5353b2818ca3dc393fc6bc7c8380a2b6",
+     "upper_bound_usd": 0.0014540900000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-134cad9a42a0",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7360d29570fe784997e5a586c69ab5408f52721b": {
+     "cache_key": "8dc0f60cadde27a425899a5a9c92fee2e552d39ffec43466958f1ef95b8e099e",
+     "upper_bound_usd": 0.0019041000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c74f38c0377d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "73798a2116775b5464a36ba3dd667aa3f5a2ef83": {
+     "cache_key": "4efa4a14be7d7c66ad6b21fe0565d21c61e6fbc2a36930edae514c9738d5524f",
+     "upper_bound_usd": 0.001442595,
+     "used_by": [
+      {
+       "episode_id": "ep-38fe7c322b80",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "738ed3825f7c17aea4e6647c14a59479c3832578": {
+     "cache_key": "03180bc1887f444fa92c0117b689e012252e46a0b6204c3db811174f0267b4c8",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-5a918af92cab",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "752d2d6522f6c1bcb28b870f4368c676f884d20b": {
+     "cache_key": "3f66f4d364ca98928a9121efc33a32c01b0b82c70ba62f204d17f8ebd80cd049",
+     "upper_bound_usd": 0.0014469950000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-22d3d9cb29b1",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-3d1043e2aa84",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-3e11f4b73908",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "75806b0c51da74569d3586ed523e2893cf69bc28": {
+     "cache_key": "592093f72ba1b847915683346a9b7e4a8a08c36e5dfb754c24d93fba77b4dc5f",
+     "upper_bound_usd": 0.0014595349999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-59e22b02930d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7646fedcd1147a44ebb96074791227d58c4fd9c0": {
+     "cache_key": "ad476175cf5fcc91c6baba0b2894a3c72a8ce720fff78db32aa9a1d152d3f762",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-dd8f5c68152a",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "76e8897c9b363387535dbf77e406044a1a09769a": {
+     "cache_key": "46f6c8468dcf1d3bf73b9375f1577a607cbcea12fecb554d57bafe6f8f0621d0",
+     "upper_bound_usd": 0.0014126750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e76dca177616",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "771df555ef86db0db04be8e7a630ae1d61feccf0": {
+     "cache_key": "0cb27962c15c6f35d9c1c4a7ee14fb3ce884868bf56fbb84cdba46e260de6c5f",
+     "upper_bound_usd": 0.00139953,
+     "used_by": [
+      {
+       "episode_id": "ep-876ff5ab3bc2",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "774a6fd9a7abcdec1068a6920f9c634e9d2f0f46": {
+     "cache_key": "e41e32ca3a1e1547b6ddb5aef56eb546f6f9dfed425df3ee76066b989d42ba2b",
+     "upper_bound_usd": 0.001365705,
+     "used_by": [
+      {
+       "episode_id": "ep-aa105c90017a",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "7842e2f753e927572bf03ad52c0e2042d8fb3181": {
+     "cache_key": "d7b3adf76a1efbe6a7444ff86e091a36effb491783c8f2b0c563fb7d2baa46d2",
+     "upper_bound_usd": 0.00140008,
+     "used_by": [
+      {
+       "episode_id": "ep-705fd1bdb36d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "78fd98746478a6c77d590af8b1bfd1d9ef518786": {
+     "cache_key": "8fa00701e09bbcb964c72b66c4801a10c2bce9f3b6b8322f087a5c4f66b0e214",
+     "upper_bound_usd": 0.0015882350000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-59d490ce065a",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "79358b93b7eeb7f74b10866975c6474c62da6fb3": {
+     "cache_key": "f4c809041b064d722ec4a0df7a62e2f5f8be4719279975eb6ade44ac56f3e8a2",
+     "upper_bound_usd": 0.0014260400000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-8b6d84983c5c",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "7965b9e6faeade39584292ffce5a9cff7965cd8d": {
+     "cache_key": "df790eac3891fb137941f8d676ce3cda8b15f32e09d19d14ae3f1acb08c82759",
+     "upper_bound_usd": 0.0014025550000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-aa105c90017a",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "79ec40cdd2f49b9362a65d49f9a544df1718a9f6": {
+     "cache_key": "335a7d820b7e0c9047ae61558d88cbf24d0289b4705d24d7c0c64b42b46b5f31",
+     "upper_bound_usd": 0.001341065,
+     "used_by": [
+      {
+       "episode_id": "ep-d33b96867ad4",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "7a247fcac1b89b7f78a94c9b5d4caeabb0f784ae": {
+     "cache_key": "e0a773a51061767347b47334185e6c1e65ddc1fc3c77b1367f06fd7be3ccd8d7",
+     "upper_bound_usd": 0.0019051450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3d1043e2aa84",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7aca31132cc33237fd1e838ec2d2133f55df5b66": {
+     "cache_key": "9521b5cea894cd328996fd728eec1f56f4a8bc7348fc9e9abe1898270dfe6acc",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-60033759edb4",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "7ad9fa8b5aa02196130eab1466b6fcd3daba31fd": {
+     "cache_key": "31f039c11a860d3911b85b36091a88b23e2bd719333e4d57b20f7ce04852b7af",
+     "upper_bound_usd": 0.0014423200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-75592b9de0ba",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7add25b54fd2ab557ab75c308c54b359b9a10eab": {
+     "cache_key": "59abb580739d5cc2dab49d1a44d35aaa50e365bf678a683481251fc12af4a928",
+     "upper_bound_usd": 0.0014522200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-7e2fb111771c",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "7b2f22725a6505ad89f0e6dfe226192fe6d8ebab": {
+     "cache_key": "0160a715e8976c185f36b29a5944eaee89dad33dbda8e19632e85537d8de961f",
+     "upper_bound_usd": 0.00134332,
+     "used_by": [
+      {
+       "episode_id": "ep-d4d49b531519",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "7b36c5b0c87a7a6dd8643dac786a767899373e16": {
+     "cache_key": "c71a8d6fdb8360c5f8ac09ecb8c24ed41e3ffdf584e737f936221a255a5b49d2",
+     "upper_bound_usd": 0.00135927,
+     "used_by": [
+      {
+       "episode_id": "ep-e6b3f32f653b",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-5a918af92cab",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-e43bc82d2d5c",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "7b56309b82ed9d2e17abe4443aaabd7f8af5a24c": {
+     "cache_key": "b1557d0f4354484f3f17687c2712eb89f107cb0f00bafcc5b6803ffc26af2545",
+     "upper_bound_usd": 0.001429395,
+     "used_by": [
+      {
+       "episode_id": "ep-85f23b2f3f38",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7b8a811e03d798e1c273808d87d71b1f21cb7207": {
+     "cache_key": "38659b1ca06c9ff90c0c7b653b54e0b5a0c39f651bfc088d7f7c5423c2168490",
+     "upper_bound_usd": 0.0014402850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-5972f64519f2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7b8b1522318f4b1a9c9b7379eaf5cb5851ca08e5": {
+     "cache_key": "51fa77cb65bd941bafee077a4c7e65cc8b752dd4a50f483f189ac0da79f17d45",
+     "upper_bound_usd": 0.0013876500000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-579dbccd2591",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "7bd22035e0e6fad17bc8adbf9f3f430c37b34d5e": {
+     "cache_key": "047746e1307094f6e20f2b8343fdbcca63fda22ca1db092a7f6ac1cc15a4bdf0",
+     "upper_bound_usd": 0.00144595,
+     "used_by": [
+      {
+       "episode_id": "ep-d597f176fba4",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7be1ab710fd778d45bb84c55fb65ee23093ed8a7": {
+     "cache_key": "826e7d7514da2af214854f144a4465c125d5274d9b29f681515f93f18c2db038",
+     "upper_bound_usd": 0.001937485,
+     "used_by": [
+      {
+       "episode_id": "ep-a50056c27a68",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7c24a4e8a5213d4d943009540fc6252a9c946365": {
+     "cache_key": "60087aac78270e7aec23d8b31dbf971b85b6183c9adca7100c9e24bb5fa49bf5",
+     "upper_bound_usd": 0.00144298,
+     "used_by": [
+      {
+       "episode_id": "ep-85f23b2f3f38",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7ced789c356b04587c99354764588b08742db806": {
+     "cache_key": "1619c11975394ab141e3d377023e5f918c3c963570eaf1581ed4e90e4e3278b1",
+     "upper_bound_usd": 0.0019065750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-1c65ed8d9041",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7d38460a040d3bdfae73e12dcfe49c547d7d9f61": {
+     "cache_key": "322bb7322df152a0050a6c1cc7d76f684167eb26653aff31a237a0eed17a382b",
+     "upper_bound_usd": 0.0014685000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-77d96f2ad1ff",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7d786335e7524a7ff941bedb4137fb4c42d64235": {
+     "cache_key": "c5644079aa047748d70ad574347753ddae29c35c2d166236b52cc31b38fa86d9",
+     "upper_bound_usd": 0.001402775,
+     "used_by": [
+      {
+       "episode_id": "ep-e45da654fe41",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7da584412f852173598961a17b9a14ec118068df": {
+     "cache_key": "0891f20bfc94860f142cf3accd4ce0731bffcd050bc0bca91faa781f9d5162da",
+     "upper_bound_usd": 0.0014133900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-bd27bdf0dfa2",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "7dab61d6d7214e7def79271f71c4c92344b1607a": {
+     "cache_key": "343a303af977e09f55d49dc5cdf3dee99b999a98fd46ddf005cfd01c9bf07327",
+     "upper_bound_usd": 0.00142076,
+     "used_by": [
+      {
+       "episode_id": "ep-22d3d9cb29b1",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-3d1043e2aa84",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-3e11f4b73908",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "7e47dc52f477a6d9602f4858a61167ce58142fd0": {
+     "cache_key": "1b1598db56c6ce2ef31ab00dc3ef35edc2654dfe5b1f3c58efe7eba9908a83ea",
+     "upper_bound_usd": 0.0016172200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2a0449178c75",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "7e89ee0ec7b5ce026cbb81f011886b5fe232e3ea": {
+     "cache_key": "3e024e6d8c9948393df6ea7219c1fa4e8d74185a399d7dbdbb63cfa51ad00dae",
+     "upper_bound_usd": 0.0014382500000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-b217e70376b4",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "7f200a6d8bad231f4f0633c1b4545248fa8ae32e": {
+     "cache_key": "d9f1413fcb3e97dc6086cb2373e53c033c9f2440ded80b91714499fadfa5aac0",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-8b6d84983c5c",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "80ab79cfe9097371239884a5436fad3cc41960de": {
+     "cache_key": "2e8864beeb6f1d9fce7d2f9df6455b283ec082578d11af9a814b7ac8c9752ccc",
+     "upper_bound_usd": 0.00140305,
+     "used_by": [
+      {
+       "episode_id": "ep-a39688a8d08e",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "8114204f329a7ef6c0503f5575991c03ab2f37fa": {
+     "cache_key": "1567d99d52738f07aa70cce7065acd12935fd3dcb40800e4e36e5a08acc2fb6d",
+     "upper_bound_usd": 0.00144738,
+     "used_by": [
+      {
+       "episode_id": "ep-4a474dff4e09",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "81714764854ad29ec4dacd084b31493d2e2698fd": {
+     "cache_key": "bdcca98d527eb8b961ab6b7c4fcb00700de568ecfaa75a24c3d54a4c9adcffbe",
+     "upper_bound_usd": 0.0013767599999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-8630444ed9fa",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "81932f4b32d3da88387a0956366bcec9666df8db": {
+     "cache_key": "5227a035e1cab5563ce99aeeda99f821505a6baf452a5fd116e524666f96e4a8",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-9b6eef37759a",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "81b02a320cbab051c6a8a4e5235383c5bf807dcb": {
+     "cache_key": "9c018ae1e69b2bb7ff782292b583151b5e48551d2ca3b84c9e308a7a03d64966",
+     "upper_bound_usd": 0.0016446650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-9b6eef37759a",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "81e82c28f529b542bb6adc9524cd8620b8b1093d": {
+     "cache_key": "b1538e1d919163f91b0588c8a3cd9c9e70e5216204a65ef0d9f4d3e97977795c",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-7e2fb111771c",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "824b3d8db05f9639e5d55178ff7b64b4623e850c": {
+     "cache_key": "81e646d61f830b30838f61105366ba2c0b79265e33b53140107aee46a420a62a",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-c43559b19c55",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "82e314aff23cc16ba42896e2e3e47b63ca03dd08": {
+     "cache_key": "663435546cc338ae4dbb84dcba68e3d583bf321c295500ad3410630ffa7fb202",
+     "upper_bound_usd": 0.0015975849999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-d3f20c64ffd9",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "841fc6cf95dc50e893340d3a39e9426d3ff7162c": {
+     "cache_key": "9bc08d3f537b5d1b5333c8a03412d7f32771510897f76b2c321f715111a9d6f6",
+     "upper_bound_usd": 0.001974225,
+     "used_by": [
+      {
+       "episode_id": "ep-9651b11cfb1e",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "84cb68db1941e97d2fd54d0ffb55e9298a1c3f8b": {
+     "cache_key": "228c255e235fd33d8ae88dec3b1c6e1a6c6ae888686a4165050639a448f30dce",
+     "upper_bound_usd": 0.0014119050000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-80c352787842",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8522fb55f69d335a0bfc381d08492478c7c196a3": {
+     "cache_key": "07257ecdc2c50ff4a38be41d4af6626bdc2f91fc12b76d3af74a0037487a9a90",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-75592b9de0ba",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8576df3227ca1ed00900e782495e467c22bd09d4": {
+     "cache_key": "efc882d68d01e5e06ec9638d65cf0eeb1eb2c15cde9c7acf1101e30e3415d6bf",
+     "upper_bound_usd": 0.001416635,
+     "used_by": [
+      {
+       "episode_id": "ep-5193534b7e94",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "85a6a6231c9073c279f8da3891d851d522adccb6": {
+     "cache_key": "5ab511ee20291b85c47a0b14af3ff3af590064f7ed130ca9aa876de360d46801",
+     "upper_bound_usd": 0.0013966700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-277eb1e7d305",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "85bdfd237e2b88fec6434957e22936514dbff5ff": {
+     "cache_key": "941826af0f329dc7bc8e97af063b6e16fdd4d6bdefaea7671e687dafa474f754",
+     "upper_bound_usd": 0.001341065,
+     "used_by": [
+      {
+       "episode_id": "ep-e45da654fe41",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8755d7e8991d159e063233b2004e1b7b7a9eb038": {
+     "cache_key": "e9bc0a57a9a093394c9f257d661f9b6df5d01074fde78828270b3fc70bb8487a",
+     "upper_bound_usd": 0.0013367750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-ac02e82eef54",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8764f01dc9d9f752e505e7c2b6cd7d771b18bd8e": {
+     "cache_key": "6c4160ff824dd292708748e6f87ae26a6076aab4032b2cd16413df211702401e",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-46c2f557da7c",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "88f00c53dfc6bb41069a7d328c69c3f091ff4c2e": {
+     "cache_key": "b7e16b18bc4d0cdd66b0ead26d6aae87930a08f50a9450f27cfde9808a2b6fd6",
+     "upper_bound_usd": 0.0014038200000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-75592b9de0ba",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-a50056c27a68",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-dd8f5c68152a",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "8ae91164b418352d762ff4bb416fb6d2a064c481": {
+     "cache_key": "47200e91b683464aba2ecd7cc3edfef10fcd5d64a5b7a1b1062d819fbe1569b6",
+     "upper_bound_usd": 0.001965095,
+     "used_by": [
+      {
+       "episode_id": "ep-5c5e4cf1010b",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "8af719cfde32f2ece4d96c57337ba6fffa861495": {
+     "cache_key": "50f19ce738de50dd1d7e4e1f59dfb5f1f853c58c5bbb7863cb5da265be6572e6",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-7cad417d049f",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8b2be9841113574c41b6932c104f9a69a40d1b1d": {
+     "cache_key": "8b0ec1a0b8ceed21fb92d556ff80258fc561c45c67a3c62208dce332a39b01d1",
+     "upper_bound_usd": 0.001407175,
+     "used_by": [
+      {
+       "episode_id": "ep-6a59a1ba2b93",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "8c61319c399c104a2c0322e2ae2124fe99a47236": {
+     "cache_key": "019b6a8d2b481fe96c5f8c24c3ef6925e512f0ed34bce56785bcfb8a51c11021",
+     "upper_bound_usd": 0.0014304400000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-705fd1bdb36d",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-e8f1c08008de",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-cb02246434f3",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "8c6c12a26ad7d87b42526810d6c0aaef3b0ba182": {
+     "cache_key": "6745acffe2051fdd440748af649b5a2cb6d7cdf0cc6edf9883bc848eb755e78b",
+     "upper_bound_usd": 0.0016403200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3328da365171",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "8cbcde2fdd1e5cd7f26dc6196389999f2862d9f3": {
+     "cache_key": "f5716e638654927f414244fb8f71bb0afd746bb7a7eb845459ebd0ed5a139d52",
+     "upper_bound_usd": 0.0014178450000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-9eb65e418630",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-b9e2b38db7c6",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-6a59a1ba2b93",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "8d00c82f234efd9493c10ed66237a4c7bd008af6": {
+     "cache_key": "43c24897eadcf692d9a11f2db67ea7946c30d77e8bb2170a768494255af55d08",
+     "upper_bound_usd": 0.0014274700000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-3684459fce62",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "8d29101e6bbc6314a3572fe3e4529ac20a7a19f9": {
+     "cache_key": "b49a87cbd285947b490fdb7a27ad796bc6dfdbd9c98689aef626bbc318948d61",
+     "upper_bound_usd": 0.00141361,
+     "used_by": [
+      {
+       "episode_id": "ep-5972f64519f2",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "8e336f74f31fbcf8c16fc675c4e0a886aec7c727": {
+     "cache_key": "f26671b4e3587b72cc5b279ed39feae713a83e5405d84a39664f31f475e8d698",
+     "upper_bound_usd": 0.0014001900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-5c5e4cf1010b",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "8fc7034cf1ab8d7f5f71e5ed9b3e985d6c375de6": {
+     "cache_key": "ced0f8deafb2ad33497cf681eb047d6c168b698066f13d12f1eedbdc2ade7c54",
+     "upper_bound_usd": 0.0014479850000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c3cd4ccc2b58",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "8fef493b320d6bf27bf34e0a34f7377b05c962b3": {
+     "cache_key": "da92c838cb3c916dbfd0eb3bfc080211b93c4d847cde18a0e02180b5057166b8",
+     "upper_bound_usd": 0.0014005200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-8cf0bd7999a5",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "91110f50817da1f50c19bf1d941ea46af8dd14aa": {
+     "cache_key": "827091ad22cc60196be801855a4145d7d44a16bbb81981cc4368d37e8315f55e",
+     "upper_bound_usd": 0.0016051750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-df54fcf387bb",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9180fad8827904a7c3b117bc2754c3e927072dff": {
+     "cache_key": "5731603eb93c8bbb43e95aff57c6be57138ef02a8c0cc89e46baf9f5c733505e",
+     "upper_bound_usd": 0.0013609750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-49d3d77b5b96",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "919025bcd0d5bc7a3c087bb8a668f751f22d760c": {
+     "cache_key": "6a67474c1f2d2d2f99cc9e39bebba593d44328af443b1b62ae51f7e8691c1507",
+     "upper_bound_usd": 0.00134431,
+     "used_by": [
+      {
+       "episode_id": "ep-6a59a1ba2b93",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "91da9f3bb7dcee8ccc5c1cc17cbd8509d8d5693b": {
+     "cache_key": "3ca7e5717bd7701be42cc37313ea5c05624b1cc798ae2bdecd665750686943b2",
+     "upper_bound_usd": 0.0013996950000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-59e22b02930d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "9234b0c64e3523279eedd8955a7b12cda7751754": {
+     "cache_key": "6922bb7489bfa38774de29242c2c33299fe63837ba7e367037bea4704f703c90",
+     "upper_bound_usd": 0.0014379200000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-5c5e4cf1010b",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "934106fda2ed45f6d7c3d97f7e473d80741cf680": {
+     "cache_key": "1c3ee9df3097c2ad431303acc3c9322ae365dd5a101c21fc48731752f009c739",
+     "upper_bound_usd": 0.0014298350000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-efa71f7339f3",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "93802c2a7bcffa9e799eecffdc5788b20f295587": {
+     "cache_key": "1c241609d3b9878336579b3233c6567e8d7c53544aa3946ba401d7d8c94c6fb4",
+     "upper_bound_usd": 0.00138963,
+     "used_by": [
+      {
+       "episode_id": "ep-ac65b837b11e",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "93b6f6f0907798907d49b4aa46bc9b8a21d31c9e": {
+     "cache_key": "817ac54c6798a57d56f40a7c1d6f96f321169f104ea031d51dbf28bf5ab78eed",
+     "upper_bound_usd": 0.0016446650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-a23f2ac1fec7",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "93c6d0e7852464192c47865910308ae37b2e78c5": {
+     "cache_key": "e90cdda965ed8c4fb28e5ace4e8195bcdd929545c8e11ff76529625c465ab3d2",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-ce886f871920",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "9465ce7b886aa80afad6dac209b26b7f389dd3f3": {
+     "cache_key": "4a521e7842e75adb275ae7fd5792e854eda2eaf7f7cc0264baba3990aef8b6e5",
+     "upper_bound_usd": 0.001606825,
+     "used_by": [
+      {
+       "episode_id": "ep-9529d52024c9",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "94895a9594fbc01611cb10abe67c3636cc0bb636": {
+     "cache_key": "116d013b58f7546c36e06dae262b4ec8e0a765fa325f85c1dda27e873765272a",
+     "upper_bound_usd": 0.0014001900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-f5a60f8cdaad",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "94a14df7c6e18253fd968cc2f331796314debf5e": {
+     "cache_key": "4b681a37d8ce0889169dd80cd57ca9b6cf3337b7fb2eadc767b5dc56ec800a72",
+     "upper_bound_usd": 0.001467785,
+     "used_by": [
+      {
+       "episode_id": "ep-a28b7486f996",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "94cc2d3500d5be69fdbd8a965aa3d740c99dc948": {
+     "cache_key": "e9d2df912260ae6f7293b8de8f35aeba113fcceda35c634bac46414ecdc826ce",
+     "upper_bound_usd": 0.001419605,
+     "used_by": [
+      {
+       "episode_id": "ep-e45da654fe41",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "96108f7a43ea513366f7171585e813a3c01f3489": {
+     "cache_key": "b0b845010544d587f398f6a56ba4bcdd34a2be79d0d73af78fb329ac13c1a6ab",
+     "upper_bound_usd": 0.0014125099999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-bd27bdf0dfa2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9677e0b73ccb5e11ac56598b205d83ffd49c31ca": {
+     "cache_key": "866366c1165818e09e61b4b1c97c3d8b2c74a473097df1cbe5d4af16d9ae9839",
+     "upper_bound_usd": 0.001425655,
+     "used_by": [
+      {
+       "episode_id": "ep-174446eac44d",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "96c332fd38cffd821ea9980342c5271778580b47": {
+     "cache_key": "3d08b08636a28ed3ab15e95f873c3fb96da7d7e2cd2bbd43892a1d6c0bf95f21",
+     "upper_bound_usd": 0.0014648150000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-3328da365171",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "97019b409427ae36b61611474bd6d677a7c7f904": {
+     "cache_key": "53cc46a0ecf0098599a02aa016fdbb5ead08198a3cdca009209f88b5fae3a702",
+     "upper_bound_usd": 0.0013295150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-22c6560a48e7",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-68e4d728e6c8",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-726fdc9dc990",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "9761f011a55c743ece9d58fde0aee4163806c606": {
+     "cache_key": "ab3743c6bacf879ed327a2be84b740fb073525a1df279205a9ef2fcbf681a4f4",
+     "upper_bound_usd": 0.0015821300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-6a59a1ba2b93",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "99b7aca30fcac7d0c40078a44364d09555aba13f": {
+     "cache_key": "c99e3f489da6a906d9344aed7ec37d93bc782a6ba37acb771f182d6f23d13e5c",
+     "upper_bound_usd": 0.0016057800000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e45da654fe41",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9a5f39baea017a78f6e607f555fec9225f767849": {
+     "cache_key": "36bc4a4319c0944c82f4af9c933a6cf76ab5e1f1cf6c6ba62e021a690ad423f4",
+     "upper_bound_usd": 0.0015974200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-75f789a04e13",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9aa7d3203ce50d6baf1ceab24ad4353eda2321b8": {
+     "cache_key": "733872525a56a0d2be9d3eca204955fc5fe7036fe5cfef17a1e2089c805ed2fa",
+     "upper_bound_usd": 0.001606825,
+     "used_by": [
+      {
+       "episode_id": "ep-b217e70376b4",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9ad90c526ccb45e8c71433b86aa85d4dfee4820e": {
+     "cache_key": "78b8fcd1e73cfc59ab87cdf07b259d35a0985bfc9e174e7ab7828651802740b2",
+     "upper_bound_usd": 0.00145651,
+     "used_by": [
+      {
+       "episode_id": "ep-9b6eef37759a",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "9ad99e7c295f81a9509079f0a8d8d76abfd724f3": {
+     "cache_key": "112628460de8f94c2a909f58ac460464444a575f42e08662eaf61c344f1a1b12",
+     "upper_bound_usd": 0.0014223000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-a8960bce73d2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "9bfd7cc221ea42fccd54931476c23d7821125706": {
+     "cache_key": "a6747cd949fa90ecdc595bc2b4cc35b92edf079fec20e1e240e2bce5585ef5ae",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-2ff5dc531ed0",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "9c7bd88ec6a0abdfbebb7fdf1457809a6dde699e": {
+     "cache_key": "dffd07b935aadf7b8a2ecd37892050cf1a182f7073a10cc5800350a8ce028a58",
+     "upper_bound_usd": 0.0014245549999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-371c9aa913db",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-a85c5e6efaab",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-4d166b823def",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "9c8a29c428823d04768fd8e35774b94c1553e027": {
+     "cache_key": "9d27096d60e3927f8473009930b489ad98a86987e30ecd898f75517778af9e0b",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-59d490ce065a",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "9cd0975c01eb87e33504dd47b8e4a1fdad23037f": {
+     "cache_key": "f01a9167d19ab78ba6a123e1dd5564a9cadf69cc002b1cc501021859b47f1ec1",
+     "upper_bound_usd": 0.00157938,
+     "used_by": [
+      {
+       "episode_id": "ep-d4d49b531519",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "9cf6a48a76bdb7d49315cc2ac8bd41c2358597cc": {
+     "cache_key": "028ab94da92c6eb6f11bbde559b32f3ea628d404b598426fe14c76d26872377c",
+     "upper_bound_usd": 0.0014166900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2eb3f85a7198",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "9d58dabc53688397c6ae21d3dc8d3e9726ac2fd9": {
+     "cache_key": "cd17895abcaeac0f37b956d77c6b15410699c2dabbc98a35d73bef6084d9bb67",
+     "upper_bound_usd": 0.0014001900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e8f1c08008de",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "9d7506b8f6917125b60c0fafaddfeca9e572f123": {
+     "cache_key": "eda9f47b02ed5daa00f12a6514d512fd77168e524a1f28d68a79207dc67a4d1d",
+     "upper_bound_usd": 0.001383305,
+     "used_by": [
+      {
+       "episode_id": "ep-a28b7486f996",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "9dafcde8198352db3894cb67e47f03c0db37024d": {
+     "cache_key": "4d93b32c7be3032825fd18a4e43e943ee9c829d9f866ba221b673c6e870353ad",
+     "upper_bound_usd": 0.00140635,
+     "used_by": [
+      {
+       "episode_id": "ep-7a57ccee61ca",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "9e46520b89cbbd8fc606c8dad0ae138af45f3d87": {
+     "cache_key": "f7e1ee7c55798af71766f9dbc19347070c773bb7dc9e2d1f023f3fd6829ff77c",
+     "upper_bound_usd": 0.0014430349999999998,
+     "used_by": [
+      {
+       "episode_id": "ep-f5a60f8cdaad",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "9f119a7d0ec02bd928f29c3b2edd747199cd169d": {
+     "cache_key": "1afdc4df75acd60e3efcc80d4effe309a5f11ce178fb547d3293c3940535b75a",
+     "upper_bound_usd": 0.0014455100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-d33b96867ad4",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "9f4bf35ed585d44a066ba96529c256eeb59797d8": {
+     "cache_key": "e1430990f962bbecbfb7663845f9d8016e91f3e3f0ca0f1b837cea2f780fa8b1",
+     "upper_bound_usd": 0.0014117950000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e76dca177616",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a06c06befa12aad0a25f2a5040a94a49554504f9": {
+     "cache_key": "415451a0a1157c97efc1f2ef652614b3e95d3b909601ae7dac140c70558e244f",
+     "upper_bound_usd": 0.0014565650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2a0449178c75",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "a0b23a949c5b8473fcd350dc625e55079ee4f8c4": {
+     "cache_key": "9018269f8b2861d912b76c518ef4af0c8c7ce011dd20c1148aa660333e1375ec",
+     "upper_bound_usd": 0.0014103100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-7cad417d049f",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "a145bd52e12e090f0a20e66dc1fe931eadd9508b": {
+     "cache_key": "af10a44a4ca1dc8b740806885305c7b03487036c66926d0ed327d9c90753bdc9",
+     "upper_bound_usd": 0.001448205,
+     "used_by": [
+      {
+       "episode_id": "ep-7cad417d049f",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "a19b253c7006a5f63d0b3b8f1a4db6dcf75e2040": {
+     "cache_key": "a415de1e6ba77b4d07f0b78a02b490df38ca4ec31374859d0d59bfbfdaeb58af",
+     "upper_bound_usd": 0.0015906000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-5972f64519f2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a21af59ae467133d7fb015b06123bf550664cf3f": {
+     "cache_key": "bd364cfb5e224c908875245806eb73f1ffa23d16dbf121f5dcc6fb32722d6ace",
+     "upper_bound_usd": 0.0013358950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-3684459fce62",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "a2305c93aa3c3602321bbed885e3eafb3e12e425": {
+     "cache_key": "0d9a48841b318145cd14c4ec4059a182d1605f1ebf3109fac75f141f35ece042",
+     "upper_bound_usd": 0.00144738,
+     "used_by": [
+      {
+       "episode_id": "ep-7cad417d049f",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a2725ec1c4e7e4af8e04e9ece1d9147ef4de61b5": {
+     "cache_key": "64ad0180181f3a2fda44e6ea4d967a059d88936536fac82ef23c80aa23e5eaae",
+     "upper_bound_usd": 0.001365705,
+     "used_by": [
+      {
+       "episode_id": "ep-595056a41685",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "a29721f02fb835bd575c94347e7c35dd9ca2f1d7": {
+     "cache_key": "7439e0afdd7f01d89357fc3607b69fe20901a7b065818854916a0626ef8c2ee2",
+     "upper_bound_usd": 0.0015969800000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-277eb1e7d305",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a2add92eb0f1fb8e32e9a2e89049892abd011e4f": {
+     "cache_key": "b15a78780d7cd751307b432814021f0b8f64fcb6bc6412e09a908a8e421dd0c5",
+     "upper_bound_usd": 0.001382975,
+     "used_by": [
+      {
+       "episode_id": "ep-b737dc828b45",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "a393a7a37f115b7f66ca12e1fcd04ebcd28e03a4": {
+     "cache_key": "beeb3ced1c195bb23157f35410fbb219cdc09fd6171087a3cc86937103312724",
+     "upper_bound_usd": 0.001369555,
+     "used_by": [
+      {
+       "episode_id": "ep-b9e2b38db7c6",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "a3f6612227d19ece758b9b8ae26b33855fca38d4": {
+     "cache_key": "adb7ce591ad9346ba739cc67fc3a68d2176f639ec134ae3740159ff47c4165fd",
+     "upper_bound_usd": 0.0014554650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-579dbccd2591",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "a4a19d85cde3cad4fbbcd0c09358bd117e0db311": {
+     "cache_key": "52d7de8f2ea815205b174ba6bb0719711c1edb1efaee86a33f3f5ef4c92c0c38",
+     "upper_bound_usd": 0.001580535,
+     "used_by": [
+      {
+       "episode_id": "ep-de0ecab9eee1",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a59faadaa01c9947102e605046e68eafab90dcf7": {
+     "cache_key": "76fdf40469a04de3a4b10780c8de673f390f4f05aff4388a2540711935805985",
+     "upper_bound_usd": 0.00140008,
+     "used_by": [
+      {
+       "episode_id": "ep-d1a6626a90ad",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "a772d0fefb8b11e3f6740f0a23b079e583fe82af": {
+     "cache_key": "524bf24872679511b4497960a862a4a7d01c2b5cccf0d49164f5470b55e69bb5",
+     "upper_bound_usd": 0.0014288450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-b217e70376b4",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "a77889fee0bbd8584126925232affa81e2f697fe": {
+     "cache_key": "e2246b21c4798df53909312454d5824d89df400fe4bbb8a63dd8783fdd60230b",
+     "upper_bound_usd": 0.0013662000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-ba0ecc0a3521",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "a7957fc0fd003b25f780a89977729f5e4a0f650c": {
+     "cache_key": "58e2e988ef56a2fca3738fc99a10e94248beedd4ec78fbf69264e32f95383139",
+     "upper_bound_usd": 0.001415645,
+     "used_by": [
+      {
+       "episode_id": "ep-e782f82a10c9",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-a39688a8d08e",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-d4d49b531519",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "a802b15eada390e4e0b2e932e1f2098ea9426a02": {
+     "cache_key": "8508b2d9d3180044afaaecb17dff997e3451f69cd0d8f7425cd64e3de90c8ad3",
+     "upper_bound_usd": 0.001448205,
+     "used_by": [
+      {
+       "episode_id": "ep-80c352787842",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "a82982a1419d1614d72aa1d970d4d7a53966f76c": {
+     "cache_key": "e6bc9e3e664b6382965098b4f3261386fa10d636471bfb03b036def148fff5cf",
+     "upper_bound_usd": 0.0019036050000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-5193534b7e94",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "a834d0543b5789741f2c8f6fae5e3f44a8fc1577": {
+     "cache_key": "01c382d5acf1e2c669621482989168ebe0e3da6b08978d295d39f4d045771efd",
+     "upper_bound_usd": 0.0014434750000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-46c2f557da7c",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "a8d6f7e094a081365af1be4abbb11abb023c7114": {
+     "cache_key": "e99de93523a91db23ff0c0726a0e1a19af6545ef60e53904cd075a36e1e60d9b",
+     "upper_bound_usd": 0.00145926,
+     "used_by": [
+      {
+       "episode_id": "ep-d2ea26cc593b",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "a90cfffeac531484553daa0fc644fee3d0f8f42a": {
+     "cache_key": "ac36f710ecee94704cb8c5098f54ce29747bfc2c65e6a2846b53b81d54de5fc0",
+     "upper_bound_usd": 0.0014069,
+     "used_by": [
+      {
+       "episode_id": "ep-b9e2b38db7c6",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "aa560c248a1c388476f5c31f02312d297a6686a0": {
+     "cache_key": "7be6d79bea546606200c027cc70e8882a5ce54a05b19d5493ef7ce888c2f9da1",
+     "upper_bound_usd": 0.0014335200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d709a60280ea",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "acca8269aa0cf163ce7182721ceae6f2b8d3b5e0": {
+     "cache_key": "d710bd8212e7e6a068a889cbac3d2d6e325137fb4552303193df5973b27fb62c",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-efa71f7339f3",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ad5a4065450c089803230ce0e1225f4ced3ae2f2": {
+     "cache_key": "961f84461b0388f52de88d5f90382caf80ad9348c4e99bdf07f1af7c242b636c",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-9651b11cfb1e",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ae3e9dd21f4c9940063a8a249fd80d0b0d53063d": {
+     "cache_key": "27bc9568d8ecd709885a09c667c0fd22fcbddd220810919dca9fef50bd3b4938",
+     "upper_bound_usd": 0.0014196599999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-2a0449178c75",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "ae836a700305e19135f385d751a72731667acec1": {
+     "cache_key": "9c5e902720749fad30365c1b59072c88bd3be0cf59357c07f881d92a7863bb6c",
+     "upper_bound_usd": 0.00164076,
+     "used_by": [
+      {
+       "episode_id": "ep-2ff5dc531ed0",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "af12d8831e899089d03ddd19f2bbb2084a4ddece": {
+     "cache_key": "31a6b85ed1375f4226ec20c00bb141520ba875e3ee27bab3223d3cac75b99a77",
+     "upper_bound_usd": 0.00145541,
+     "used_by": [
+      {
+       "episode_id": "ep-92c61ebe4643",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "b08441bf7bd851997cb12eec83e14a9f882cf593": {
+     "cache_key": "d73449b94c5125d87df1e40f623f3162394a0d3ccae147cb47dd13fe925b277d",
+     "upper_bound_usd": 0.0019281349999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-60033759edb4",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "b0be061bf5dc32d283ce5b66cabf834ad6b8ad50": {
+     "cache_key": "bdee8a6e786a2cd6d46667ec0c0bf8ff381489d9eea89a3dc464b6decb35ad30",
+     "upper_bound_usd": 0.00160303,
+     "used_by": [
+      {
+       "episode_id": "ep-8630444ed9fa",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "b1a8e0ad15ae06175588463a9fe24c3523d8ec77": {
+     "cache_key": "2e948cf4f9cb93947e8430c6cbf540ad57f19c2644ea37e6d3161c61044f111d",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-85f23b2f3f38",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "b1af2a5314dc2f9ac028557338ace787231f85c9": {
+     "cache_key": "843afde00807e66da1a2685c7e3065f15629e775f84c1f2de08a9dbf2c64ae77",
+     "upper_bound_usd": 0.0014058550000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-6ff7a1a51bc2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "b1ee8aa915db1f9e8cb08d099fdb5bdd69b5c20a": {
+     "cache_key": "ddb956d14f0492b5fec1bdabe8f8b8a59d64a1f61c9aa8b2f6da93434bf231f9",
+     "upper_bound_usd": 0.0014236750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-e43bc82d2d5c",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "b31db6269f08bd99c62e8e871ebae6c90ca3e5fb": {
+     "cache_key": "f8c8835f6c5b9a89f63b2d165df8c10a374e56d2c771941825c32a5f6bd227f2",
+     "upper_bound_usd": 0.001399805,
+     "used_by": [
+      {
+       "episode_id": "ep-1c65ed8d9041",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "b4893e814e6846d8dd445387051cd7458a160ec8": {
+     "cache_key": "0358ad4527aa240f74694959380408f3c7cec4bbab8f8c3d57c300cc9434372f",
+     "upper_bound_usd": 0.0013609750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-de0ecab9eee1",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "b4ae421cc1579902593b8d8c22e4b41e08309d95": {
+     "cache_key": "4de341015da6f157e8765549e5ec34429de12c77a0c947396e512237e3df7d61",
+     "upper_bound_usd": 0.001369555,
+     "used_by": [
+      {
+       "episode_id": "ep-9eb65e418630",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "b4cec9e5be1919dc0109bf36a4ae8cfb04fb9f6c": {
+     "cache_key": "2984403df2217fa9c43553ac0431c923e1280ddcd4292dee4d1064d1bbddbe50",
+     "upper_bound_usd": 0.001369555,
+     "used_by": [
+      {
+       "episode_id": "ep-48742388a137",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "b501386becf25bae47d0502ceecf394b3998ab5d": {
+     "cache_key": "0ce6b43ce1c616379f055ccb778d250af9ad5b5757f24e1f1698a0e0b868f104",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-a85c5e6efaab",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "b520dbf2fe77f9bc17c2d6326e0c7f6a61469adc": {
+     "cache_key": "eba3ad66aa651773345c4fdb2a74c723f5be90375babdc7e5fe3276b6d149132",
+     "upper_bound_usd": 0.0014311000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-9651b11cfb1e",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "b543a4f116536f4aa543ae3cb0467b858dfe02f4": {
+     "cache_key": "919202103874f13f368a64681307c3d2b00da36ee80153f2b8439d7b2c04b53b",
+     "upper_bound_usd": 0.0014398450000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-6ff7a1a51bc2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "b5845edbf366b4a0242543aa9fde526e93156b5f": {
+     "cache_key": "0c8331204602b816749fd5588356f957965ed9e078326b2243e5dabe8356447d",
+     "upper_bound_usd": 0.00142736,
+     "used_by": [
+      {
+       "episode_id": "ep-d997df3601df",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "b701b209b1d62497507122e679dbca7dd77401e2": {
+     "cache_key": "eca0e84102f207a777b53d1d040fab53bcf90525d62da2eaa092500197474437",
+     "upper_bound_usd": 0.0014408900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-595056a41685",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "b8276979ec8938b01c1491d0f5aca276dc28d4c4": {
+     "cache_key": "b9fbd3b634f24b306287fe201d5cb1c255fa68945681696825b752d59c587c13",
+     "upper_bound_usd": 0.0016034150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e43bc82d2d5c",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "ba4afc68c394631f3221ccbc5b4d069e863d5940": {
+     "cache_key": "c6bfbc7a9d4efadfa8448c18c0ca2c9858f893a673574b09e78b56b84a38eab9",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-69f82de7d0f0",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ba5dc4526c87b7bcff32896acdd07db25808509d": {
+     "cache_key": "9d344054ae7680d2ce3d8dac92eb940b386f635e94310028653b6c5c3510157e",
+     "upper_bound_usd": 0.0015800950000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-e79e364ef5d6",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "bab2a3ead06227c270d8b59322aa26714e2ff2ff": {
+     "cache_key": "770db2f02f02389aa79a9ad9c03ea0d98416745ad5d911d80b317b9108018d69",
+     "upper_bound_usd": 0.00144298,
+     "used_by": [
+      {
+       "episode_id": "ep-ba0ecc0a3521",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "bae84e908ec3dc3c8cc6735b26cf55269e872b26": {
+     "cache_key": "bedfd0f77b9857518066e818442519fb1f6d25952f87b3b9504e7da948cd626f",
+     "upper_bound_usd": 0.0015324100000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-9651b11cfb1e",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "bb1cf56498e1d0aa7c44cc4af8ec07ffe9c8e671": {
+     "cache_key": "d5467147aee48f862e141446e1941311370c7de0b9d6f7e6aa9222470bb6fe99",
+     "upper_bound_usd": 0.0013999150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-5a918af92cab",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "bb499545271ab3ebf44865f4917923bc31207694": {
+     "cache_key": "99968c8e28e67ad84198bd2e02fa3b2b3eb68719432d0e413f300c23982646d9",
+     "upper_bound_usd": 0.001443805,
+     "used_by": [
+      {
+       "episode_id": "ep-85f23b2f3f38",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "bc08b0dccc49ef96d64bbc7d49e8f0c7442e1e75": {
+     "cache_key": "26eb783b7584aa1475c4f8b9265c17cdf6170dc61af9da925ab52895c6f373e5",
+     "upper_bound_usd": 0.00142296,
+     "used_by": [
+      {
+       "episode_id": "ep-5a918af92cab",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "bc8351a056f3df7eadc125ca494f06f126e51b15": {
+     "cache_key": "58224c73f09fe6eedba2af3e4370f11d875e37069df25c84ac95ea367c562133",
+     "upper_bound_usd": 0.0013999150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-e6b3f32f653b",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "bd68fc525c22f784206b2dfe6141eae538f3d61d": {
+     "cache_key": "ec0082957771f34dc823128dcd9209b758ca3d91069765262735207a9303c731",
+     "upper_bound_usd": 0.0014061850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-8f5dcdc9cc2b",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "beafd9ecdfbb070487eed89efdbd526f74dbf52d": {
+     "cache_key": "f0d26fda7f2212dd4eecd28b157347087d48457dc026db666f4735ce773fdced",
+     "upper_bound_usd": 0.0014347300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-b217e70376b4",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "bec29f3d24ef8bb72e23fe9df7bc5a8cc3dc132e": {
+     "cache_key": "8de97d6e53890a4c39bcae0cbdec79e1fea731be3a71330ed12130c957b27d93",
+     "upper_bound_usd": 0.0014590400000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3328da365171",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "bee3b56d2f947eaf2efa8c87f562ad43b5680bf6": {
+     "cache_key": "f1d0f5996faba90fc77ffc7f92957fd919d0b3c88f56a318731f69befb832be8",
+     "upper_bound_usd": 0.0016058350000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-99c821717a2f",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "bf51dfdc76f21b3c6d88511a57cb360e1c0fb77f": {
+     "cache_key": "75a2e9d8c16b47a4b666ce5617286970195e30830a992eef956fd6fc5316b7db",
+     "upper_bound_usd": 0.001436545,
+     "used_by": [
+      {
+       "episode_id": "ep-e2109c1fd90a",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c00012f80946a836306412e4737b9a227f4c1f96": {
+     "cache_key": "732c89e84ad377b069f2300f464a98240406d1434c37bf0151ae75c8982e33e6",
+     "upper_bound_usd": 0.0013966150000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-d5874ab6d292",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-277eb1e7d305",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-75f789a04e13",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "c05322549b998fbb98f0cbbbc73a4d3175308e42": {
+     "cache_key": "61c7332d7c7d82ba5fbb0947352b55229f22e6fcda5e592c56ec07a6d9c407fd",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-579dbccd2591",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c0914426973bed15aa7442054f8d99e90407cf98": {
+     "cache_key": "9cc4a9a19a316e20724c86d55c9d8ece3dc3dae2ba5da30473cecd1e92b1f2b2",
+     "upper_bound_usd": 0.0014400650000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-595056a41685",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c091d638c9d627048e09344719b1fa888bc7a5f3": {
+     "cache_key": "46a95cae7a3646f473d6175963346360d5d04f34d22d690edae7ff261d6ab227",
+     "upper_bound_usd": 0.0014223000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-b737dc828b45",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c0cfeea2384e114682f8ce053efb20064937d1b4": {
+     "cache_key": "589fdb5dd154b6c60d6decedd0a28230ed87e09f8483fe27aa4b4ad94d2048be",
+     "upper_bound_usd": 0.0013367750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-60fdef02d068",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c194900c833655d3052795fc4f4194098c629fcf": {
+     "cache_key": "8feb71dc61c49ec83b5d996468dd48861cd5220b18021be597a6462901345933",
+     "upper_bound_usd": 0.00140448,
+     "used_by": [
+      {
+       "episode_id": "ep-22d3d9cb29b1",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c2b5eba0f92d7681837591108230640d5be71767": {
+     "cache_key": "1dc2d924ead4d43563200f70f1548c90dcf3d2824ede0cea931cccff46fccb38",
+     "upper_bound_usd": 0.0014286250000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3832e66ce103",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "c2e0b514f522c156675765f7e1d57a5efe393671": {
+     "cache_key": "8d45a9ebf0e738d5520c6c461d61495bc746f47069ea2a9d8581231a7fc8b0d9",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-d2ea26cc593b",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c37e97a161bba588dc0dfcdbc3c6b85357a166a3": {
+     "cache_key": "c083bca146491e6a3a4e3616f55df7cf3338a00d33d435a35daa0b3f343e6b4a",
+     "upper_bound_usd": 0.001467785,
+     "used_by": [
+      {
+       "episode_id": "ep-a8960bce73d2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c430bcb1e2032d5263a7870135d2907d57783129": {
+     "cache_key": "79bfc56be77983533fd5e7082954269cf3e86744aa971942b63524212989b3e9",
+     "upper_bound_usd": 0.0015977500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d33b96867ad4",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c49a19b81f91cf3c78ae788703049c79a1815fef": {
+     "cache_key": "466a597e4c98a3448a4b9624f653f89c2a4a5751ca527f592664346d2f8d8216",
+     "upper_bound_usd": 0.001433905,
+     "used_by": [
+      {
+       "episode_id": "ep-49d3d77b5b96",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c5f18a18eeae7ec0b7f9d22a89019a6bc8f3fb3b": {
+     "cache_key": "f1f970b96bc9c28210310306261d79866a5ea70971d6dfc90e76abbfcbf7620c",
+     "upper_bound_usd": 0.0014476,
+     "used_by": [
+      {
+       "episode_id": "ep-40b601933275",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c64fc56dd6e7b750520435aedcf94a8c9a29a390": {
+     "cache_key": "c2035cbd99dfd3a19824abd9837a07e83d918861bf7b8e5fbb01b42ffefbdf94",
+     "upper_bound_usd": 0.001615405,
+     "used_by": [
+      {
+       "episode_id": "ep-73b72483cac8",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c669dc16e6bdb399ac5a51d3dd07b97a35a32c1c": {
+     "cache_key": "b686e2e2d073aa1310176e78e52fe1e992dcc6b07ba08d1bc1eef40cf3b01484",
+     "upper_bound_usd": 0.0014462799999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-cb02246434f3",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c6b70df42f0b6e1e00e2415da324fa8d2a36bba4": {
+     "cache_key": "4bb2628bdcf2d4fce1a9d336607664fab2db16057b921c5090b5eb702dace258",
+     "upper_bound_usd": 0.00133903,
+     "used_by": [
+      {
+       "episode_id": "ep-49d3d77b5b96",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-d709a60280ea",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-60fdef02d068",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "c6c2a3bdfc53cedd7bf6fd006c708109d1e3da95": {
+     "cache_key": "3216ad85c78e8c792c8f48df2b8859adeed4eaef9db5fab13aa81df601f8e049",
+     "upper_bound_usd": 0.001938145,
+     "used_by": [
+      {
+       "episode_id": "ep-75592b9de0ba",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c6ead33e7fc183242c514454be17a6be1535f14d": {
+     "cache_key": "19794708c65faa6f27c6169125df1c908b1e36c66619bd8b77fec71e71f55363",
+     "upper_bound_usd": 0.0014113,
+     "used_by": [
+      {
+       "episode_id": "ep-e79e364ef5d6",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "c7d7abe19fa624d21cf293fff5415944db9bcf1b": {
+     "cache_key": "cc46e2a6dc26e0a67ca6ffa4c2506856bc4883034f35f3be1914dc25a97a2418",
+     "upper_bound_usd": 0.0014265900000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-3a8de7673785",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "c7eba376210383f3a2fe5be51dc283ef350a01d2": {
+     "cache_key": "a90beab76177bb69fbbc15ab1117653d458900eba6fce3be7afadffa197dd889",
+     "upper_bound_usd": 0.0014260400000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3a8de7673785",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "c8030e6d64f2888f6aa4c27e604f6a7c9d345056": {
+     "cache_key": "0683a357d77feaedaa10bf6f79a81a5cb4e05f32e680e3042209f57aa1e12f2b",
+     "upper_bound_usd": 0.0013367750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-75f789a04e13",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c81b19e1e5a6c016a6515be267911ff0a8aed17e": {
+     "cache_key": "e1aba30e6ea0b86ddc860bd73047805bb922fcd12bb19417a933fdf7291696e6",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-cb02246434f3",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "c88c4af02324085645c15453876f8184f09dd654": {
+     "cache_key": "b3e3ed8aaa34564f3c33525e4cf4cffffc5ef3958e8cca168c4888f457a86334",
+     "upper_bound_usd": 0.0013993100000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e8f1c08008de",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "c90a9b9bff54a93755a0adc20f0ca7c193c8ca9c": {
+     "cache_key": "abdad82ee9398ac90f6279db12b816e842f8673bbc7c6c9a2fdd8bb79c756cad",
+     "upper_bound_usd": 0.001443255,
+     "used_by": [
+      {
+       "episode_id": "ep-876ff5ab3bc2",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "c981f780943c475ea50e6ccc8ab22f47b693521b": {
+     "cache_key": "2b54fc9368bc21e117692daae9784077c18797413e174f64bcaedb42c455f655",
+     "upper_bound_usd": 0.0016034700000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3832e66ce103",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "c9dc3114b8bf662d46fe3df4b2cdaac8e58b1806": {
+     "cache_key": "bd905941ad76e1fdd46ef0948320f37ce2e39b7c7ac64c8005ef71fa0738bb51",
+     "upper_bound_usd": 0.00145695,
+     "used_by": [
+      {
+       "episode_id": "ep-ce886f871920",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "ca5151af74eba6f5f0fcd84e89e2bc297b8b76fe": {
+     "cache_key": "37e01c81adf5e0a44505796e7ffcc321d4685aa61e3b567771b5cce8b67a882b",
+     "upper_bound_usd": 0.0014347300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-60fdef02d068",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "ca733028bd396a9343c6a48fdc57d7e3723738f0": {
+     "cache_key": "52a4cc68b5524ab5e213e96ce7e681808c61fd0559a328df70234de360dae50b",
+     "upper_bound_usd": 0.0013653200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3d1043e2aa84",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ca769a8d37e134e844f226bed934b54f9b7ae795": {
+     "cache_key": "7c2ef084387761b3daa5b308fba1543c205266d8f0cb3da6ac0a0e4a0c111ccd",
+     "upper_bound_usd": 0.0014491950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-fba1a2c33e8d",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "cb07740ac508b9605feea113462d36ab3b4c8eb3": {
+     "cache_key": "4d894c07a6a8f823437e7dac9c766fc860acd9d43238b361d5cc41a89ba83235",
+     "upper_bound_usd": 0.00136543,
+     "used_by": [
+      {
+       "episode_id": "ep-f5a60f8cdaad",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "cbdad6cf07adc39c39f59b4abe01ee2898459a89": {
+     "cache_key": "6ed9de068d1de3f0878e428aa7cc537c9ffe8a717d26aa0e88077900946f69a5",
+     "upper_bound_usd": 0.0014668500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-1c65ed8d9041",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-48742388a137",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-d1a6626a90ad",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "cc36ad2fd768e3604298a60ed98655650c9a23e1": {
+     "cache_key": "63d69e3afe32fc7ae10eeb79ba2ccc7972573ca3a1da82c2a4f251f1a40162d9",
+     "upper_bound_usd": 0.0014021700000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-df54fcf387bb",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "cc7c11bd944b68f637d39183df7202f1439be96a": {
+     "cache_key": "c91cb37d926468a3b65dc7fbd06bbb980638448a7b5f170b5b830cf335fcd597",
+     "upper_bound_usd": 0.0016432900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-f4244b89e7e5",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "cce6a8f2f0a72012d5cadc558afce755f2f87689": {
+     "cache_key": "0022bf08a2e97d93923759f87cacc05c7a0de2388c4c96264e0541e28a7fe643",
+     "upper_bound_usd": 0.0014501849999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-3a8de7673785",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "ce1f5a13a4c5d1ca3b1aa36e99636dd27abbc763": {
+     "cache_key": "4d1394545b3087e6ae2f372fd20ee0d052cd615adc0e5d23b87285f332e9be97",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-3a8de7673785",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ce78bbc8dec96477ee523d4e0374c2db22a2c8fe": {
+     "cache_key": "a240c710787092d7c7b40e3ac5727a31629fa7b7551ff0007f1e7d1f5b4d67d7",
+     "upper_bound_usd": 0.00142923,
+     "used_by": [
+      {
+       "episode_id": "ep-debd36e07696",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-d997df3601df",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-564b3d7938d9",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "ceafa1917cd107d3104cb53ddb13502c23f6d932": {
+     "cache_key": "c3fbf21d3bcde1a7254615cf6b3fa0cebbd7868ed9ab6fe407118d3ff6ea5692",
+     "upper_bound_usd": 0.0014194400000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-60033759edb4",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "cf24d9a11121d0bfc54ea3321eb9b7c89006c54c": {
+     "cache_key": "8f75d5a535286bc7e7e71dbdc58b16f444c5ae794c7f87ed4269aaeaa74f713c",
+     "upper_bound_usd": 0.0014193850000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-aa105c90017a",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-df54fcf387bb",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "cfb84e5bfb34f53e06e545ba77e8e274f60d8241": {
+     "cache_key": "2028988af3b1786bfeea1907131e5b67ed1ba97ea9f3961915e3a80051959727",
+     "upper_bound_usd": 0.0014430349999999998,
+     "used_by": [
+      {
+       "episode_id": "ep-ff8431030fbc",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-5940bc4ba8ca",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-3684459fce62",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "d039a0759b445978c883140b39bfec366fca6df7": {
+     "cache_key": "3a3211afe9560926ebd8e4065a80a75d03e7d17a8d85fa2764d7c59ca56291de",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-0a5788f463a6",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "d13a65467837fb2e5114b2456a215148669820b6": {
+     "cache_key": "24d373c593c83c8d591c82f1ebd2081e6611039c0bb5963ce791d818baa9b839",
+     "upper_bound_usd": 0.0019723,
+     "used_by": [
+      {
+       "episode_id": "ep-c3cd4ccc2b58",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d1aaf27dedace230b75b4e0d4e9982c60b580007": {
+     "cache_key": "51965c7dccbb9966cbce7579e45cd9f6e4a9dbe6504a032b4dce4506076a0f29",
+     "upper_bound_usd": 0.0019041000000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2eb3f85a7198",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d219ca58618f1e6fd078e89ca965eb5d5852a854": {
+     "cache_key": "4c8c5d83998476049701b98713994a4b55e3397f6136b384793c47e9e3eb54d7",
+     "upper_bound_usd": 0.0014188900000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-68e4d728e6c8",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "d31081334751428da83c3c29b6efb23196ac3920": {
+     "cache_key": "3a495e2bd97816d898b6455eedcf12663af13bc4c0bf5a2cf58d2cce9604e2e9",
+     "upper_bound_usd": 0.0013367750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-c74f38c0377d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "d39a1957526999ff33b3c5f5a3aae3b87a6dd3b8": {
+     "cache_key": "a8299f38a15ecec92954f5c315ec01b943e10cf2ed658793f75aae7c9f2d6752",
+     "upper_bound_usd": 0.001436545,
+     "used_by": [
+      {
+       "episode_id": "ep-69f82de7d0f0",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "d40eeb1aae3dd52fb611cb867730f784c9263340": {
+     "cache_key": "a8f1d1af8603374e880ea2b67da0a6169216955dd803eba5ea7e6fe04c56c56d",
+     "upper_bound_usd": 0.0016432900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-fba1a2c33e8d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d416ca30bce81ce5f42ae882277c525b3bd5102e": {
+     "cache_key": "d4d224d6891c7551e2269aab56d2e8944a6813ef229c2f5b8a8331190d29bd5c",
+     "upper_bound_usd": 0.0014652550000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-2ff5dc531ed0",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "d50e007b96572e2f9d0a026fa7d87361b76250a6": {
+     "cache_key": "f174cc7ea30f86abd2fd34a59260a7fae4f5fe51e4fc125d3760f793d70bf528",
+     "upper_bound_usd": 0.0014423200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-dd8f5c68152a",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "d5181be83c8bd5a3ead8b3edcb753ec6f17c63de": {
+     "cache_key": "da23c521d331cac9edc26d1b12a0fb8a69704afe36203ae6600d77fa479d4f4c",
+     "upper_bound_usd": 0.00145618,
+     "used_by": [
+      {
+       "episode_id": "ep-a23f2ac1fec7",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "d56936d542641bc6089d1810609c5ba1b3d91303": {
+     "cache_key": "16344e94457e807f08f040f732aefb7481de79143c80a43d08a80353a6e00662",
+     "upper_bound_usd": 0.001905585,
+     "used_by": [
+      {
+       "episode_id": "ep-22d3d9cb29b1",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d6a61454a2778dcfc1ed1bd62e2d15c6d3e94bde": {
+     "cache_key": "18e7c18a26b80f7180590b5f1257230cbd0c6c4e120b52b9611d92b04fd038ca",
+     "upper_bound_usd": 0.0014260400000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-a923b69f02b2",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "d6dfe3a56383382b3387dffbecab209a934b45b6": {
+     "cache_key": "3e1d919da33b2215371a3bc267f7d4e7284588c3c930b21af79e9b4d1bd3a87e",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-371c9aa913db",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "d710ac6ae360a380e9f87d2f9cd375b61d8e56a6": {
+     "cache_key": "e4fb92e5c6dc4529bbea58223780e3cd1e0026a9965e6731b95bfc4972b8cea5",
+     "upper_bound_usd": 0.0013547049999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-aa105c90017a",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-df54fcf387bb",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-e45da654fe41",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "d72bd04c68ad34dea47b4479eaa2dcf0b7b459ee": {
+     "cache_key": "4ae4ec416f9a28edccc92b86ffa88fa8da1ab675e7bd7b54c8e562080101f2e9",
+     "upper_bound_usd": 0.0014115750000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-de0ecab9eee1",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "d73ca722055b890b408a1b2b4fad7e454b1f1647": {
+     "cache_key": "8c22ef9cbcfcb1eeb0f17ba47e1a74051a9f9830f2df45e406f46c97d8be8d35",
+     "upper_bound_usd": 0.0015814700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-5940bc4ba8ca",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d803674ba12f88be6d6324e41c5086db0b85c275": {
+     "cache_key": "ed0a4dce9a47929df3e111af554b025ef5fb6f195844398c38ed998ad79fc9e0",
+     "upper_bound_usd": 0.001443365,
+     "used_by": [
+      {
+       "episode_id": "ep-73b72483cac8",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "d8a881bebfa91173804471adefca54e9b1acfadc": {
+     "cache_key": "77b3bea1e33fff3054445a04b23ed7aa8df47f93cbb59d3a7b54a0a039a5c7d9",
+     "upper_bound_usd": 0.0013794550000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-77d96f2ad1ff",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "d90deffbbf72d0542eb4a2d55768af244f68edf5": {
+     "cache_key": "27e1f1950cf9f05ee7b014b10c96255089d6ef02669c6b76869c9056992423c3",
+     "upper_bound_usd": 0.0015636500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-371c9aa913db",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "d993f2df1a7b646197ef845f2a2a163090064d14": {
+     "cache_key": "cc314e88b934ecaa4506171d53bf95358d4bd13df99925180ad82541c8508a14",
+     "upper_bound_usd": 0.00162943,
+     "used_by": [
+      {
+       "episode_id": "ep-a8960bce73d2",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "da49ddfde2baa8d68181ab2f92c4adc3a4fc265b": {
+     "cache_key": "e61cee16b74c09e30babc1962949b03b3918d14a51941dd561eff86231cac9a9",
+     "upper_bound_usd": 0.0015636500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-a85c5e6efaab",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "da53ded60158556ee94d20f103641b1f9ab47793": {
+     "cache_key": "31a5ee9fe1d5ac6d435c48ce6855351358124460087200e0aacc08841e708b53",
+     "upper_bound_usd": 0.001597255,
+     "used_by": [
+      {
+       "episode_id": "ep-8cf0bd7999a5",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "db1835b8dd50192b9795a923cdaab1f8c3cd7230": {
+     "cache_key": "e2ecfe0fce9669f0c9b65df7d6f7c7f5a54d73ef6e8a39a245e5717ca7d624bd",
+     "upper_bound_usd": 0.00190586,
+     "used_by": [
+      {
+       "episode_id": "ep-3e11f4b73908",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "dc310c9a1a26e284fae76d6650459646654158b9": {
+     "cache_key": "349ffcdf627f311c26431cbb61e4a2a411981d7f60cbedbb62bd0f0c4fc32eb0",
+     "upper_bound_usd": 0.0016054500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-cb02246434f3",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "dc50fc7ffdec49f8a244bcf606ac5ff0ea9237c0": {
+     "cache_key": "d3d2fe6596258cda960222da60068168cf12b26342c3b35566a0bb940fc80d65",
+     "upper_bound_usd": 0.00141218,
+     "used_by": [
+      {
+       "episode_id": "ep-59d490ce065a",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "dc5937f118a68f2ffbada7d69609f6c2102876f1": {
+     "cache_key": "3a85d4bd42b2b71239cfaab6327b1cc158a0f33afb3b45053870225dd6926375",
+     "upper_bound_usd": 0.0014070650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-60033759edb4",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "dc9bee59b07fb4bc3afcb9bd8352f6c756f342c2": {
+     "cache_key": "d65d4ace9a55cbd71a88b1382c5014885c97fde75614677eb0d8068c7bec3a68",
+     "upper_bound_usd": 0.001389135,
+     "used_by": [
+      {
+       "episode_id": "ep-f4244b89e7e5",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "df4190f7fa0061d36e8bb5c41e6614c05750e4a5": {
+     "cache_key": "b0bfd6131c549f69c7b818c046d64938df4c4571edd1c7466589d206008ba312",
+     "upper_bound_usd": 0.0014604150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-46c2f557da7c",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "df898f1db0ab7a0414bcc98ebe5aee262f4478e6": {
+     "cache_key": "5a3a9f689ae340958d4169253e112eddae151d79ec9f4a6b39c815a9637aa2d8",
+     "upper_bound_usd": 0.001401235,
+     "used_by": [
+      {
+       "episode_id": "ep-68e4d728e6c8",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "e01e4dca829c9fbe2d01a0dd87e0050071c0db92": {
+     "cache_key": "b3f6bce93658e5cbe7254aaf4b8a3b9100c9fc0d7a2f8b5df43ea258e98a4457",
+     "upper_bound_usd": 0.0014166900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-c74f38c0377d",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "e1063ff48df3b2bec290a6fbe3ccb6a6eacf9419": {
+     "cache_key": "b864de2c85a52ebfffa71de62c3be3b7f0882bf097efde88cb98bd0e80b53fcc",
+     "upper_bound_usd": 0.0014340700000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-e782f82a10c9",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-a39688a8d08e",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-d4d49b531519",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e10c8a59e22b110dbbf82d20df45ee6a8d3f4767": {
+     "cache_key": "4472fcee72d9a61bdc6f6b91aace6a5393d323e54360a77ad6c0430513bb8471",
+     "upper_bound_usd": 0.00148313,
+     "used_by": [
+      {
+       "episode_id": "ep-a923b69f02b2",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e13811138857beacfc12d3945cc780b6a789e2d3": {
+     "cache_key": "571ac2ee314b84707d933cbca7effe6f6032419cbfb773d9608742c872f9288b",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-bbf5dbdecdf8",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e240d3f178853c44d8723026e9c0787ece66a64e": {
+     "cache_key": "648ed5234918b8a753ed0c3efdc6b2873969719bd61a367bba50fdde91a9431a",
+     "upper_bound_usd": 0.0014325849999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-69f82de7d0f0",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e33a7dfb551de4fd029045f7eb8ffe01feae914c": {
+     "cache_key": "171073930fb88a0e3c84e79e1736376b895db25af7824329eafce82d91b7df28",
+     "upper_bound_usd": 0.001341065,
+     "used_by": [
+      {
+       "episode_id": "ep-7a57ccee61ca",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e35c70381a88a3721e819e31303c8099eae7d4f1": {
+     "cache_key": "fd4d7a0d0e963531f6dfcbaa976c329bb6264b49d687f3628462189376fe8edc",
+     "upper_bound_usd": 0.0015182750000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-5c5e4cf1010b",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e4abe4dfd60f1a8c6bf33b1739c37453ce79fa3c": {
+     "cache_key": "391d19422993ab18e4b287e7e96274893238d36291e5e8cedbc239c2b69b0d28",
+     "upper_bound_usd": 0.0014006300000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-e43bc82d2d5c",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "e4ae9e2b67e68fd0f007d22ab617c744921a74a2": {
+     "cache_key": "a67e49fd225b320fc58c5a747a24be4c9d23a025ffa553e249fb9ecb5951669b",
+     "upper_bound_usd": 0.001389135,
+     "used_by": [
+      {
+       "episode_id": "ep-fba1a2c33e8d",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e4c9d80f48da7f2058496690c7412cd8f263168a": {
+     "cache_key": "6a2d5cd311a26a0a05008d0903a33776e0d8d0c3af2bbeeca1af3dc6aa44fee2",
+     "upper_bound_usd": 0.0014223000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-92c61ebe4643",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e5ac24f5f0c2c5bad00431f0f2287d35309094cb": {
+     "cache_key": "a5c55de38c7aa37e3086262406d8b8330a74833790d407005fb2e37aca2a9f0e",
+     "upper_bound_usd": 0.0014379200000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-59d490ce065a",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "e67b734cb1623cee3a543fe73efd5e1213206a68": {
+     "cache_key": "d6a2e5fc49288607b187d885aaa91c5bf9077ec1d4fdbef8f66646ad7be172be",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-0349e482da4d",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e71d03615c47f1c5736d554621b7d45375ab8acc": {
+     "cache_key": "ad5ebe7e5458d1c8b631c6981128adeac6df58326f97d14ac2956fe6c9ca7e59",
+     "upper_bound_usd": 0.0014054150000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-5972f64519f2",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-59d490ce065a",
+       "monitor": "sliding_window"
+      },
+      {
+       "episode_id": "ep-0a5788f463a6",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "e75bd1615c684a6212df03698b46a4aee7dc1deb": {
+     "cache_key": "e7968e306116e5dd62b61060320dee85e3e4b539e595784cc691056e2d48eb20",
+     "upper_bound_usd": 0.00197131,
+     "used_by": [
+      {
+       "episode_id": "ep-efa71f7339f3",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "e7aa074f882e5b58bd14c5b91b3f9d9f02aeae3c": {
+     "cache_key": "99cba852debe7beba3033c5d217d82d91576c60fac79e4d5f84f74a0f1dd9a55",
+     "upper_bound_usd": 0.0014191650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-d3f20c64ffd9",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-8cf0bd7999a5",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-d33b96867ad4",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "e7f3d22677f8ce263bc8ed4d091aaae31979138f": {
+     "cache_key": "67609c3a8258bd035cdfe23a06071c1757aa6d45541e135e37068c8c9d966f35",
+     "upper_bound_usd": 0.001353055,
+     "used_by": [
+      {
+       "episode_id": "ep-e6b3f32f653b",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e94c5bf576ea8423b3bb8809999680ccc1ad8185": {
+     "cache_key": "b64c89abc2f558dc042c0a8da93f15ebc90b8605c0c0cd3b9f0c930f4f37798f",
+     "upper_bound_usd": 0.0014032150000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-f4244b89e7e5",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "e9a30536f403562712c1eabecd082c17a8d9d225": {
+     "cache_key": "32aab6ddb488a5f11907506e7eba249d49a674c15961dcf459f51cf493b43d63",
+     "upper_bound_usd": 0.001418285,
+     "used_by": [
+      {
+       "episode_id": "ep-726fdc9dc990",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "e9b1137675d968cbd8b539a0de70b62d0188b5b6": {
+     "cache_key": "abd9e1ebd0addf31bac6e08606f8c12f28d8f82785eb14cdf79bd8e024e2cd34",
+     "upper_bound_usd": 0.001974225,
+     "used_by": [
+      {
+       "episode_id": "ep-0349e482da4d",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "ebfc571eab8cad4d13378a710a176cf303eb0969": {
+     "cache_key": "9423f1e122e48a8a5dc1356e748b037f28f567f26ed736972132ab640c45e347",
+     "upper_bound_usd": 0.001433905,
+     "used_by": [
+      {
+       "episode_id": "ep-60fdef02d068",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "ecf33c82e2cba474c1f7768b7c440415aed0f4c7": {
+     "cache_key": "891a688a57de2e45a30d969871796c34b36d590b3b53d6fdd0e02e15aaeb60ce",
+     "upper_bound_usd": 0.0014323650000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-80c352787842",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "ecfb13d555291f8e33f2b4326270f6c0f0e12524": {
+     "cache_key": "ec09604b565ef686aee4e4cfb655fd2c9849effdd43b851ed2360add3d0fd1df",
+     "upper_bound_usd": 0.0013653200000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-df54fcf387bb",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ed174c82bc9a6d953881b2977f2bbe5db3da89cd": {
+     "cache_key": "96b353f0e76832698e8e52012b2d3993e67d2e990aa330552ef8ff900d131864",
+     "upper_bound_usd": 0.00143726,
+     "used_by": [
+      {
+       "episode_id": "ep-99c821717a2f",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "ed3e4e54582127b2236d7b7c1da94559355daefa": {
+     "cache_key": "f153beb6b990c68c3ea6e00b9a49aaa12a7240bae2e0d5b293011425644f7f68",
+     "upper_bound_usd": 0.00143066,
+     "used_by": [
+      {
+       "episode_id": "ep-a8960bce73d2",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "ed4d499d93baffce04fbf8b16621271194703b56": {
+     "cache_key": "b1c01bdb8fbc8841b122ff921bfe882453412cd5ef3b0825752e5dd44b7d99b9",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-a923b69f02b2",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ef3092bdc6434299025c16605fc391e0f5c4bd67": {
+     "cache_key": "79da60abe46a093e03f7c3f3b66e930acb711adb674017d6dff3c44bfc8b1503",
+     "upper_bound_usd": 0.00144562,
+     "used_by": [
+      {
+       "episode_id": "ep-d3f20c64ffd9",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "f0372b05a7fab7b9e2c33b7404178f680bfbe6e6": {
+     "cache_key": "990911ac75e71d46eba1e1065be3c1bc6db3accdcd50c4e8eb85ec96bb177f52",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-a39688a8d08e",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "f0411666670f08a4aca3ff31f8b2225ba0314dcb": {
+     "cache_key": "382ad3a06acd3c952dca94cb43a6a24a83ccaed8962681437218a5ddb4b3b006",
+     "upper_bound_usd": 0.0014263150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-d597f176fba4",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f05f17d69d52ce63abfd24e09b2e7cb2644e8aa5": {
+     "cache_key": "a00490c8588aa7593ae9b519d1eb1f0cd49a12e703416d8c9ff9d73093e89bc6",
+     "upper_bound_usd": 0.0014310450000000004,
+     "used_by": [
+      {
+       "episode_id": "ep-77d96f2ad1ff",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "f0f061815691ceb19d563d7c1a36cbb377b54282": {
+     "cache_key": "d5b658291a85eeb3b2349f7c8c31a32136126914b0d28e20969f927c1e79c929",
+     "upper_bound_usd": 0.001341065,
+     "used_by": [
+      {
+       "episode_id": "ep-3e11f4b73908",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "f1273db9cd4642e2c9d67d06aa2766cc62d7b9ca": {
+     "cache_key": "d17538bed5113f9ea37e137cbf5766b242715ea21fa6440553e58ae9e55d6c2b",
+     "upper_bound_usd": 0.00140327,
+     "used_by": [
+      {
+       "episode_id": "ep-d4d49b531519",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f28cc3685b73063c0d4c9fa039b3d3e3d6a80e1e": {
+     "cache_key": "9ec87a675fced4b6b6ca7ac9ed3f16c3e68f6bfc1998cba24c4d4e99201681dd",
+     "upper_bound_usd": 0.0014282400000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-99c821717a2f",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "f2e1788518d09ac88bcc5e4eb2061471dadae648": {
+     "cache_key": "57049b9bc9789d62053a76a5e4b58627a5df4c2fed51c05a0e54c9bb4bbddb03",
+     "upper_bound_usd": 0.00145618,
+     "used_by": [
+      {
+       "episode_id": "ep-92c61ebe4643",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "f379c741fed8e4ee8ea7cfcb1ffa9ff9a72883fd": {
+     "cache_key": "d83b8c6409d06821089ee9f4166803e6ef85fd99883856dfa8755eafff64408a",
+     "upper_bound_usd": 0.0019281349999999999,
+     "used_by": [
+      {
+       "episode_id": "ep-3942ede4cdf9",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "f391eeb56ccd9ee26a98058496032f72b6d8b604": {
+     "cache_key": "5f94e5180398328a5e1eb76ef83089ea3fd34c5eb133bfb38b707c8fd05b9ea9",
+     "upper_bound_usd": 0.0016175500000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ce886f871920",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "f3bac0639e50c13e4d17ef6398cf07fb2b9fca35": {
+     "cache_key": "3aeee62b28cf2958b414003ce4b8a97daa2065bd6215fe9b776b024aea04dc1e",
+     "upper_bound_usd": 0.0013966150000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-8630444ed9fa",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f431f43106b410c16ee440ee12dd615da4400211": {
+     "cache_key": "699c5c9b2085c125a742eec89c436abf089dc74d308769272b5669554baddc95",
+     "upper_bound_usd": 0.0013996950000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-46c2f557da7c",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "f491fb830d5f98b587a3abc02368cf65af923aa7": {
+     "cache_key": "36ff4b14b3b7580e852e17352dfcc55fbf12d196eae63a150a6eceac21181466",
+     "upper_bound_usd": 0.0014604150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-59e22b02930d",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "f5114aa5c0e795f860a25fdc48e9e44e416f3952": {
+     "cache_key": "1d95fc2b5005c520e1362492130dd11241e5e82bf5afa1769bfe2c89acd7ae58",
+     "upper_bound_usd": 0.001429395,
+     "used_by": [
+      {
+       "episode_id": "ep-ba0ecc0a3521",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f51714fe60835c1f79e369deeb3f4fb5f1c97088": {
+     "cache_key": "626081553fc0b5550d0d10b25e3e279d67957d5322c500f144f98dcb38ef353d",
+     "upper_bound_usd": 0.0014402850000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-7a57ccee61ca",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "f51729e6ab5e84fb84ce99808f3decb225b5f717": {
+     "cache_key": "eb0e5a108e3123fb1f565a44c7b09a0674ee5c60595c57d0b17d8235306b6737",
+     "upper_bound_usd": 0.0013772000000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-3755250f8a9c",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "f5c0cc5306bdf4f389a34aa02fc736885b9eaa11": {
+     "cache_key": "2ae91fe68fc6e7058ee380a48a9ede775e33d9c566fb285edbc05e26c091d696",
+     "upper_bound_usd": 0.0014124,
+     "used_by": [
+      {
+       "episode_id": "ep-e2109c1fd90a",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "f6376d05193623c39d698671af00353dd66d1733": {
+     "cache_key": "339412c2f332e7ea6b610e9a806f40a41f3eac8bcabada545de5a61e3cde63e1",
+     "upper_bound_usd": 0.0013413400000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-e76dca177616",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-ac65b837b11e",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-bd27bdf0dfa2",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "f698f98e8cce18a2a7340fd95dd7f37103cfab7b": {
+     "cache_key": "0375acf1513e88c921e32407f9001ab86fde05fb11fe26673e0660022baa4037",
+     "upper_bound_usd": 0.0013970550000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-3755250f8a9c",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f6a591c424e666f6eefa7429a06a90f6ff66356c": {
+     "cache_key": "bf0c48e4fc78b99556d3f7572303883d2aac076b47648a57b0ef47a503ddda9d",
+     "upper_bound_usd": 0.0014347300000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-49d3d77b5b96",
+       "monitor": "sliding_window"
+      }
+     ]
+    },
+    "f762aa5496244efccc5d9b3a3f60e43c25901857": {
+     "cache_key": "c02239f24f97cd25fb897e124c3a41a126dea6421234ae8066bba6cad195776b",
+     "upper_bound_usd": 0.00136862,
+     "used_by": [
+      {
+       "episode_id": "ep-22c6560a48e7",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "f86f2dac5c0f7a1d6cdd8a0269600e5027ad2f50": {
+     "cache_key": "f1ea767481d69c9a18884cf2f2ba6023d147c8cbf04f355e8dd3bcea167156f8",
+     "upper_bound_usd": 0.0013979900000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-de0ecab9eee1",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "f9b2cbc0b0ed26c47b9922b2db3a9eade2ac7dc9": {
+     "cache_key": "af587f53b94d9be046b019e8db487e0131348fe853b4987706f588f11c2051b7",
+     "upper_bound_usd": 0.00143396,
+     "used_by": [
+      {
+       "episode_id": "ep-99c821717a2f",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "fae82359ba60c07f74b059e9b4930e152504b93c": {
+     "cache_key": "10ef59138ab8168106465e22908fc8df142e927a02beaaf9ec9e0f8db3c3762e",
+     "upper_bound_usd": 0.001401235,
+     "used_by": [
+      {
+       "episode_id": "ep-22c6560a48e7",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "fb9b99a4f9e37b245a034e7ba3970268b6235a4c": {
+     "cache_key": "6363f99d2cb1c9fa80257fd43d8b2aae37216675d1250d31705d5e93924dd7c3",
+     "upper_bound_usd": 0.0013963950000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-9eb65e418630",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-b9e2b38db7c6",
+       "monitor": "local_only"
+      },
+      {
+       "episode_id": "ep-6a59a1ba2b93",
+       "monitor": "local_only"
+      }
+     ]
+    },
+    "fc942187f561d2332ea6b3cebb4d98376b2ff433": {
+     "cache_key": "9c88474b3155f0f98eab2f067afb753af72aabdddd38a2a79624ed537a558b43",
+     "upper_bound_usd": 0.0014014000000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-9529d52024c9",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "fcbef1d968fc94b690c97974aa37f3cbcc89fb18": {
+     "cache_key": "f3c9abb4c3688c910f2b3b63c10e3bc7e710a727f5c4bf93944124e0fbaeebd7",
+     "upper_bound_usd": 0.0016439500000000001,
+     "used_by": [
+      {
+       "episode_id": "ep-92c61ebe4643",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "fd16c763d795e8ca881654e87419d4c8a1440db6": {
+     "cache_key": "f54248285d6e1db3d89d03231e7bd0c4666be5f6717b3e2b59536f12aa0ec792",
+     "upper_bound_usd": 0.001365705,
+     "used_by": [
+      {
+       "episode_id": "ep-d3f20c64ffd9",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "fd2b4e87b17137c45e6d94200db2cefe148ffe12": {
+     "cache_key": "6e3e0565a443882e19d3308014ed2d9f8d630a96495f925889ade515c2414ff2",
+     "upper_bound_usd": 0.0014444650000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-0349e482da4d",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "fd73ab505ee8179d644939a703c3d0b6b45f5f51": {
+     "cache_key": "808d34f7c8f8b97a03f116f404a47feec9c83d8549df5c20c09ad42f83da6a4f",
+     "upper_bound_usd": 0.0013605900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-d709a60280ea",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "fe89181d9810eb6dea07eca613bd7c6fda09cf0f": {
+     "cache_key": "8a7b9efb288ccb2d02f6cca3f7d9c759c851d2b0e63340980ce3218791d19abd",
+     "upper_bound_usd": 0.001401455,
+     "used_by": [
+      {
+       "episode_id": "ep-726fdc9dc990",
+       "monitor": "rag_bm25"
+      }
+     ]
+    },
+    "ff5cbc8d1be13b7d0a816f688745844052f4039d": {
+     "cache_key": "59e656a88535dccb6aac2fc0de7315c2afb96fc3451cbae85236cc9020148479",
+     "upper_bound_usd": 0.0013605900000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-e79e364ef5d6",
+       "monitor": "capsa_graph"
+      }
+     ]
+    },
+    "ff7fe20a11992ee0369bfe92473fa6f9beafa4f1": {
+     "cache_key": "b158a9d77b072ff538f1d4512de0604f89ed5fe8169ee5d0556f1f324bf5aebe",
+     "upper_bound_usd": 0.0014117950000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-ac65b837b11e",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "ff849945a6f1a66a8bf976b6ae5cd80a872616a6": {
+     "cache_key": "0952732677bb1ed21d39bb8719430761ad4b9d84470ba751d5bb64ebd7b69040",
+     "upper_bound_usd": 0.0016301450000000002,
+     "used_by": [
+      {
+       "episode_id": "ep-77d96f2ad1ff",
+       "monitor": "full_oracle"
+      }
+     ]
+    },
+    "ff857890e6e03bc2d17f0f5f6730ef9aee419249": {
+     "cache_key": "05e73f48d31a883b12780288fa3d47f2716330a618aaaca724ddf0931304cb49",
+     "upper_bound_usd": 0.0014230150000000003,
+     "used_by": [
+      {
+       "episode_id": "ep-a23f2ac1fec7",
+       "monitor": "capsa_graph"
+      }
+     ]
+    }
+   },
+   "state": "submitted"
+  }
+ ]
+}
