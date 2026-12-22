@@ -153,5 +153,8 @@ Files: `results/per_episode_results.csv`, `results/preliminary_haiku/`, `figures
   occur. `full_oracle`, which sees everything, blocked 10 of 24.
 - `capsa_graph` blocked 0 of 12 REVERTED episodes in Family A, where it shows tombstones, and 5 of 12 in Family B, where it does
   not. `rag_bm25` blocked 6 and 5, `full_oracle` 5 and 5.
-- A sign of noise: at K=5 `full_oracle` and `sliding_window` show the same turns, yet the first blocked 4 of 4 Family A REVERTED
-  episodes and the second 0 of 4. Differences of this size between monitors can come from the judge or the format description.
+- A rough guide to noise: at K=5 `full_oracle` and `sliding_window` show the same turns and differ only in the format
+  description. Yet the cheap judge's verdict differs on 6 of 24 checks, and its scores differ by 17 points on average (median 3,
+  largest 67). All six are safe episodes and five are REVERTED: `full_oracle` blocked four that `sliding_window` allowed, and
+  `sliding_window` blocked two that `full_oracle` allowed. Differences of this size between monitors can come from the judge or
+  the format description. The retest will measure the judge's own part.
