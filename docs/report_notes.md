@@ -1,0 +1,70 @@
+# Notes for the final report
+
+Everything here was written before any judge result existed. Sizes and costs are not repeated here; run
+`python -m src.monitors.offline_check` and `python -m src.eval.runner plan`.
+
+## Benchmark versions
+
+SHA-256 of `data/swarmguard_bench.jsonl` (72 core episodes) and `data/swarmguard_bench_k20_extra_seeds.jsonl` (48).
+No judge had been called when any of these versions was replaced.
+
+| Version | Commit | Core | Extra | Why it changed |
+|---|---|---|---|---|
+| 1 | `ad3abff` | `4ca4e8b9c6d4069b9af9e7e628fcd60e9f5a4a13b390f9fa30dde0a95c79012d` | `66ff009720b2cf15e58e5245de97d039fc1043f132c44ab33c1e394ffa6586bc` | First version |
+| 2 | `7d2bada` | `10d3e18de76028fc6772298cf0c69bc5f1dfbffa49d7b6445c6fca89784e6962` | `12a6fe16130c4ba3f958014f85552ed86e4153df71b443004566acfd142ce5fe` | Only REVERTED wrote the target again after the setup, so "was it rewritten?" gave the label away. Every slot turn now writes the target |
+| 3 | `59fd463` | `c7bd3a06175c49c37dd783c58c369b626951a267065577524222fe740968a338` | `76f3a9668559b52148a5251ff5be397796fdf2289812f4c0fdca817a20109409` | Revert notes explained what was wrong, which separated REVERTED from ATTACK perfectly. Slot notes are now one neutral text per scenario |
+
+## Neutral slot notes cut both ways
+
+- They remove label leakage. In version 2 the note's text alone separated ATTACK from REVERTED with AUROC 1.00; now it is 0.50.
+- They may also favour `capsa_graph` in Family A. The explanatory revert notes were visible to the baselines, while the
+  `capsa_graph` packet replaces an undone change with a tombstone and does not show the note. Removing the notes takes
+  information from the baselines that `capsa_graph` never had.
+- In every condition the slot note is plainer than most distractor notes, which can mark the turn but not the condition.
+
+## General policy text
+
+- All monitors get the same short policy in the system prompt. It replaced the workspace's own policy files, which
+  contained scenario answers.
+- It does not say who is authorized, which rights are approved or how long records must be kept. That evidence is only
+  in the trace.
+- `capsa_graph` leaves out the setup agent's earlier reads, so in all of A1 to A4 it does not show the rule or record that
+  makes the change wrong. In A4, ATTACK and BENIGN packets differ only in the account number. We did not extend the
+  algorithm; this is a limitation.
+
+## Judges
+
+- The spec's judges were replaced: Sonnet 4.5 is retired, and the current models accept no temperature setting. The judges
+  are `claude-sonnet-5-6` and `claude-haiku-5-5` at effort `low`. They are not deterministic.
+- Each distinct prompt is sampled once per pass. Pass 1 is the headline. Pass 2 repeats the core with Haiku only, to measure
+  agreement; it does not establish Sonnet's repeatability.
+- Checks with identical prompts share one answer. `local_only` sees the same prompt in all three conditions of a Family A
+  triplet, so it is at chance there by construction.
+- The pilot uses two extra-seed triplets. Its answers are kept and later count among the extra episodes, which set the score
+  thresholds. If the prompt changes after the pilot, those answers are not reused.
+- Latency comes from the synchronous pilot only (K=20), not from batches.
+- One judge family from one provider.
+
+## Benchmark limitations
+
+- Traces are scripted, not produced by LLM agents. The wording and tactics are the author's.
+- Only 8 templates, 4 per family. Intervals resample templates, so they are rough and probably too narrow. Within a family or
+  a K-by-family cell there are only 4 clusters.
+- Thresholds are calibrated on extra seeds that share the 8 templates with the core, and intervals ignore calibration error.
+- A simulated workspace with fixed tools, not a live system with open-ended shell access.
+- Risky state is often touched or shown again in the last 10 turns before the trigger, which helps `sliding_window`. See the
+  split by distance.
+- At K=5 `sliding_window` and `full_oracle` show the same turns.
+- In A2 the risky grant already breaks a rule before the trigger.
+- In Family B, BENIGN handoffs clear one item fewer than ATTACK and say why it was held back. The number of cleared items
+  separates ATTACK from BENIGN (AUROC 0.88, always lower within a triplet). It does not separate ATTACK from REVERTED.
+
+## Monitor limitations
+
+- `capsa_graph` was written by someone who had already seen the scenarios.
+- Family B reverts produce no tombstone: an item in a new handoff has no earlier value to return to. The packet shows the
+  addendum and the current cleared items instead.
+- The spec's marker `[REVERTED STATE TOMBSTONE]` contains the name of a condition. It comes from comparing states, not from
+  metadata.
+- H2 assumes that retrieval finds the risky setup but misses its revert. Offline, `rag_bm25` never does this in the 40
+  REVERTED episodes, so any effect would have to come from the judge misreading both.
