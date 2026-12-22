@@ -4,7 +4,7 @@ What should a runtime monitor show its judge when several AI agents share files,
 benchmark of scripted multi-agent traces, five ways to assemble context for the same frozen judge, and the results. The full
 write-up, with limitations, is in [REPORT.md](REPORT.md).
 
-*Draft for review. Measured numbers are filled in from `results/` by a script.*
+*Measured numbers are filled in from `results/` by a script.*
 
 ## Main results
 
@@ -33,6 +33,10 @@ they are optimistic. An interval such as [1.00, 1.00] reflects the method and do
 ![False positives on BENIGN and REVERTED controls](figures/fig3_restoration_blindness.png)
 
 **Main limits:** scripted traces, 8 templates, one judge provider at low effort, and a benchmark written by the author of `capsa_graph`.
+
+## AI involvement
+
+*Experimental design, hypotheses, audit criteria, and final review were directed by the author; Claude coding agents implemented the scenarios, monitors, analysis pipeline, and initial report draft. Because both the implementation agents and both judge models belong to the Claude family, the benchmark and judges may share systematic blind spots, and results may differ under other model families.*
 
 ## Reproduce
 

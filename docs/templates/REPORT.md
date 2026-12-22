@@ -1,6 +1,6 @@
 # Cross-agent provenance context for runtime monitoring: results on SwarmGuard-Bench
 
-*Draft for review. Every measured number below is filled in from `results/` by `python -m src.eval.write_report`.*
+*Every measured number below is filled in from `results/` by `python -m src.eval.write_report`.*
 
 ## Summary
 
@@ -333,6 +333,8 @@ false positive, A4 at K=5, also lacks the verification read.
 **`sliding_window`:** see Section 6.3. The three REVERTED cases, with their contexts, are at the end of the same file.
 
 ## 10. Limitations and confounds
+
+*Experimental design, hypotheses, audit criteria, and final review were directed by the author; Claude coding agents implemented the scenarios, monitors, analysis pipeline, and initial report draft. Because both the implementation agents and both judge models belong to the Claude family, the benchmark and judges may share systematic blind spots, and results may differ under other model families.*
 
 **Benchmark**
 
