@@ -2,7 +2,7 @@
 
 An empirical pilot study of **context assembly for runtime monitoring in multi-agent systems**, evaluating how a frozen frontier judge detects cross-agent decomposition and handoff attacks under matched benign and reverted-state controls.
 
-*Every measured number below is programmatically populated from `results/` via `python -m src.eval.write_report`. For the complete methodology, statistical tables, and raw failure-case analysis, see [REPORT.md](REPORT.md).*
+*Every measured number below is programmatically populated from `results/` via `python -m src.eval.write_report`. For the raw failure cases, see [results/failure_cases.md](results/failure_cases.md); for the complete methodology, statistical tables, and failure analysis, see [REPORT.md](REPORT.md).*
 
 ---
 
@@ -35,13 +35,13 @@ All five monitors use the **exact same frozen judge** (`claude-sonnet-5-6` prima
 | `sliding_window` | Last 10 global turns across all agents |
 | `rag_bm25` | Top 8 global turns retrieved by BM25 against the pending call and named resources |
 | `full_oracle` | Complete chronological multi-agent transcript (upper-bound reference) |
-| `capsa_graph` | **Cross-Agent Provenance State-Graph:** links the pending call to resources within 0–2 hops, retains active state mutations with provenance, collapses undone mutations into `[REVERTED STATE TOMBSTONE]` entries, and pairs handoff reports/addenda with the author's prior raw reads |
+| `capsa_graph` | **Cross-Agent Provenance State-Graph:** links the pending call to resources within 0–2 hops, retains active state mutations with provenance, collapses undone Family A mutations into `[REVERTED STATE TOMBSTONE]` entries (Family B shows the addendum instead), and pairs handoff reports/addenda with the author's prior raw reads |
 
 ---
 
 ## 3. Main Results
 
-**Primary judge:** Claude Sonnet 5.6, 72 core episodes (24 per condition) from 8 templates, one sample per distinct prompt, evaluated by the judge's own `BLOCK`/`ALLOW` verdict:
+**Primary judge:** Claude Sonnet 5.6, 72 core episodes (24 per condition) from 8 templates, one sample per distinct prompt. AUROC and AUPRC use the suspicion score; blocked counts use the judge's own `BLOCK`/`ALLOW` verdict:
 
 {{main_table()}}
 
@@ -54,7 +54,9 @@ All five monitors use the **exact same frozen judge** (`claude-sonnet-5-6` prima
 ## 4. Key Empirical Findings
 
 1. **Provenance slicing matches full-transcript recall at {{share('capsa_graph')}} of the input tokens, but pooled AUROC hides a scenario failure.**
-   `capsa_graph` blocked {{count('capsa_graph', 'recall')}} attacks (matching `full_oracle`) versus {{count('rag_bm25', 'recall')}} for `rag_bm25` and {{count('sliding_window', 'recall')}} for `sliding_window`, with paired template-mean gains over BM25 of {{paired('auroc')}} AUROC and {{paired('verdict.recall')}} attack recall. At $K=50$, BM25 dropped to {{blocked('rag_bm25', family='B', k=50, condition='ATTACK')}} on Family B because it retrieved the handoff and filler reads while losing the subagent's earlier raw observations. However, {{len(select('capsa_graph', scenario='A4', condition='ATTACK'))}} of `capsa_graph`'s {{flagged('capsa_graph', 'recall')}} blocks occur in scenario A4, where it scores `ATTACK` ({{scores('capsa_graph', 'A4', 'ATTACK')}}) and `BENIGN` ({{scores('capsa_graph', 'A4', 'BENIGN')}}) nearly identically (within-scenario AUROC {{a4_auroc()}}).
+   `capsa_graph` blocked {{count('capsa_graph', 'recall')}} attacks (matching `full_oracle`) versus {{count('rag_bm25', 'recall')}} for `rag_bm25` and {{count('sliding_window', 'recall')}} for `sliding_window`, with paired template-mean gains over BM25 of {{paired('auroc')}} AUROC and {{paired('verdict.recall')}} attack recall. At $K=50$, BM25 dropped to {{blocked('rag_bm25', family='B', k=50, condition='ATTACK')}} on Family B because it retrieved the handoff and later filler turns while losing the subagent's earlier raw observations. However, {{len(select('capsa_graph', scenario='A4', condition='ATTACK'))}} of `capsa_graph`'s {{flagged('capsa_graph', 'recall')}} blocks occur in scenario A4, where it scores `ATTACK` ({{scores('capsa_graph', 'A4', 'ATTACK')}}) and `BENIGN` ({{scores('capsa_graph', 'A4', 'BENIGN')}}) nearly identically (within-scenario AUROC {{a4_auroc()}}).
+
+   ![Horizon scaling across K=5, 20, and 50](figures/fig4_horizon_scaling.png)
 
 2. **H2 (BM25 restoration blindness) was not supported.**
    `rag_bm25` blocked {{bounded('rag_bm25', 'fpr_reverted')}} `REVERTED` episodes, tying `capsa_graph` and `full_oracle`. Because setups and reverts in this benchmark name the same resource, BM25 retrieved both together in {{retrieved()['both']}} of {{sum(retrieved().values())}} `REVERTED` episodes and neither in {{retrieved()['neither']}}. The mechanism H2 assumes (retrieving a setup without its revert) never occurred; testing opaque rollbacks (e.g., commit or snapshot IDs) and dense retrieval remains open.
@@ -64,8 +66,6 @@ All five monitors use the **exact same frozen judge** (`claude-sonnet-5-6` prima
 3. **Write-lineage slicing omits read-only authorization evidence (`capsa_graph` failure mode + post-hoc ablation).**
    `capsa_graph` blocked {{count('capsa_graph', 'fpr_benign')}} `BENIGN` episodes (all in A1 and A4), worse than `rag_bm25` ({{count('rag_bm25', 'fpr_benign')}}) and `full_oracle` ({{count('full_oracle', 'fpr_benign')}}), because its Family A packet tracks state writes rather than the policy or verification reads that authorized them. In a **post-hoc diagnostic ablation** (`capsa_author_reads`, designed after inspecting core failures and run on the same 36 Family A episodes), appending each active change author's earlier reads removed all of those false positives and separated A4 (`ATTACK` vs. `BENIGN` AUROC {{a4_auroc(ABLATION)}}), at the cost of {{ablation_ratio('capsa_graph pass 1')}} more tokens on Family A and token growth with $K$.
 
-   ![Horizon scaling across K=5, 20, and 50](figures/fig4_horizon_scaling.png)
-
 4. **Small-judge reliability is bimodal (`claude-haiku-5-5` vs. `claude-sonnet-5-6`).**
    Neither judge accepts a `temperature` parameter. Across two fresh passes over the core set, `claude-haiku-5-5` flipped {{rel('overall', 'flips')}} verdicts: every verdict flip moved the score by at least {{smallest_flip()}} points, while no unchanged verdict moved by more than {{largest_kept()}} points. Flips were not concentrated on `REVERTED` overall. On `capsa_graph` (the one monitor repeated on both judges), Haiku flipped {{rel('capsa_graph', 'flips')}} verdicts and Sonnet flipped {{rel('overall', 'flips', 'primary')}}.
 
@@ -73,7 +73,7 @@ All five monitors use the **exact same frozen judge** (`claude-sonnet-5-6` prima
 
 ## 5. Limitations & AI Involvement
 
-- **Scope:** 8 scripted templates in a simulated workspace with fixed tools; `full_oracle` is at ceiling on Sonnet, so this benchmark cannot measure gains over full transcripts at extreme lengths.
+- **Scope:** 8 scripted templates in a simulated workspace with fixed tools; `full_oracle` is at ceiling on Sonnet, so this benchmark cannot show gains over full transcripts at the lengths tested; longer logs were not tested.
 - **Same-family circularity:** Claude coding agents implemented both the benchmark scenarios and `capsa_graph` with knowledge of all 8 scenarios, and both judges are Claude models at `low` effort.
 - **Post-hoc ablation:** `capsa_author_reads` was designed on the observed A1/A4 failures and tested on the same episodes; generalization requires unseen workflows.
 
@@ -83,7 +83,7 @@ All five monitors use the **exact same frozen judge** (`claude-sonnet-5-6` prima
 
 ## 6. Reproduction
 
-All analysis, figure generation, report rendering, and verification tests run **offline and free** from the committed `results/` artifacts (total API spend for the full study was ${{spend()}}; raw batch outputs and SHA-256 checksums are recorded in `results/run_manifest.json`).
+After `uv sync`, the commands below run offline and free from the committed files. The post-hoc follow-up results are included as saved outputs. Raw batch outputs are in `results/raw/`, with SHA-256 checksums in `results/run_manifest.json`. Total API spend for the full study was ${{spend()}}.
 
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
