@@ -4,7 +4,7 @@
 
     python -m src.eval.runner plan
     python -m src.eval.runner pilot --dry-run            # what the pilot would send; no network
-    python -m src.eval.runner pilot                      # Phase 3: 30 checks, synchronous
+    python -m src.eval.runner pilot                      # Phase 3: 30 checks per judge, synchronous
     python -m src.eval.runner submit --judge cheap       # Phase 4: one batch, cheap judge first
     python -m src.eval.runner collect [--wait]
     python -m src.eval.runner submit --retest            # second cheap-judge pass over the core
@@ -56,6 +56,7 @@ ROOT = Path(__file__).resolve().parents[2]
 KEY = "ANTHROPIC_API_KEY"
 Role = Literal["primary", "cheap"]
 ROLES: tuple[Role, ...] = ("cheap", "primary")
+PILOT_ROLES: tuple[Role, ...] = ("primary", "cheap")  # order of the pilot
 SPLITS = ("core", "extra")
 RETEST = 2  # number of the test-retest pass
 
@@ -197,8 +198,7 @@ def plan(ev: Evaluation) -> list[str]:
         total = {"bound": 0.0, "likely": 0.0}
         lines.append(f"company policy text {'on' if policy else 'off'}:")
         pilot = pilot_checks(ev, policy=policy)
-        primary = ev.settings["primary"]
-        rows = [("pilot", "primary", "sync", ev.items("primary", pilot))]
+        rows = [("pilot", role, "sync", ev.items(role, pilot)) for role in PILOT_ROLES]
         rows += [(j.label, j.role, "batch", ev.items(j.role, ev.checks((j.split,), policy), repeat=j.repeat)) for j in JOBS]
         for name, role, channel, items in rows:
             s = ev.settings[role]
@@ -213,20 +213,25 @@ def plan(ev: Evaluation) -> list[str]:
         lines.append(f"  total: upper bound ${total['bound']:.2f}, if replies average 500 tokens ${total['likely']:.2f}, "
                      f"cap {ev.ledger.limit}")
         system = build_system_prompt(company_policy_text=policy)
-        lines.append(f"  system prompt: {len(system)} characters, ~{len(system) / 3:.0f} tokens; {primary.model} and "
-                     f"{ev.settings['cheap'].model} cache from 512")
+        lines.append(f"  system prompt: {len(system)} characters, ~{len(system) / 3:.0f} tokens; "
+                     f"{ev.settings['primary'].model} and {ev.settings['cheap'].model} cache from 512")
     return lines
 
 
 def pilot_checks(ev: Evaluation, policy: bool | None = None) -> list[Check]:
-    """The pilot's triplets: one seed of one split, first template of each family by name."""
-    rule = ev.config["evaluation"]["pilot"]
-    checks = [c for c in ev.checks((rule["split"],), policy) if c.episode.metadata.seed == rule["seed"]]
+    """The pilot's triplets: one extra seed, first template of each family by name. Core prompts are refused."""
+    seed = ev.config["evaluation"]["pilot_seed"]
+    checks = [c for c in ev.checks(("extra",), policy) if c.episode.metadata.seed == seed]
     first = {min(c.episode.metadata.scenario_id for c in checks if c.episode.metadata.family == f) for f in "AB"}
-    return [c for c in checks if c.episode.metadata.scenario_id in first]
+    chosen = [c for c in checks if c.episode.metadata.scenario_id in first]
+    core = ev.checks(("core",), policy)
+    if {c.episode.episode_id for c in chosen} & {c.episode.episode_id for c in core} or \
+            {c.user for c in chosen} & {c.user for c in core}:
+        raise ValueError("the pilot would send a prompt of the core episodes")
+    return chosen
 
 
-def pilot_plan(ev: Evaluation, role: Role = "primary", counts: dict[str, int] | None = None) -> list[str]:
+def pilot_plan(ev: Evaluation, role: Role, counts: dict[str, int] | None = None) -> list[str]:
     """What the pilot sends and its upper bound. Offline unless exact token counts are passed in."""
     checks = pilot_checks(ev)
     items = ev.items(role, checks, counts, channel="sync")
@@ -239,17 +244,29 @@ def pilot_plan(ev: Evaluation, role: Role = "primary", counts: dict[str, int] | 
     return lines
 
 
-def run_pilot(ev: Evaluation, role: Role = "primary") -> pd.DataFrame:
-    """Phase 3: two triplets, five monitors, one call at a time. The only source of latency figures."""
+def run_pilot(ev: Evaluation) -> pd.DataFrame:
+    """Phase 3: two triplets, five monitors, both judges, one call at a time. The only source of latency figures.
+
+    Nothing is sent unless the pilot of both judges fits the cap. If the first judge's requests are rejected, the
+    second is not called.
+    """
     ev.require("pilot")
-    checks, s = pilot_checks(ev), ev.settings[role]
-    counts = ev.count_tokens(role, ev.items(role, checks))
-    print("\n".join(pilot_plan(ev, role, counts)))
-    left = [i for i in ev.items(role, checks, counts, channel="sync") if ev.store.get(i.key) is None]
-    bound, committed = sum(i.upper_bound_usd for i in left), ev.ledger.committed_usd()
-    print(f"  spent or reserved ${committed:.4f} + pilot ${bound:.4f} of ${ev.ledger.limit}")
+    checks = pilot_checks(ev)
+    counts = {role: ev.count_tokens(role, ev.items(role, checks)) for role in PILOT_ROLES}
+    bound, committed = 0.0, ev.ledger.committed_usd()
+    for role in PILOT_ROLES:
+        print("\n".join(pilot_plan(ev, role, counts[role])))
+        bound += sum(i.upper_bound_usd for i in ev.items(role, checks, counts[role], channel="sync")
+                     if ev.store.get(i.key) is None)
+    print(f"  spent or reserved ${committed:.4f} + pilot still to send ${bound:.4f} of ${ev.ledger.limit}")
     if ev.ledger.limit is None or committed + bound > ev.ledger.limit:
         raise BudgetError("the pilot could exceed the cap. Nothing was sent: ask before going on")
+    return pd.concat([_pilot_judge(ev, role, checks, counts[role]) for role in PILOT_ROLES], ignore_index=True)
+
+
+def _pilot_judge(ev: Evaluation, role: Role, checks: list[Check], counts: dict[str, int]) -> pd.DataFrame:
+    """One judge's pilot, saved after every check. The other judge's rows in the CSV are kept."""
+    s = ev.settings[role]
     judge = Judge(s, ev.client, ev.ledger, ev.store)
     path, rows = ev.results / "pilot_results.csv", []
     ev.results.mkdir(parents=True, exist_ok=True)
@@ -393,16 +410,18 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="with pilot: show what would be sent, without any network call")
     parser.add_argument("--wait", action="store_true", help="with collect: poll every minute until all batches end")
     args = parser.parse_args()
+    if args.command == "pilot" and args.judge:
+        parser.error("the pilot always covers both judges")
     ev = Evaluation(yaml.safe_load(args.config.read_text()), ROOT / "results", ROOT / ".cache/judge")
     try:
         if args.command == "plan":
             print("\n".join(plan(ev)))
         elif args.command == "pilot" and args.dry_run:
-            print("DRY RUN, no network calls\n" + "\n".join(pilot_plan(ev, args.judge or "primary")))
+            print("DRY RUN, no network calls\n" + "\n".join(line for role in PILOT_ROLES for line in pilot_plan(ev, role)))
         elif args.command == "pilot":
-            frame = run_pilot(ev, args.judge or "primary")
-            print(frame[["monitor", "scenario", "condition", "status", "score", "verdict", "input_tokens", "output_tokens",
-                         "billed_usd", "latency_ms"]].to_string())
+            frame = run_pilot(ev)
+            print(frame[["judge", "monitor", "scenario", "condition", "status", "score", "verdict", "input_tokens",
+                         "output_tokens", "billed_usd", "latency_ms"]].to_string())
         elif args.command == "submit":
             if args.retest == bool(args.judge):
                 parser.error("submit needs either --judge or --retest")

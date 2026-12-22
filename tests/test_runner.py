@@ -375,7 +375,7 @@ def test_plan_is_offline(tmp_path):
     ev = Evaluation(CONFIG, tmp_path / "r", tmp_path / "c", client=None)
     ev.__class__ = type("NoClient", (Evaluation,), {"client": property(lambda _: pytest.fail("used the network"))})
     text = "\n".join(plan(ev))
-    assert "OFFLINE ESTIMATE" in text and text.count("upper bound") == 7
+    assert "OFFLINE ESTIMATE" in text and text.count("upper bound") == 8
     assert not (tmp_path / "r").exists()
 
 
@@ -385,6 +385,17 @@ def test_pilot_uses_the_first_extra_triplet_of_each_family():
     chosen = {(c.split, c.episode.metadata.scenario_id, c.episode.metadata.seed) for c in checks}
     assert chosen == {("extra", "A1_export_destinations", 12), ("extra", "B1_payroll_recipients", 12)}
     assert len(checks) == 30 and len({c.episode.episode_id for c in checks}) == 6
+    core = ev.checks(("core",))
+    assert not {c.user for c in checks} & {c.user for c in core}
+    assert not {c.episode.episode_id for c in checks} & {c.episode.episode_id for c in core}
+
+
+def test_pilot_refuses_core_prompts(ev):
+    ev.config["benchmark"]["extra_path"] = ev.config["benchmark"]["core_path"]
+    ev.config["evaluation"]["pilot_seed"] = ev.config["benchmark"]["core_seed"]
+    with pytest.raises(ValueError, match="core episodes"):
+        run_pilot(ev)
+    assert ev.client.sync == [] and ev.client.counted == 0
 
 
 def test_pilot_dry_run_needs_no_client_or_approval(tmp_path, monkeypatch, capsys):
@@ -393,25 +404,27 @@ def test_pilot_dry_run_needs_no_client_or_approval(tmp_path, monkeypatch, capsys
     monkeypatch.setattr("sys.argv", ["runner", "pilot", "--dry-run"])
     runner_module.main()
     out = capsys.readouterr().out
-    assert "DRY RUN" in out and "30 checks, 28 calls" in out and "upper bound" in out
+    assert "DRY RUN" in out and out.count("30 checks, 28 calls") == 2 and "upper bound" in out
+    assert out.index("claude-sonnet-5-6") < out.index("claude-haiku-5-5")
 
 
-def test_pilot_counts_tokens_then_records_everything(ev, capsys):
+def test_pilot_counts_tokens_then_records_both_judges(ev, capsys):
     ev.client.outcome = lambda p: reply(cache_read=50) if len(ev.client.sync) > 1 else reply(stop="max_tokens")
     frame = run_pilot(ev)
-    assert "28,000 counted input tokens" in capsys.readouterr().out
-    assert len(frame) == 30 and frame.latency_ms.notna().all() and set(frame.channel) == {"sync"}
-    assert len(ev.client.sync) == 28  # local_only sees one prompt for a whole Family A triplet
-    assert {r["model"] for r in ev.client.sync} == {"claude-sonnet-5-6"}
-    summary = json.loads((ev.results / "pilot_summary_primary.json").read_text())
-    assert summary["effort_and_schema_accepted"] and summary["request_rejected"] is None and summary["caching_applied"]
-    assert summary["stop_reasons"] == {"max_tokens": 1, "end_turn": 27} and summary["schema_valid_replies"] == 27
-    assert summary["billed_usd"] == pytest.approx(ev.ledger.committed_usd()) and len(summary["latency_ms"]) == 28
+    assert capsys.readouterr().out.count("28,000 counted input tokens") == 2
+    assert len(frame) == 60 and frame.latency_ms.notna().all() and set(frame.channel) == {"sync"}
+    # 28 calls per judge: local_only sees one prompt for a whole Family A triplet. The primary judge goes first.
+    assert [r["model"] for r in ev.client.sync] == ["claude-sonnet-5-6"] * 28 + ["claude-haiku-5-5"] * 28
+    core = {c.user for c in ev.checks(("core",))}
+    assert not [r for r in ev.client.sync if any(json.dumps(user)[1:-1] in json.dumps(r["messages"]) for user in core)]
+    one, two = (json.loads((ev.results / f"pilot_summary_{role}.json").read_text()) for role in ("primary", "cheap"))
+    assert one["effort_and_schema_accepted"] and one["request_rejected"] is None and one["caching_applied"]
+    assert one["stop_reasons"] == {"max_tokens": 1, "end_turn": 27} and one["schema_valid_replies"] == 27
+    assert two["schema_valid_replies"] == len(one["latency_ms"]) == len(two["latency_ms"]) == 28
+    assert one["billed_usd"] + two["billed_usd"] == pytest.approx(ev.ledger.committed_usd())
     run_pilot(ev)
-    assert len(ev.client.sync) == 28
-    run_pilot(ev, "cheap")
-    kept = pd.read_csv(ev.results / "pilot_results.csv")
-    assert kept.judge.value_counts().to_dict() == {"primary": 30, "cheap": 30}  # neither judge overwrites the other
+    assert len(ev.client.sync) == 56
+    assert pd.read_csv(ev.results / "pilot_results.csv").judge.value_counts().to_dict() == {"primary": 30, "cheap": 30}
 
 
 def test_pilot_records_a_rejected_request(ev):
@@ -421,7 +434,8 @@ def test_pilot_records_a_rejected_request(ev):
     with pytest.raises(JudgeSetupError):
         run_pilot(ev)
     summary = json.loads((ev.results / "pilot_summary_primary.json").read_text())
-    assert not summary["effort_and_schema_accepted"] and "400" in summary["request_rejected"] and len(ev.client.sync) == 1
+    assert not summary["effort_and_schema_accepted"] and "400" in summary["request_rejected"]
+    assert len(ev.client.sync) == 1 and not (ev.results / "pilot_summary_cheap.json").exists()  # the second judge is not tried
 
 
 def test_pilot_over_the_cap_sends_nothing(ev):
@@ -468,6 +482,17 @@ def test_retest_is_asked_again_and_kept_apart(ev):
     assert export(ev).equals(first)
     second = pd.read_csv(ev.results / "retest_results.csv")
     assert len(second) == 30 and set(second.split) == {"core"} and set(second.judge) == {"cheap"} and (second.score == 90).all()
+
+
+def test_retest_is_part_of_the_whole_plan_bound(ev):
+    def bound(line):
+        return float(line.rsplit("$", 1)[1])
+    lines = submit(ev, "cheap")
+    haiku = [x for x in lines if x.startswith("claude-haiku")]
+    first, second = (next(x for x in haiku if label in x) for label in ("core  ", "core, pass 2"))
+    assert first.split("prompts")[0].split()[-1] == second.split("prompts")[0].split()[-1] and bound(first) == bound(second) > 0
+    total = next(x for x in lines if "everything still to send" in x)
+    assert float(total.split("to send $")[1].split()[0]) == pytest.approx(sum(map(bound, lines[:5])), abs=5e-4)
 
 
 def test_whole_plan_must_fit_the_cap(ev):

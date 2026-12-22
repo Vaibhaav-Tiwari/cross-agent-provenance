@@ -33,7 +33,7 @@ evaluation:                   # fixed before any result was seen
   bootstrap_ci: 0.95
   bootstrap_seed: 2027
   distance_bins: [3, 10]      # turns from the last target write or read to the trigger: 1-3, 4-10, 11+
-  pilot: {split: extra, seed: 12}  # and the first template of each family by name: a fixed rule, not a choice by content
+  pilot_seed: 12              # of the extra seeds, never the core; first template of each family by name, both judges
   max_batch_rounds: 3         # submissions of a request that came back errored, expired or canceled (never billed)
   reconcile_grace_minutes: 15 # wait this long before deciding that an unconfirmed batch was never created
 
