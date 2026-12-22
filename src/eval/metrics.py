@@ -138,6 +138,17 @@ def interval(values: np.ndarray, level: float) -> dict[str, Any]:
     return {"ci": [float(low), float(high)], "resamples_used": len(values)}
 
 
+def exact_bound(count: int, n: int, level: float = 0.95) -> float:
+    """The informative end of the exact two-sided Clopper-Pearson interval when all or none of ``n`` checks were flagged.
+
+    Assumes independent episodes. Ours share templates, and sometimes prompts, so the true uncertainty is larger.
+    """
+    if n < 1 or count not in (0, n):
+        raise ValueError("only for 0/n and n/n")
+    tail = ((1 - level) / 2) ** (1 / n)
+    return 1 - tail if count == 0 else tail
+
+
 def _number(value: float) -> float | None:
     return None if math.isnan(value) else float(value)
 

@@ -341,12 +341,55 @@
     "end_turn": 506
    },
    "succeeded": 506
+  },
+  {
+   "batch_id": "msgbatch_01A1T4fdsXfPHbWNv65paKhe",
+   "canceled": 0,
+   "cost_usd": 0.35922604999999996,
+   "created_at": "2026-12-22T11:15:56.393901+00:00",
+   "errored": 0,
+   "expired": 0,
+   "label": "follow-up: Family A ablation + capsa_graph pass 2",
+   "model": "claude-sonnet-5-6",
+   "raw_file": "results/raw/msgbatch_01A1T4fdsXfPHbWNv65paKhe.jsonl",
+   "requests": 108,
+   "sha256": "c79a6cb272b12400b5141a9d4504a8dc6e2355d61c7633e8ffef7856bb6e5d87",
+   "stop_reasons": {
+    "end_turn": 108
+   },
+   "succeeded": 108
   }
  ],
  "cost_usd": {
-  "batches": 2.5436905950000015,
-  "ledger_total": 3.0707051250000017,
+  "batches": 2.9029166450000012,
+  "ledger_total": 3.4299311750000014,
   "synchronous_pilots": 0.5270145300000002
+ },
+ "follow_up": {
+  "accounting": {
+   "capsa_author_reads": {
+    "checks": 36,
+    "distinct_prompts": 36,
+    "input_tokens_counted": 91322,
+    "pass": 1,
+    "upper_bound_usd": 1.0169291
+   },
+   "capsa_graph": {
+    "checks": 72,
+    "distinct_prompts": 72,
+    "input_tokens_counted": 149874,
+    "pass": 2,
+    "upper_bound_usd": 1.9942054000000002
+   }
+  },
+  "batch_id": "msgbatch_01A1T4fdsXfPHbWNv65paKhe",
+  "before_submission": {
+   "answers_in_store": 0,
+   "checked_at": "2026-12-22T11:15:56.390219+00:00",
+   "requests_submitted": 0
+  },
+  "label": "post-hoc diagnostic ablation, designed after inspecting core results",
+  "requests": 108
  },
  "note": "Checks with an identical prompt share one sample, so they are not independent observations. Pilot 2 answers were sampled with synchronous calls, all others in a batch. Pilot 1 answers are not reused: its prompt was different.",
  "pass_2_after_collection": {

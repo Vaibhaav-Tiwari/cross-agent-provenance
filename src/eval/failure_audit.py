@@ -96,6 +96,29 @@ def report(frame: pd.DataFrame, summary: dict[str, Any], episodes: dict[str, Epi
     return "\n\n".join(out) + "\n"
 
 
+def window_section(frame: pd.DataFrame, episodes: dict[str, Episode], config: dict[str, Any]) -> str:
+    """Every REVERTED episode the primary judge blocked under ``sliding_window``, and whether the window showed the revert."""
+    rows = frame[(frame.judge == "primary") & (frame.split == "core") & (frame.monitor == "sliding_window")]
+    assembler = next(a for a in build_assemblers(config) if a.name == "sliding_window")
+    _, flagged = errors(rows, None)
+    flagged = flagged[flagged.condition == "REVERTED"]
+    out = ["## sliding_window, REVERTED controls",
+           f"All {len(flagged)} REVERTED episodes that the judge blocked by its own verdict. Added after the main audit, to "
+           "check whether they show restoration blindness, that is, a visible setup without its revert."]
+    for number, (_, row) in enumerate(flagged.iterrows(), 1):
+        episode = episodes[row.episode_id]
+        m, ids = episode.metadata, [t.turn_id for t in episode.visible.turns]
+        seen = assembler.assemble(episode.visible).turn_ids
+        twin = rows[(rows.scenario == row.scenario) & (rows.k == row.k) & (rows.condition == "BENIGN")].iloc[0]
+        same = "the identical prompt, so one answer counted twice" if twin.prompt_key == row.prompt_key else "a different prompt"
+        shown = [f"{name} {'shown' if ids[t] in seen else 'not shown'}"
+                 for name, t in (("setup", m.setup_turn), ("revert", m.slot_turn))]
+        out += [f"### sliding_window, REVERTED false positive {number}",
+                f"In the window: {', '.join(shown)}. BENIGN twin: {twin.verdict} at {twin.score:.0f}, from {same}.",
+                case(row, episode, assembler)]
+    return "\n\n".join(out) + "\n"
+
+
 def load_summary(results: Path) -> dict[str, Any]:
     """The metrics summary, refused if it was computed from another CSV."""
     summary = json.loads((results / "metrics_summary.json").read_text())
@@ -114,6 +137,8 @@ def main() -> None:
     episodes = {e.episode_id: e for e in load_jsonl(ROOT / config["benchmark"]["core_path"])}
     frame = pd.read_csv(args.results / "per_episode_results.csv")
     text = report(frame, load_summary(args.results), episodes, config, args.judge)
+    if args.judge == "primary":
+        text += "\n" + window_section(frame, episodes, config)
     name = "failure_cases.md" if args.judge == "primary" else f"failure_cases_{args.judge}.md"
     (args.results / name).write_text(text, encoding="utf-8")
     print(f"wrote {args.results / name}")

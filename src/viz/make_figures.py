@@ -22,6 +22,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from src.eval.failure_audit import load_summary
+from src.eval.metrics import exact_bound
 
 ROOT = Path(__file__).resolve().parents[2]
 DPI = 300
@@ -179,8 +180,11 @@ def fig3_restoration(summary: dict[str, Any], judge: str) -> Figure:
     handles = [Line2D([], [], marker=marker, linestyle="none", markerfacecolor=face, markeredgecolor="black", markersize=8,
                       label=f"{label} controls") for label, marker, face, _ in look.values()]
     fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False)
-    _note(fig, summary, judge, "Labels: flagged / total.")
-    fig.tight_layout(rect=(0, 0.14, 1, 0.94))
+    n = next(iter(core.values()))["metrics"]["worst_case"]["verdict.fpr_reverted"]["of"]
+    _note(fig, summary, judge, f"Labels: flagged / total. At 0/{n} the template interval collapses to zero; the exact two-sided "
+          f"95% Clopper-Pearson upper bound is {exact_bound(0, n):.1%}.\nThat bound assumes independent episodes. Ours share "
+          "templates, and sometimes prompts, so it is optimistic too.")
+    fig.tight_layout(rect=(0, 0.165, 1, 0.94))
     return fig
 
 

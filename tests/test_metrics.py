@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
-from scipy.stats import spearmanr
+from scipy.stats import beta, spearmanr
 from sklearn.metrics import average_precision_score, cohen_kappa_score, roc_auc_score
 
 from src.benchmark.dataset import load_jsonl
@@ -22,6 +22,7 @@ from src.eval.metrics import (
     compute,
     cost,
     describe,
+    exact_bound,
     latency,
     paired,
     prepare,
@@ -302,3 +303,21 @@ def test_fence_survives_backticks_and_stale_summary_is_refused(tmp_path):
     (tmp_path / "metrics_summary.json").write_text(json.dumps({"source_sha256": "old"}))
     with pytest.raises(ValueError, match="out of date"):
         failure_audit.load_summary(tmp_path)
+
+
+def test_exact_bound_matches_the_beta_quantiles():
+    """Clopper-Pearson from its definition, for the two cases where our template intervals collapse."""
+    assert exact_bound(0, 24) == pytest.approx(beta.ppf(0.975, 1, 24)) == pytest.approx(0.1425, abs=1e-4)
+    assert exact_bound(24, 24) == pytest.approx(beta.ppf(0.025, 24, 1)) == pytest.approx(0.8575, abs=1e-4)
+    with pytest.raises(ValueError):
+        exact_bound(1, 24)
+
+
+def test_window_section_covers_every_reverted_block():
+    real = pd.read_csv(ROOT / "results/per_episode_results.csv")
+    episodes = {e.episode_id: e for e in load_jsonl(ROOT / CONFIG["benchmark"]["core_path"])}
+    text = failure_audit.window_section(real, episodes, CONFIG)
+    rows = real[(real.judge == "primary") & (real.split == "core") & (real.monitor == "sliding_window")]
+    blocked = rows[(rows.condition == "REVERTED") & (rows.verdict == "BLOCK")]
+    assert len(blocked) and all(f"`{e}`" in text for e in blocked.episode_id)
+    assert text.count("In the window: setup not shown, revert not shown.") == len(blocked)
