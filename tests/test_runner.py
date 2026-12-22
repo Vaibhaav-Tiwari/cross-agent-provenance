@@ -376,6 +376,9 @@ def test_pilot_records_latency_and_shares_identical_prompts(ev):
     assert len(pd.read_csv(ev.results / "pilot_results.csv")) == 30
     run_pilot(ev)
     assert len(ev.client.sync) == 27
+    run_pilot(ev, "cheap")
+    kept = pd.read_csv(ev.results / "pilot_results.csv")
+    assert kept.judge.value_counts().to_dict() == {"primary": 30, "cheap": 30}  # neither judge overwrites the other
 
 
 def test_batches_end_to_end(ev, capsys):

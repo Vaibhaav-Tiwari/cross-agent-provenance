@@ -202,12 +202,13 @@ def run_pilot(ev: Evaluation, role: Role = "primary") -> pd.DataFrame:
     """Phase 3: two triplets, five monitors, one call at a time. The only source of latency figures."""
     ev.require("pilot")
     judge = Judge(ev.settings[role], ev.client, ev.ledger, ev.store)
-    rows = []
+    path, rows = ev.results / "pilot_results.csv", []
+    ev.results.mkdir(parents=True, exist_ok=True)
+    others = [old[old.judge != role] for old in [pd.read_csv(path)]] if path.exists() else []
     for c in pilot_checks(ev):
         result = judge.judge(c.system, c.user, episode_id=c.episode.episode_id, monitor=c.monitor)
         rows.append(to_row(ev, role, c, result) | {"raw_text": result.raw_text})
-        ev.results.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame(rows).to_csv(ev.results / "pilot_results.csv", index=False)
+        pd.concat([*others, pd.DataFrame(rows)]).to_csv(path, index=False)
     return pd.DataFrame(rows)
 
 
