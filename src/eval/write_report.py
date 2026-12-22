@@ -57,6 +57,7 @@ DESIGN = {
     "120": "episodes",
     "0.5": "AUROC at chance",
     "2027": "bootstrap seed",
+    "300": "DPI of the PNG figures",
 }
 
 
