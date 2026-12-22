@@ -322,8 +322,10 @@ Correction: an earlier version of these notes said that Haiku ranks the monitors
 - 2606.13994, DeCompBench (Kothamasu, Smith, Yadav): supports that split tasks are refused less often. The spec's remarks about
   sessions and accumulated state are not in its abstract, so the report does not attribute them to it.
 - 2607.07368 (Makins, Angelini, Shams, Phuong): supports the fragmentation effect. Its main monitor sees one commit at a time, so
-  `local_only` is an analogue and not a replication. Its appendix warns that a monitor with fuller context does not trivially solve
-  the problem.
+  `local_only` is an analogue and not a replication. Its Appendix C.4.3
+  is about a per-commit monitor given the full repository state, in larger, stateful real deployments. It is an argument, not an
+  experiment, and does not cover a transcript of all agents. The first draft of the report wrongly applied it to `full_oracle`;
+  this was corrected after review.
 - 2605.03228 (Wang, Jiang, Liang, Fleming, Wang): now titled without "MAGE", which was in version 1. It supports a memory trained
   with reinforcement learning, a single-agent setting, and horizons of 3.43 turns on average and 24 at most. It does also test
   untrained judge-only variants, so the spec's remark on frozen judges is not repeated.

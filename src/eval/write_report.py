@@ -580,6 +580,7 @@ def lint(template: str) -> list[str]:
         flags=re.I,
     )
     text = re.sub(
+        r"\bAppendix [A-Z](?:\.\d+)+|\bK-1\b|"
         r"\b[ABHK][1-4]\b|\bt\d{3}\b|\b\d{4}-\d\d-\d\d\b|\b(?:Spring )?202[67]\b|^#+ [\d.]+|^\d+\. |[A-Z]{2,}-\d+|SHA-256|BM25",
         " ",
         text,

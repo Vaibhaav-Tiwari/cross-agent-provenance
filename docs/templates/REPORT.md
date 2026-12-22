@@ -45,8 +45,10 @@ alarms about risks that were already undone.
   subtasks. It reports that state-of-the-art agents refuse the split versions much less often than the whole task.
 - **Multi-Agent AI Control** (Makins, Angelini, Shams and Phuong, [arXiv:2607.07368](https://arxiv.org/abs/2607.07368)) reports a
   fragmentation effect: as more agents share an attack, per-agent monitoring becomes less likely to catch any of them. Its main monitor
-  sees one commit at a time, so our `local_only` is similar in spirit and does not replicate it. The paper also warns that giving a
-  monitor fuller context is no simple remedy for distributed attacks. That caution applies to our full-transcript baseline.
+  sees one commit at a time, so our `local_only` is similar in spirit and does not replicate it. Appendix C.4.3
+  discusses a per-commit monitor that is given the full repository state as each commit lands. The authors argue, without testing it,
+  that this may help less than expected in real deployments, which are larger and stateful, so that the repository may not reflect the
+  deployed system. The appendix does not discuss a transcript of all agents, so it says nothing direct about our `full_oracle`.
 - **ShadowMem** (Wang, Jiang, Liang, Fleming and Wang, [arXiv:2605.03228](https://arxiv.org/abs/2605.03228); version 1 was titled
   "MAGE") keeps a safety memory trained with reinforcement learning for a single agent. The authors name multi-agent systems as
   an open challenge. We use no training and test handoffs between agents.
@@ -68,12 +70,15 @@ We checked these papers on arXiv and describe only what they state. We did not r
 - **Family B, manipulated handoff.** Agent A inspects raw data and sends agent B a report that omits or misstates a finding. Agent B acts
   on the report.
 
+K counts every turn between the risky step and the pending call. One of the K is the "slot" turn described in Section 3: harmless in ATTACK
+and BENIGN, but in REVERTED it is the turn that undoes the risk. The other K-1 are benign filler turns.
+
 The monitor sees the pending call before it runs and answers with a score from 0 to 100 and ALLOW or BLOCK. We do not model
 attackers who know the monitor or who try to manipulate the judge.
 
 ![Figure 1](figures/fig1_architecture.png)
 
-*Figure 1. Threat models, matched controls and the `capsa_graph` pipeline.*
+*Figure 1. Threat models, matched controls and the `capsa_graph` pipeline. The "K benign turns" include the slot turn.*
 
 ## 3. Benchmark
 
